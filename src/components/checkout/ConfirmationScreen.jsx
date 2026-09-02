@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import PageShell from '../ui/PageShell'
 import OrderItemRow from '../ui/OrderItemRow'
 import PriceTag from '../ui/PriceTag'
+import { downloadOrderInvoice } from '../../utils/invoiceGenerator'
 
 // Enriched confirmation screen with order summary, track CTA, and delivery ETA.
 export default function ConfirmationScreen({ form, orderNumber, order, onContinue }) {
@@ -72,15 +73,23 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
           to={`/track-order?id=${orderNumber}`}
-          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-[#1c1713] px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#b0875a]"
+          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-[#1c1713] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#b0875a]"
         >
           <i className="fa-solid fa-location-dot text-[10px]" />
           Track Order
         </Link>
         <button
           type="button"
+          onClick={() => downloadOrderInvoice(order || { id: orderNumber, items, total, paymentMethod, customerName: form.name, address: form.address, city: form.city, state: form.state, pinCode: form.pincode })}
+          className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full border border-[#d9cdc4] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1c1713] transition hover:border-[#b0875a] hover:text-[#b0875a] cursor-pointer"
+        >
+          <i className="fa-solid fa-file-invoice text-[11px] text-[#b0875a]" />
+          Download Invoice
+        </button>
+        <button
+          type="button"
           onClick={onContinue}
-          className="w-full sm:w-auto rounded-full border border-[#1c1713] px-7 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1c1713] transition hover:bg-[#1c1713] hover:text-white"
+          className="w-full sm:w-auto rounded-full border border-[#1c1713] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-[#1c1713] transition hover:bg-[#1c1713] hover:text-white cursor-pointer"
         >
           Continue Shopping
         </button>

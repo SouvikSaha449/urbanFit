@@ -130,15 +130,16 @@ export const products = [
     rating: 4.9,
     reviews: 168,
     stock: 12,
+    sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
     image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80',
     images: [
-      'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80', // White
-      'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80', // Black
-      'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=900&q=80', // Tan
+      'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80', // Tan
+      'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80', // Burgundy
+      'https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=900&q=80', // Turquoise
     ],
     description: 'Clean minimalist court sneaker crafted in full-grain Italian Nappa leather with Margom rubber cupsole and memory foam footbed.',
     features: ['Full-grain Nappa leather', 'Italian rubber cupsole', 'Calfskin lining', 'Hand-stitched construction'],
-    colors: ['White', 'Black', 'Tan']
+    colors: ['Tan', 'Burgundy', 'Turquoise']
   },
   {
     id: 'uf-men-08',
@@ -150,6 +151,7 @@ export const products = [
     rating: 4.8,
     reviews: 94,
     stock: 8,
+    sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
     image: 'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80',
     images: [
       'https://images.unsplash.com/photo-1533867617858-e7b97e060509?auto=format&fit=crop&w=900&q=80', // Sand
@@ -170,15 +172,16 @@ export const products = [
     rating: 4.7,
     reviews: 145,
     stock: 18,
-    image: 'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80',
+    sizes: ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'],
+    image: 'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80',
     images: [
-      'https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=900&q=80', // Black
+      'https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=900&q=80', // Black
+      'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80', // Crimson
       'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=900&q=80', // White
-      'https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=900&q=80', // Ash
     ],
     description: 'Lightweight performance runner with seamless zonal knit upper, responsive EVA cushioning, and high-traction rubber pods.',
     features: ['3D Engineered Knit', 'High-rebound EVA midsole', 'Ortholite antimicrobial insole', 'Weight: 240g'],
-    colors: ['Black', 'White', 'Ash']
+    colors: ['Black', 'Crimson', 'White']
   },
   {
     id: 'uf-men-10',
@@ -372,6 +375,7 @@ export const products = [
     rating: 4.8,
     reviews: 174,
     stock: 14,
+    sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'],
     image: 'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80',
     images: [
       'https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=900&q=80', // White
@@ -392,11 +396,12 @@ export const products = [
     rating: 4.7,
     reviews: 86,
     stock: 9,
+    sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'],
     image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80',
     images: [
       'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=900&q=80', // Black
       'https://images.unsplash.com/photo-1535043934128-cf0b28d52f95?auto=format&fit=crop&w=900&q=80', // Pearl
-      'https://images.unsplash.com/photo-1560343090-f0409e92791a?auto=format&fit=crop&w=900&q=80', // Tan
+      'https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=900&q=80', // Tan
     ],
     description: 'Minimalist tubular leather sandal resting on an architectural 45mm sculpted kitten heel with padded footbed.',
     features: ['Supple lambskin straps', '45mm sculpted kitten heel', 'Cushioned memory foam bed', 'Square open toe'],
@@ -412,6 +417,7 @@ export const products = [
     rating: 4.9,
     reviews: 138,
     stock: 6,
+    sizes: ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'],
     image: 'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80',
     images: [
       'https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=900&q=80', // Black

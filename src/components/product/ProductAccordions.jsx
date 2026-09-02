@@ -1,6 +1,8 @@
 import Accordion from '../ui/Accordion'
+import { useCurrency } from '../../contexts/CurrencyContext'
 
 export default function ProductAccordions({ product }) {
+  const { formatPrice } = useCurrency()
   const items = [
     {
       id: 'fabric',
@@ -42,9 +44,9 @@ export default function ProductAccordions({ product }) {
       icon: 'fa-truck-fast',
       content: (
         <div className="space-y-2 text-xs text-[#4d4541]">
-          <p>• Complimentary express shipping on orders over ₹999.</p>
+          <p>• Complimentary express shipping on orders over {formatPrice(999)}.</p>
           <p>• 30-day doorstep returns with instant refund or size exchange.</p>
-          <p>• Cash on Delivery (COD) and UPI accepted at doorstep.</p>
+          <p>• Cash on Delivery (COD) and digital payments accepted at doorstep.</p>
         </div>
       ),
     },

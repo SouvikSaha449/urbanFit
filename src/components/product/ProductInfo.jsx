@@ -24,7 +24,9 @@ export default function ProductInfo({ product, selectedColor: controlledColor, o
 
   const sizes = Array.isArray(product.sizes) && product.sizes.length > 0
     ? product.sizes
-    : DEFAULT_SIZES
+    : product.category?.includes('shoes')
+      ? (product.group === 'women' ? ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'] : ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'])
+      : DEFAULT_SIZES
 
   const soldOut = product.stock === 0
 

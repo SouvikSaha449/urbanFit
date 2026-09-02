@@ -24,6 +24,12 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
 
   if (!product) return null
 
+  const sizes = Array.isArray(product.sizes) && product.sizes.length > 0
+    ? product.sizes
+    : product.category?.includes('shoes')
+      ? (product.group === 'women' ? ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'] : ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'])
+      : SIZES
+
   const activeImage = (product.images && product.images[colorIndex]) || product.image
   const soldOut = product.stock === 0
 
@@ -121,8 +127,8 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
                 onClose={() => setShowSizeGuide(false)}
               />
             </div>
-            <div className="flex gap-2">
-              {SIZES.map((size) => (
+            <div className="flex flex-wrap gap-2">
+              {sizes.map((size) => (
                 <button
                   key={size}
                   type="button"
@@ -130,7 +136,7 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
                     setSelectedSize(size)
                     setSizeError(false)
                   }}
-                  className={`h-10 w-11 rounded-full border text-xs font-bold transition cursor-pointer flex items-center justify-center ${
+                  className={`h-10 min-w-11 px-3 rounded-full border text-xs font-bold transition cursor-pointer flex items-center justify-center ${
                     selectedSize === size
                       ? 'border-[#1c1713] bg-[#1c1713] text-white shadow-xs'
                       : sizeError

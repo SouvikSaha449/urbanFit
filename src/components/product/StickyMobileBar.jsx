@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useCurrency } from '../../contexts/CurrencyContext'
 
 export default function StickyMobileBar({
   product,
@@ -9,6 +10,7 @@ export default function StickyMobileBar({
   soldOut = false,
   isAdded = false,
 }) {
+  const { formatPrice } = useCurrency()
   const [visible, setVisible] = useState(false)
   const [sizePickerOpen, setSizePickerOpen] = useState(false)
 
@@ -78,7 +80,7 @@ export default function StickyMobileBar({
           <p className="text-xs font-bold text-[#1c1713] truncate">{product.title}</p>
           <div className="flex items-center gap-2">
             <span className="text-xs font-extrabold text-[#1c1713]">
-              ₹{product.price.toLocaleString('en-IN')}
+              {formatPrice(product.price)}
             </span>
             <button
               type="button"

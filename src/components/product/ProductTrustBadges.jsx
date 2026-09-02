@@ -1,6 +1,9 @@
+import { useCurrency } from '../../contexts/CurrencyContext'
+
 export default function ProductTrustBadges({ stock, soldOut }) {
+  const { formatPrice } = useCurrency()
   const trustBadges = [
-    { icon: 'fa-truck-fast', label: 'Free Delivery', value: 'Over ₹999' },
+    { icon: 'fa-truck-fast', label: 'Free Delivery', value: `Over ${formatPrice(999)}` },
     { icon: 'fa-rotate-left', label: '30-Day Returns', value: 'Doorstep pickup' },
     { icon: 'fa-box', label: 'Stock Status', value: soldOut ? 'Sold out' : `${stock} in stock` },
   ]

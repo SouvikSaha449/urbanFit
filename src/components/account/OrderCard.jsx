@@ -4,6 +4,7 @@ import OrderItemRow from '../ui/OrderItemRow'
 import PriceTag from '../ui/PriceTag'
 import Badge from '../ui/Badge'
 import DeliveryStepper from '../ui/DeliveryStepper'
+import { downloadOrderInvoice } from '../../utils/invoiceGenerator'
 
 /**
  * OrderCard — Clean, Isolated Order History Card Component
@@ -51,10 +52,19 @@ const OrderCard = memo(function OrderCard({
           <PriceTag price={order.total} size="sm" showBadge={false} />
           <button
             type="button"
+            onClick={() => downloadOrderInvoice(order)}
+            title="Download Tax Invoice"
+            className="flex items-center gap-1.5 rounded-full border border-[#d9cdc4] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#1c1713] hover:border-[#b0875a] hover:text-[#b0875a] transition cursor-pointer"
+          >
+            <i className="fa-solid fa-download text-[9px] text-[#b0875a]" />
+            Invoice
+          </button>
+          <button
+            type="button"
             onClick={() => onViewDetails(order)}
             className="rounded-full border border-[#d9cdc4] bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#1c1713] hover:border-[#b0875a] hover:text-[#b0875a] transition cursor-pointer"
           >
-            Invoice / Details
+            Details
           </button>
         </div>
       </div>

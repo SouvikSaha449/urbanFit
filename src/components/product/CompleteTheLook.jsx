@@ -2,12 +2,14 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../../contexts/CartContext'
 import { useToast } from '../../contexts/ToastContext'
+import { useCurrency } from '../../contexts/CurrencyContext'
 
-const SIZES = ['XS', 'S', 'M', 'L', 'XL']
+const DEFAULT_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
 export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
   const { addToCart } = useCart()
   const { addToast } = useToast()
+  const { formatPrice } = useCurrency()
   const [addedBundle, setAddedBundle] = useState(false)
   const [selectedSizes, setSelectedSizes] = useState({})
 
@@ -111,7 +113,7 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
                       {item.title}
                     </Link>
                     <p className="text-xs font-extrabold text-[#1c1713] pt-0.5">
-                      ₹{item.price.toLocaleString('en-IN')}
+                      {formatPrice(item.price)}
                     </p>
 
                     {/* Quick Size Pills */}
@@ -119,13 +121,18 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
                       <p className="text-[8px] font-bold uppercase tracking-wider text-[#8a807a] mb-1.5">
                         Size: <span className="text-[#1c1713]">{chosenSize}</span>
                       </p>
-                      <div className="flex gap-1">
-                        {SIZES.map((sz) => (
+                      <div className="flex gap-1 overflow-x-auto pb-0.5">
+                        {(Array.isArray(item.sizes) && item.sizes.length > 0
+                          ? item.sizes
+                          : item.category?.includes('shoes')
+                            ? (item.group === 'women' ? ['UK 4', 'UK 5', 'UK 6', 'UK 7', 'UK 8'] : ['UK 7', 'UK 8', 'UK 9', 'UK 10', 'UK 11'])
+                            : DEFAULT_SIZES
+                        ).map((sz) => (
                           <button
                             key={sz}
                             type="button"
                             onClick={() => handleSizeSelect(item.id, sz)}
-                            className={`h-6 flex-1 rounded-full border text-[8.5px] font-bold uppercase transition cursor-pointer flex items-center justify-center ${
+                            className={`h-6 min-w-7 px-1.5 rounded-full border text-[8.5px] font-bold uppercase transition cursor-pointer flex items-center justify-center shrink-0 ${
                               chosenSize === sz
                                 ? 'border-[#1c1713] bg-[#1c1713] text-white shadow-xs'
                                 : 'border-[#d9cdc4] bg-[#fffaf7] text-[#4d4541] hover:border-[#b0875a]'
@@ -157,13 +164,13 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
           <div className="text-center sm:text-left">
             <div className="flex items-baseline justify-center sm:justify-start gap-2">
               <span className="text-xl sm:text-2xl font-extrabold text-[#1c1713]">
-                ₹{bundlePrice.toLocaleString('en-IN')}
+                {formatPrice(bundlePrice)}
               </span>
               <span className="text-xs text-[#8a807a] line-through">
-                ₹{fullPrice.toLocaleString('en-IN')}
+                {formatPrice(fullPrice)}
               </span>
-              <span className="text-xs font-bold text-[#3b724e] bg-[#f2f8f4] px-2 py-0.5 rounded-full">
-                Save ₹{bundleDiscount.toLocaleString('en-IN')}
+              <span className="text-xs font-bold text-[#3b724e] bg-[#f2f8f4] px-2.5 py-0.5 rounded-full border border-[#3b724e]/20">
+                Save {formatPrice(bundleDiscount)}
               </span>
             </div>
             <p className="mt-0.5 text-[11px] text-[#8a807a]">
