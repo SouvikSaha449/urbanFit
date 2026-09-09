@@ -28,7 +28,7 @@ const ProductCard = memo(function ProductCard({ product }) {
       <article className="group flex flex-col justify-between min-w-0 transition-all duration-200 w-full">
         <div>
           {/* Image Container */}
-          <div className="relative overflow-hidden rounded-[10px] sm:rounded-[14px] bg-[#f5f1ee] aspect-[3/4] max-h-[260px] sm:max-h-[300px] md:max-h-[320px] w-full">
+          <div className="relative overflow-hidden rounded-[10px] sm:rounded-[14px] bg-[#f5f1ee] aspect-[3/4] w-full">
             <Link to={`/product/${product.id}`} className="block h-full w-full">
               <img
                 src={activeImage}

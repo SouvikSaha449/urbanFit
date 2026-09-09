@@ -1,8 +1,5 @@
 import { useMemo } from 'react'
 
-/**
- * PasswordStrengthCheck — Real-time entropy strength bar and 4-criteria checklist
- */
 export default function PasswordStrengthCheck({ password }) {
   const criteria = useMemo(() => {
     const p = password || ''
@@ -69,16 +66,14 @@ export default function PasswordStrengthCheck({ password }) {
         {criteria.map((c) => (
           <div
             key={c.id}
-            className={`flex items-center gap-1.5 text-[9.5px] font-semibold transition-colors ${
-              c.met ? 'text-[#5a8a6a]' : 'text-[#8a807a]'
-            }`}
+            className={`flex items-center gap-1.5 text-[9.5px] font-semibold transition-colors ${c.met ? 'text-[#5a8a6a]' : 'text-[#8a807a]'
+              }`}
           >
             <i
-              className={`fa-solid ${
-                c.met
+              className={`fa-solid ${c.met
                   ? 'fa-circle-check text-[#5a8a6a]'
                   : 'fa-circle-dot text-[#d4c3b3]'
-              } text-[9px]`}
+                } text-[9px]`}
             />
             <span className={c.met ? 'font-bold' : ''}>{c.label}</span>
           </div>

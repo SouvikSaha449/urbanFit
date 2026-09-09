@@ -65,17 +65,14 @@ export default function Accordion({
                 </span>
               </div>
               <i
-                className={`fa-solid fa-chevron-down text-xs text-[#8a807a] transition-transform duration-300 ${
-                  isOpen ? 'rotate-180 text-[#1c1713]' : ''
-                }`}
+                className={`fa-solid fa-chevron-down text-xs text-[#8a807a] transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#1c1713]' : ''
+                  }`}
               />
             </button>
 
-            {/* Collapsible Content */}
             <div
-              className={`grid transition-all duration-300 ease-in-out ${
-                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-              }`}
+              className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                }`}
             >
               <div className="overflow-hidden">
                 <div className="px-5 pb-5 pt-1 text-xs sm:text-sm leading-relaxed text-[#5d534f]">

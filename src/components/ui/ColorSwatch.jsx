@@ -4,7 +4,7 @@ export default function ColorSwatch({
   color,
   selected = false,
   onClick,
-  size = 'md', // 'sm' | 'md' | 'lg'
+  size = 'md',
   showLabel = false,
   className = '',
 }) {
@@ -29,18 +29,15 @@ export default function ColorSwatch({
       title={meta.label}
       aria-label={`Select color ${meta.label}`}
       aria-pressed={selected}
-      className={`group relative flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${
-        sizeClasses[size] || sizeClasses.md
-      } ${
-        selected
+      className={`group relative flex items-center justify-center rounded-full transition-all duration-200 cursor-pointer ${sizeClasses[size] || sizeClasses.md
+        } ${selected
           ? 'ring-2 ring-[#1c1713] ring-offset-2 ring-offset-white scale-105'
           : 'hover:scale-110 hover:ring-1 hover:ring-[#d9cdc4]'
-      } ${className}`}
+        } ${className}`}
     >
       <span
-        className={`block rounded-full shadow-inner transition-transform duration-200 ${
-          innerSizes[size] || innerSizes.md
-        } ${meta.border ? 'border border-[#d9cdc4]' : ''}`}
+        className={`block rounded-full shadow-inner transition-transform duration-200 ${innerSizes[size] || innerSizes.md
+          } ${meta.border ? 'border border-[#d9cdc4]' : ''}`}
         style={{ backgroundColor: meta.hex }}
       />
 

@@ -1,5 +1,6 @@
 import { memo } from 'react'
 import { getColorMeta } from '../../utils/colors'
+import { useCurrency } from '../../contexts/CurrencyContext'
 
 const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 const DISCOUNT_OPTIONS = [
@@ -9,12 +10,15 @@ const DISCOUNT_OPTIONS = [
   { label: '30% and above', value: 30 },
 ]
 
+const MAX_PRICE_INR = 5000
+
 const FilterSidebar = memo(function FilterSidebar({
   allProducts = [],
   filters,
   setFilters,
   categoryFilter,
 }) {
+  const { convertPrice, formatPrice } = useCurrency()
   const categoryOptions = [
     ...new Set(
       Array.isArray(categoryFilter)
@@ -77,29 +81,32 @@ const FilterSidebar = memo(function FilterSidebar({
       <div>
         {label('Price Range')}
         <div className="space-y-3">
+          {/* Track with filled portion */}
           <div className="relative h-1.5 rounded-full bg-[#efe4dc]">
             <div
               className="absolute h-full rounded-full bg-[#b0875a]"
               style={{
-                left: `${((filters.minPrice ?? 0) / 5000) * 100}%`,
-                right: `${100 - (filters.maxPrice / 5000) * 100}%`,
+                left: '0%',
+                right: `${100 - (filters.maxPrice / MAX_PRICE_INR) * 100}%`,
               }}
             />
           </div>
 
+          {/* Price labels */}
           <div className="flex items-center justify-between text-xs font-bold text-[#1c1713]">
-            <span>₹{(filters.minPrice ?? 0).toLocaleString('en-IN')}</span>
-            <span>₹{filters.maxPrice.toLocaleString('en-IN')}</span>
+            <span>{formatPrice(0)}</span>
+            <span>{formatPrice(filters.maxPrice)}</span>
           </div>
 
+          {/* Single slider for max price */}
           <input
             type="range"
-            min={500}
-            max={5000}
+            min={0}
+            max={MAX_PRICE_INR}
             step={250}
             value={filters.maxPrice}
             onChange={(e) =>
-              setFilters((f) => ({ ...f, maxPrice: Number(e.target.value) }))
+              setFilters((f) => ({ ...f, minPrice: 0, maxPrice: Number(e.target.value) }))
             }
             className="accent-[#1c1713] w-full cursor-pointer h-1.5 bg-[#efe4dc] rounded-lg"
           />

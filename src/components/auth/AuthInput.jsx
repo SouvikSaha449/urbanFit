@@ -1,8 +1,4 @@
 import { useState } from 'react'
-
-/**
- * AuthInput — Reusable Form Input with label, error display & password eye toggle
- */
 export default function AuthInput({
   label,
   type = 'text',
@@ -39,11 +35,9 @@ export default function AuthInput({
           required={required}
           autoComplete={autoComplete}
           inputMode={inputMode}
-          className={`w-full rounded-[12px] border bg-white ${
-            isPassword ? 'pl-3.5 pr-10' : 'px-3.5'
-          } py-2.5 text-xs font-medium text-[#1c1713] outline-none transition focus:border-[#b0875a] ${
-            error ? 'border-[#b56c51]' : 'border-[#d9cdc4]'
-          }`}
+          className={`w-full rounded-[12px] border bg-white ${isPassword ? 'pl-3.5 pr-10' : 'px-3.5'
+            } py-2.5 text-xs font-medium text-[#1c1713] outline-none transition focus:border-[#b0875a] ${error ? 'border-[#b56c51]' : 'border-[#d9cdc4]'
+            }`}
         />
 
         {isPassword && (

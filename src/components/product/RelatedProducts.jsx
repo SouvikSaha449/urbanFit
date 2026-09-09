@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom'
 import ProductCard from './ProductCard'
 import SectionHeading from '../ui/SectionHeading'
 
-// "Complete the look" row — related products from same gender group.
 export default function RelatedProducts({ products, group }) {
   if (!products || products.length === 0) return null
 

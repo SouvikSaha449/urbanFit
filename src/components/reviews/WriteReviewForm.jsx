@@ -28,21 +28,21 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
     product.category?.includes('footwear')
   )
 
-  const [rating, setRating]       = useState(5)
-  const [fit, setFit]             = useState('True to Size')
-  const [width, setWidth]         = useState('Standard')
+  const [rating, setRating] = useState(5)
+  const [fit, setFit] = useState('True to Size')
+  const [width, setWidth] = useState('Standard')
   const [recommend, setRecommend] = useState(true)
-  const [name, setName]           = useState('')
-  const [title, setTitle]         = useState('')
-  const [text, setText]           = useState('')
-  const [errors, setErrors]       = useState({})
+  const [name, setName] = useState('')
+  const [title, setTitle] = useState('')
+  const [text, setText] = useState('')
+  const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
 
   function validate() {
     const e = {}
-    if (!rating)      e.rating = 'Please select a star rating.'
-    if (!name.trim()) e.name   = 'Please enter your name.'
-    if (!text.trim()) e.text   = 'Please enter your review.'
+    if (!rating) e.rating = 'Please select a star rating.'
+    if (!name.trim()) e.name = 'Please enter your name.'
+    if (!text.trim()) e.text = 'Please enter your review.'
     setErrors(e)
     return Object.keys(e).length === 0
   }
@@ -66,8 +66,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
   }
 
   const inputCls = (field) =>
-    `w-full rounded-[12px] border bg-white px-4 py-3 text-sm text-[#1c1713] outline-none transition focus:border-[#b0875a] placeholder:text-[#a99d95] ${
-      errors[field] ? 'border-[#b56c51] bg-[#fff9f7]' : 'border-[#d9cdc4]'
+    `w-full rounded-[12px] border bg-white px-4 py-3 text-sm text-[#1c1713] outline-none transition focus:border-[#b0875a] placeholder:text-[#a99d95] ${errors[field] ? 'border-[#b56c51] bg-[#fff9f7]' : 'border-[#d9cdc4]'
     }`
 
   if (submitted) {
@@ -147,11 +146,10 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
                 key={tag}
                 type="button"
                 onClick={() => setFit(tag)}
-                className={`py-2 px-1 rounded-[10px] border text-[10px] font-bold transition flex items-center justify-center cursor-pointer ${
-                  fit === tag
+                className={`py-2 px-1 rounded-[10px] border text-[10px] font-bold transition flex items-center justify-center cursor-pointer ${fit === tag
                     ? 'border-[#1c1713] bg-[#1c1713] text-white shadow-xs'
                     : 'border-[#d9cdc4] bg-white text-[#4d4541] hover:border-[#b0875a]'
-                }`}
+                  }`}
               >
                 {tag}
               </button>
@@ -172,11 +170,10 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
                   key={wTag}
                   type="button"
                   onClick={() => setWidth(wTag)}
-                  className={`py-2 px-1 rounded-[10px] border text-[10px] font-bold transition flex items-center justify-center cursor-pointer ${
-                    width === wTag
+                  className={`py-2 px-1 rounded-[10px] border text-[10px] font-bold transition flex items-center justify-center cursor-pointer ${width === wTag
                       ? 'border-[#1c1713] bg-[#1c1713] text-white shadow-xs'
                       : 'border-[#d9cdc4] bg-white text-[#4d4541] hover:border-[#b0875a]'
-                  }`}
+                    }`}
                 >
                   {wTag}
                 </button>
@@ -193,11 +190,10 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
           <button
             type="button"
             onClick={() => setRecommend(true)}
-            className={`px-3.5 py-1.5 rounded-full border text-[10.5px] font-bold transition cursor-pointer flex items-center gap-1.5 ${
-              recommend
+            className={`px-3.5 py-1.5 rounded-full border text-[10.5px] font-bold transition cursor-pointer flex items-center gap-1.5 ${recommend
                 ? 'border-[#3b724e] bg-[#f2f8f4] text-[#3b724e]'
                 : 'border-[#d9cdc4] bg-white text-[#8a807a]'
-            }`}
+              }`}
           >
             <i className="fa-solid fa-thumbs-up text-xs" />
             <span>Yes</span>
@@ -205,11 +201,10 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
           <button
             type="button"
             onClick={() => setRecommend(false)}
-            className={`px-3.5 py-1.5 rounded-full border text-[10.5px] font-bold transition cursor-pointer flex items-center gap-1.5 ${
-              !recommend
+            className={`px-3.5 py-1.5 rounded-full border text-[10.5px] font-bold transition cursor-pointer flex items-center gap-1.5 ${!recommend
                 ? 'border-[#b56c51] bg-[#fff5f2] text-[#b56c51]'
                 : 'border-[#d9cdc4] bg-white text-[#8a807a]'
-            }`}
+              }`}
           >
             <i className="fa-solid fa-thumbs-down text-xs" />
             <span>No</span>

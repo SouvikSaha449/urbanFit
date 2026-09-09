@@ -1,15 +1,17 @@
 import { useMemo } from 'react'
+import { useCurrency } from '../../contexts/CurrencyContext'
 
 const MAX_PRICE = 5000
 
 export default function ActiveFilterPills({ filters, setFilters }) {
+  const { formatPrice } = useCurrency()
   const pills = useMemo(() => {
     const list = []
 
     if (filters.minPrice > 0 || filters.maxPrice < MAX_PRICE) {
       const label = filters.minPrice > 0
-        ? `₹${filters.minPrice.toLocaleString('en-IN')} – ₹${filters.maxPrice.toLocaleString('en-IN')}`
-        : `Up to ₹${filters.maxPrice.toLocaleString('en-IN')}`
+        ? `${formatPrice(filters.minPrice)} – ${formatPrice(filters.maxPrice)}`
+        : `Up to ${formatPrice(filters.maxPrice)}`
       list.push({
         key: 'price',
         label,
@@ -58,7 +60,7 @@ export default function ActiveFilterPills({ filters, setFilters }) {
     }
 
     return list
-  }, [filters, setFilters])
+  }, [filters, setFilters, formatPrice])
 
   if (pills.length === 0) return null
 

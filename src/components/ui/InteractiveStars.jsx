@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-// Interactive star picker — hover highlights, click selects.
-// value: current rating (0-5), onChange: (rating: number) => void
 export default function InteractiveStars({ value, onChange }) {
   const [hovered, setHovered] = useState(0)
   const labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent']
@@ -21,9 +19,8 @@ export default function InteractiveStars({ value, onChange }) {
             className="transition-transform hover:scale-110 active:scale-95"
           >
             <i
-              className={`${star <= display ? 'fa-solid' : 'fa-regular'} fa-star text-2xl transition-colors ${
-                star <= display ? 'text-[#b0875a]' : 'text-[#d9cdc4]'
-              }`}
+              className={`${star <= display ? 'fa-solid' : 'fa-regular'} fa-star text-2xl transition-colors ${star <= display ? 'text-[#b0875a]' : 'text-[#d9cdc4]'
+                }`}
             />
           </button>
         ))}

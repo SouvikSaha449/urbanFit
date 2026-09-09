@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-// Full-width editorial image + copy panel: "Built for Indian routines"
+
 export default function EditorialBannerSection() {
   return (
     <section className="bg-[#f7f2ee] py-12 md:py-16">
