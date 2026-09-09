@@ -42,7 +42,7 @@ export default function BaseModal({
   if (!isOpen) return null
 
   const modalNode = (
-    <div className={`fixed inset-0 ${zIndex} flex items-center justify-center p-4`}>
+    <div className={`fixed inset-0 ${zIndex} flex items-end sm:items-center justify-center p-0 sm:p-4`}>
       {/* 1. Backdrop */}
       <div
         className="fixed inset-0 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
@@ -50,13 +50,17 @@ export default function BaseModal({
         aria-hidden="true"
       />
 
-      {/* 2. Dialog Surface */}
+      {/* 2. Dialog Surface (Bottom sheet on mobile, centered modal on desktop) */}
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title || 'Modal Dialog'}
-        className={`relative w-full ${maxWidth} overflow-hidden rounded-[24px] border border-[#efe4dc] bg-white p-6 shadow-2xl animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto ${panelClassName}`}
+        className={`relative w-full ${maxWidth} overflow-hidden rounded-t-[28px] sm:rounded-[24px] border-t sm:border border-[#efe4dc] bg-white p-5 sm:p-6 shadow-2xl animate-in slide-in-from-bottom-6 sm:slide-in-from-bottom-0 sm:zoom-in-95 duration-200 max-h-[88vh] overflow-y-auto ${panelClassName}`}
       >
+        {/* Mobile Pull Indicator */}
+        <div className="sm:hidden flex justify-center pb-2 pt-0 -mt-1">
+          <div className="h-1 w-10 rounded-full bg-[#d9cdc4]" />
+        </div>
         {/* Unified Header */}
         {!hideHeader && (title || subtitle || showClose) && (
           <div className="flex items-start justify-between border-b border-[#efe4dc] pb-3 mb-4">

@@ -65,11 +65,11 @@ export default function ActiveFilterPills({ filters, setFilters }) {
   if (pills.length === 0) return null
 
   return (
-    <div className="mb-4 flex flex-wrap gap-2">
+    <div className="mb-3.5 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar flex-nowrap sm:flex-wrap -mx-4 px-4 sm:mx-0 sm:px-0 py-1">
       {pills.map(({ key, label, clear }) => (
         <span
           key={key}
-          className="flex items-center gap-1.5 rounded-full border border-[#d9cdc4] bg-white px-3 py-1.5 text-[11px] font-semibold capitalize text-[#1c1713]"
+          className="shrink-0 flex items-center gap-1.5 rounded-full border border-[#d9cdc4] bg-white px-2.5 sm:px-3 py-1 sm:py-1.5 text-[10px] sm:text-[11px] font-semibold capitalize text-[#1c1713] shadow-2xs"
         >
           {label}
           <button

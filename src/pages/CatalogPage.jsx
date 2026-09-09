@@ -79,30 +79,33 @@ export default function CatalogPage() {
   }, [searchQuery, isDiscount, groupParam, categoryParam])
 
   return (
-    <PageShell py="py-4 sm:py-6 md:py-8">
-      {/* Back Button & Breadcrumbs */}
-      <PageHeaderNav
-        backTo="/"
-        backLabel="Back to Home"
-        className="mb-4 sm:mb-6"
-        breadcrumbs={[
-          { label: 'Home', href: '/' },
-          { label: 'Catalog', href: '/products' },
-          ...(title !== 'Curated Essentials' ? [{ label: title }] : [])
-        ]}
-      />
+    <PageShell py="py-3 sm:py-6 md:py-8">
+      {/* Back Button & Breadcrumbs — desktop only */}
+      <div className="hidden sm:block">
+        <PageHeaderNav
+          backTo="/"
+          backLabel="Back to Home"
+          className="mb-4 sm:mb-6"
+          breadcrumbs={[
+            { label: 'Home', href: '/' },
+            { label: 'Catalog', href: '/products' },
+            ...(title !== 'Curated Essentials' ? [{ label: title }] : [])
+          ]}
+        />
+      </div>
 
-      {/* Compact Editorial Header Block */}
-      <div className="mb-4 sm:mb-5 text-center max-w-xl mx-auto">
-        <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold uppercase tracking-[0.08em] text-[#1c1713]">
+      {/* Editorial Header — compressed on mobile */}
+      <div className="mb-3 sm:mb-5 text-center max-w-xl mx-auto">
+        <h1 className="text-base sm:text-2xl md:text-3xl font-extrabold uppercase tracking-[0.08em] text-[#1c1713]">
           {title}
         </h1>
-        <p className="mt-1 text-xs sm:text-[13px] text-[#8a807a]">
+        {/* Subtitle hidden on mobile */}
+        <p className="hidden sm:block mt-1 text-xs sm:text-[13px] text-[#8a807a]">
           {subtitle}
         </p>
       </div>
 
-      {/* Sub-Category Quick Pills Carousel */}
+      {/* Sub-Category Quick Pills */}
       <QuickCategoryPills />
 
       {/* Main Product Grid & Filter System */}

@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { useCart } from '../../contexts/CartContext'
 import { useWishlist } from '../../contexts/WishlistContext'
 import { useCurrency } from '../../contexts/CurrencyContext'
@@ -7,6 +7,8 @@ import { useOrders } from '../../contexts/OrdersContext'
 import { useToast } from '../../contexts/ToastContext'
 
 export default function IconButtons({ onOpenCart }) {
+  const location = useLocation()
+  const isPDP = location.pathname.startsWith('/product/')
   const { totalItems } = useCart()
   const { items: wishlistItems } = useWishlist()
   const { currency, currencyCode, setCurrencyCode, currencies } = useCurrency()
@@ -102,11 +104,13 @@ export default function IconButtons({ onOpenCart }) {
         )}
       </Link>
 
-      {/* Cart Icon */}
+      {/* Cart Icon: On mobile, only shown on PDP (where bottom nav is hidden); on desktop, always shown */}
       <button
         type="button"
         onClick={onOpenCart}
-        className="group flex h-10 w-10 items-center justify-center rounded text-brand-muted transition-colors hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 cursor-pointer relative"
+        className={`group h-10 w-10 items-center justify-center rounded text-brand-muted transition-colors hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 cursor-pointer relative ${
+          isPDP ? 'flex' : 'hidden lg:flex'
+        }`}
         aria-label={`Open shopping bag${totalItems > 0 ? `, ${totalItems} item${totalItems === 1 ? '' : 's'}` : ''}`}
       >
         <i className="fa-solid fa-bag-shopping flex h-5 w-5 items-center justify-center text-[18px] leading-none" />

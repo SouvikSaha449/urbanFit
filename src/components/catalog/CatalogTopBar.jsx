@@ -21,16 +21,16 @@ export default function CatalogTopBar({
   const currentSortObj = SORT_OPTIONS.find((s) => s.value === sortBy) || SORT_OPTIONS[0]
 
   return (
-    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-y border-[#efe4dc]/80 py-3 sm:py-3.5">
+    <div className="mb-0 sm:mb-5 flex items-center justify-between gap-3 border-b sm:border-y border-[#efe4dc]/80 py-2 sm:py-3.5">
       {/* Left: Mobile/Tablet Filters CTA & Item Count */}
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileFilters}
           className="inline-flex items-center gap-2 rounded-full border border-[#1c1713] bg-[#1c1713] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#b0875a] hover:border-[#b0875a] shadow-2xs lg:hidden cursor-pointer"
         >
           <i className="fa-solid fa-sliders text-[10px] text-[#b0875a]" />
-          <span>Filters</span>
+          <span>Filter & Sort</span>
           {filterCount > 0 && (
             <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-extrabold text-[#1c1713]">
               {filterCount}
@@ -39,15 +39,15 @@ export default function CatalogTopBar({
         </button>
 
         <p className="text-xs sm:text-[13px] font-semibold text-[#5d534f]">
-          Showing <strong className="text-[#1c1713]">{count}</strong> {count === 1 ? 'piece' : 'pieces'}
+          <strong className="text-[#1c1713]">{count}</strong> {count === 1 ? 'piece' : 'pieces'}
         </p>
       </div>
 
-      {/* Right: Grid Switcher + Filter Clear + Compound Dropdown Sort Selector */}
+      {/* Right: Grid Switcher (desktop only) + Filter Clear + Sort */}
       <div className="flex items-center gap-2.5 sm:gap-3.5">
-        {/* Grid Layout Switcher */}
+        {/* Grid Layout Switcher — hidden on mobile */}
         {setGridMode && (
-          <div className="flex items-center rounded-full bg-white border border-[#d9cdc4] p-0.5 shadow-2xs">
+          <div className="hidden sm:flex items-center rounded-full bg-white border border-[#d9cdc4] p-0.5 shadow-2xs">
             <button
               type="button"
               onClick={() => setGridMode('standard')}
@@ -81,33 +81,37 @@ export default function CatalogTopBar({
           <button
             type="button"
             onClick={onClearFilters}
-            className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#8a807a] underline underline-offset-4 hover:text-[#1c1713] cursor-pointer"
+            className="hidden sm:block text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-[#8a807a] underline underline-offset-4 hover:text-[#1c1713] cursor-pointer"
           >
             Clear all
           </button>
         )}
 
-        {/* Compound DropdownMenu for Sorting */}
-        <DropdownMenu>
-          <DropdownMenu.Trigger className="rounded-full border border-[#d9cdc4] bg-white py-1.5 pl-3.5 pr-3 text-[11px] sm:text-xs font-bold text-[#1c1713] shadow-2xs hover:border-[#b0875a] flex items-center gap-2">
-            <span>Sort: {currentSortObj.label}</span>
-            <i className="fa-solid fa-chevron-down text-[9px] text-[#8a807a]" />
-          </DropdownMenu.Trigger>
+        {/* Sort Dropdown — desktop only, sort is inside drawer on mobile */}
+        <div className="hidden sm:block">
+          <DropdownMenu>
+            <DropdownMenu.Trigger className="group rounded-full border border-[#d9cdc4] bg-white py-1.5 px-3 text-[11px] sm:text-xs font-bold text-[#1c1713] shadow-2xs hover:border-[#b0875a] hover:shadow-sm flex items-center gap-1.5 transition-all duration-200">
+              <i className={`fa-solid ${currentSortObj.icon} text-[10px] text-[#b0875a]`} />
+              <span className="hidden sm:inline text-[#8a807a] font-semibold">Sort:</span>
+              <span className="hidden sm:inline">{currentSortObj.label}</span>
+              <i className="fa-solid fa-chevron-down text-[9px] text-[#8a807a] transition-transform duration-200 group-aria-expanded:rotate-180" />
+            </DropdownMenu.Trigger>
 
-          <DropdownMenu.Content align="right" width="w-48">
-            <DropdownMenu.Header>Sort Products</DropdownMenu.Header>
-            {SORT_OPTIONS.map((opt) => (
-              <DropdownMenu.Item
-                key={opt.value}
-                icon={opt.icon}
-                active={sortBy === opt.value}
-                onSelect={() => setSortBy(opt.value)}
-              >
-                {opt.label}
-              </DropdownMenu.Item>
-            ))}
-          </DropdownMenu.Content>
-        </DropdownMenu>
+            <DropdownMenu.Content align="right" width="w-52">
+              <DropdownMenu.Header>Sort Products</DropdownMenu.Header>
+              {SORT_OPTIONS.map((opt) => (
+                <DropdownMenu.Item
+                  key={opt.value}
+                  icon={opt.icon}
+                  active={sortBy === opt.value}
+                  onSelect={() => setSortBy(opt.value)}
+                >
+                  {opt.label}
+                </DropdownMenu.Item>
+              ))}
+            </DropdownMenu.Content>
+          </DropdownMenu>
+        </div>
       </div>
     </div>
   )

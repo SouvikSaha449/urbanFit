@@ -110,7 +110,7 @@ export default function ProductGrid({ categoryFilter }) {
 
   const activeFilterCount = getActiveFilterCount(filters)
 
-  const { visibleItems, hasMore, sentinelRef } = useInfiniteBatch(filteredProducts, {
+  const { visibleItems, hasMore, sentinelRef, loadMore, loadedCount, totalCount } = useInfiniteBatch(filteredProducts, {
     initialBatch: 8,
     batchSize: 6,
   })
@@ -118,8 +118,10 @@ export default function ProductGrid({ categoryFilter }) {
   if (loading) return <GridSkeleton />
 
   const gridClasses = gridMode === 'large'
-    ? 'grid grid-cols-1 gap-y-8 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6'
-    : 'grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-4 sm:gap-y-8 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+    ? 'grid grid-cols-1 gap-y-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6'
+    : 'grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+
+  const progressPct = totalCount > 0 ? Math.round((loadedCount / totalCount) * 100) : 100
 
   return (
     <div>
@@ -131,7 +133,7 @@ export default function ProductGrid({ categoryFilter }) {
         hasFilters={activeFilterCount > 0}
         onClearFilters={clearAllFilters}
         onOpenMobileFilters={() => setMobileFiltersOpen(true)}
-        filterCount={activeFilterCount}
+        filterCount={activeFilterCount + (sortBy !== 'featured' ? 1 : 0)}
         gridMode={gridMode}
         setGridMode={setGridMode}
       />
@@ -164,13 +166,37 @@ export default function ProductGrid({ categoryFilter }) {
                 ))}
               </div>
 
-              {/* Infinite Scrolling Sentinel */}
-              <div ref={sentinelRef} className="py-6 flex justify-center">
-                {hasMore && (
-                  <div className="flex items-center gap-2 text-xs font-bold text-[#8a807a]">
-                    <i className="fa-solid fa-circle-notch fa-spin text-sm text-[#b0875a]" />
-                    <span>Loading more styles...</span>
+              {/* Progress & Load More Section */}
+              <div className="pt-10 pb-6 flex flex-col items-center gap-3.5 text-center">
+                <p className="text-xs font-semibold text-[#8a807a]">
+                  You&apos;ve viewed <span className="font-bold text-[#1c1713]">{loadedCount}</span> of <span className="font-bold text-[#1c1713]">{totalCount}</span> pieces
+                </p>
+                <div className="h-1 w-48 rounded-full bg-[#efe4dc] overflow-hidden">
+                  <div
+                    className="h-full bg-[#1c1713] transition-all duration-300"
+                    style={{ width: `${progressPct}%` }}
+                  />
+                </div>
+
+                {hasMore ? (
+                  <div className="flex flex-col items-center gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={loadMore}
+                      className="inline-flex items-center gap-2 rounded-full border border-[#1c1713] bg-white px-6 py-2.5 text-xs font-bold uppercase tracking-[0.14em] text-[#1c1713] hover:bg-[#1c1713] hover:text-white transition shadow-2xs cursor-pointer active:scale-95"
+                    >
+                      <i className="fa-solid fa-arrow-down text-[10px]" />
+                      <span>Load More Pieces</span>
+                    </button>
+                    {/* Intersection Sentinel */}
+                    <div ref={sentinelRef} className="h-4 w-full" />
                   </div>
+                ) : (
+                  totalCount > 8 && (
+                    <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#8a807a] pt-2">
+                      All pieces loaded
+                    </p>
+                  )
                 )}
               </div>
             </>
@@ -186,6 +212,8 @@ export default function ProductGrid({ categoryFilter }) {
         filters={filters}
         setFilters={setFilters}
         categoryFilter={categoryFilter}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
       />
     </div>
   )

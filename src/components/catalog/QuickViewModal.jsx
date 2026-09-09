@@ -58,17 +58,27 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
       onClose={onClose}
       maxWidth="max-w-3xl"
       hideHeader
-      panelClassName="p-6 md:p-8"
+      panelClassName="p-4 sm:p-6 md:p-8"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start text-left">
+      {/* Close Button */}
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close quick view"
+        className="absolute right-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 border border-[#efe4dc] text-[#8a807a] hover:text-[#1c1713] transition shadow-2xs cursor-pointer"
+      >
+        <i className="fa-solid fa-xmark text-xs" />
+      </button>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-start text-left">
         {/* Product Media */}
-        <div className="relative overflow-hidden rounded-[18px] bg-[#f5f1ee] aspect-[3/4]">
+        <div className="relative overflow-hidden rounded-[16px] sm:rounded-[18px] bg-[#f5f1ee] h-48 sm:h-auto sm:aspect-[3/4] w-full">
           <img
             src={activeImage}
             alt={product.title}
-            className="h-full w-full object-cover transition-all duration-300"
+            className="h-full w-full object-cover object-top transition-all duration-300"
           />
-          <div className="absolute right-3 top-3">
+          <div className="absolute left-3 top-3">
             <WishlistButton product={product} size="md" />
           </div>
         </div>

@@ -80,25 +80,14 @@ const FilterSidebar = memo(function FilterSidebar({
       {/* 2. Price Range */}
       <div>
         {label('Price Range')}
-        <div className="space-y-3">
-          {/* Track with filled portion */}
-          <div className="relative h-1.5 rounded-full bg-[#efe4dc]">
-            <div
-              className="absolute h-full rounded-full bg-[#b0875a]"
-              style={{
-                left: '0%',
-                right: `${100 - (filters.maxPrice / MAX_PRICE_INR) * 100}%`,
-              }}
-            />
-          </div>
-
+        <div className="space-y-2">
           {/* Price labels */}
           <div className="flex items-center justify-between text-xs font-bold text-[#1c1713]">
             <span>{formatPrice(0)}</span>
             <span>{formatPrice(filters.maxPrice)}</span>
           </div>
 
-          {/* Single slider for max price */}
+          {/* Single slider */}
           <input
             type="range"
             min={0}
@@ -108,7 +97,7 @@ const FilterSidebar = memo(function FilterSidebar({
             onChange={(e) =>
               setFilters((f) => ({ ...f, minPrice: 0, maxPrice: Number(e.target.value) }))
             }
-            className="accent-[#1c1713] w-full cursor-pointer h-1.5 bg-[#efe4dc] rounded-lg"
+            className="accent-[#1c1713] w-full cursor-pointer"
           />
         </div>
       </div>

@@ -14,8 +14,11 @@ export default function PromoBar() {
       </div>
 
       {/* Center message */}
-      <div className="flex flex-1 items-center justify-center gap-2 text-center truncate px-2">
-        <span className="truncate">
+      <div className="flex flex-1 items-center justify-center gap-2 text-center px-2 min-w-0">
+        <span className="sm:hidden text-[10.5px] tracking-wider truncate font-semibold">
+          20% OFF 1ST ORDER · CODE: <span className="font-extrabold underline underline-offset-2">FIRST20</span>
+        </span>
+        <span className="hidden sm:inline truncate">
           New season styles live now · Use code <span className="font-extrabold underline tracking-widest">FIRST20</span> for 20% OFF your first order
         </span>
       </div>

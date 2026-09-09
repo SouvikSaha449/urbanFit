@@ -50,17 +50,15 @@ const ProductCard = memo(function ProductCard({ product }) {
               className="absolute right-2 top-2 !h-9 !w-9 sm:!h-7 sm:!w-7"
             />
 
-            {/* Mobile Quick-Add Bar */}
-            <div className="absolute inset-x-0 bottom-0 flex sm:hidden">
-              <button
-                type="button"
-                onClick={handleOpenModal}
-                className="w-full flex items-center justify-center gap-1.5 bg-[#1c1713]/90 backdrop-blur-sm py-2 text-[9px] font-bold uppercase tracking-[0.12em] text-white active:bg-[#b0875a] transition cursor-pointer"
-              >
-                <i className="fa-solid fa-bag-shopping text-[8px]" />
-                <span>Quick Add</span>
-              </button>
-            </div>
+            {/* Mobile Quick-Add: Small + bag button at bottom-right of image (ASOS pattern) */}
+            <button
+              type="button"
+              onClick={handleOpenModal}
+              className="sm:hidden absolute right-2 bottom-2 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-[#1c1713]/90 text-white shadow-md backdrop-blur-xs active:scale-90 transition-transform cursor-pointer"
+              aria-label={`Quick add ${product.title} to bag`}
+            >
+              <i className="fa-solid fa-plus text-[10px]" />
+            </button>
 
             {/* Desktop Slide-up Quick Add Button (Full Width, Eye Icon Removed) */}
             <div className="absolute inset-x-2 bottom-2 hidden sm:flex items-center opacity-0 translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 transition duration-200">
@@ -76,30 +74,39 @@ const ProductCard = memo(function ProductCard({ product }) {
           </div>
 
           {/* Typography Metadata */}
-          <div className="mt-2 space-y-0.5 text-left min-w-0">
-            <p className="text-[8px] sm:text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a807a] truncate">
+          <div className="mt-2 sm:mt-3 space-y-0.5 sm:space-y-1 text-left min-w-0">
+            {/* Category label — hidden on mobile (user is already in category) */}
+            <p className="hidden sm:block text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a807a] truncate">
               {product.category?.replaceAll('-', ' ')}
             </p>
 
             <Link
               to={`/product/${product.id}`}
-              className="block text-xs sm:text-xs font-semibold text-[#1c1713] hover:text-[#b0875a] transition truncate"
+              className="block text-xs sm:text-sm font-semibold text-[#1c1713] hover:text-[#b0875a] transition leading-snug line-clamp-1 sm:line-clamp-2"
               title={product.title}
             >
               {product.title}
             </Link>
 
             {/* Price Line & Color Swatches */}
-            <div className="flex items-center justify-between gap-1 pt-0.5">
+            <div className="flex items-center justify-between gap-1 pt-0.5 sm:pt-1">
               <PriceTag
                 price={product.price}
                 originalPrice={product.originalPrice}
-                size="xs"
+                size="sm"
                 showBadge={false}
               />
 
+              {/* Mobile: show color count as text */}
               {product.colors?.length > 1 && (
-                <div className="flex items-center gap-1 shrink-0" title={`${product.colors.length} colours available`}>
+                <span className="sm:hidden text-[10px] font-semibold text-[#8a807a] shrink-0">
+                  +{product.colors.length - 1} colors
+                </span>
+              )}
+
+              {/* Desktop: full color swatches */}
+              {product.colors?.length > 1 && (
+                <div className="hidden sm:flex items-center gap-1.5 shrink-0" title={`${product.colors.length} colours available`}>
                   {product.colors.slice(0, 4).map((c, idx) => {
                     const meta = getColorMeta(c)
                     const isCur = selectedColor === c
@@ -115,7 +122,7 @@ const ProductCard = memo(function ProductCard({ product }) {
                         }}
                         title={c}
                         aria-label={`Select ${c}`}
-                        className={`h-2.5 w-2.5 rounded-full transition-transform cursor-pointer ${
+                        className={`h-3.5 w-3.5 rounded-full transition-transform cursor-pointer ${
                           isCur ? 'scale-125 ring-1 ring-[#1c1713] ring-offset-1' : 'hover:scale-125'
                         } ${meta.border ? 'border border-[#d9cdc4]' : ''}`}
                         style={{ backgroundColor: meta.hex }}
@@ -123,7 +130,7 @@ const ProductCard = memo(function ProductCard({ product }) {
                     )
                   })}
                   {product.colors.length > 4 && (
-                    <span className="text-[8px] font-bold text-[#8a807a]">+{product.colors.length - 4}</span>
+                    <span className="text-[10px] font-bold text-[#8a807a]">+{product.colors.length - 4}</span>
                   )}
                 </div>
               )}

@@ -62,7 +62,7 @@ export default function PriceTag({
     <div
       className={`flex ${layout === 'stacked' ? 'flex-col items-start' : 'items-baseline'} gap-1.5 sm:gap-2 ${className}`}
     >
-      <span className={s.price}>
+      <span className={`${s.price} ${onSale ? '!text-[#c0392b]' : ''}`}>
         {formatPrice(price)}
       </span>
 

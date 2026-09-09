@@ -25,7 +25,7 @@ function saveRecentSearch(term) {
   } catch {}
 }
 
-export default function SearchComponent() {
+export default function SearchComponent({ autoFocus = false, onClose }) {
   const { query, setQuery } = useSearch()
   const deferredQuery = useDeferredValue(query)
   const navigate = useNavigate()
@@ -91,6 +91,7 @@ export default function SearchComponent() {
         <input
           ref={inputRef}
           type="search"
+          autoFocus={autoFocus}
           aria-label="Search products, brands and more"
           className="urban-search-input flex-1 bg-transparent font-sans text-xs font-medium text-[#1c1713] outline-none placeholder:text-[#8a807a] placeholder:opacity-100 min-w-0"
           placeholder="Search products..."
