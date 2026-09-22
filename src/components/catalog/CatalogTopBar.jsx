@@ -27,13 +27,15 @@ export default function CatalogTopBar({
         <button
           type="button"
           onClick={onOpenMobileFilters}
-          className="inline-flex items-center gap-2 rounded-full border border-[#1c1713] bg-[#1c1713] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#b0875a] hover:border-[#b0875a] shadow-2xs lg:hidden cursor-pointer"
+          className="group inline-flex items-center gap-2 rounded-full border border-[#1c1713] bg-[#1c1713] px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#b0875a] hover:border-[#b0875a] shadow-2xs md:hidden cursor-pointer"
         >
-          <i className="fa-solid fa-sliders text-[10px] text-[#b0875a]" />
+          <i className="fa-solid fa-sliders text-[10px] text-[#b0875a] group-hover:text-white transition-colors duration-200" />
           <span>Filter & Sort</span>
           {filterCount > 0 && (
-            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-extrabold text-[#1c1713]">
-              {filterCount}
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#b0875a] px-1 text-[10px] font-sans font-bold leading-none text-white tabular-nums group-hover:bg-[#1c1713] transition-colors duration-200 shadow-2xs">
+              <span className="inline-block relative translate-x-[1px]">
+                {filterCount}
+              </span>
             </span>
           )}
         </button>
@@ -104,7 +106,7 @@ export default function CatalogTopBar({
                   key={opt.value}
                   icon={opt.icon}
                   active={sortBy === opt.value}
-                  onSelect={() => setSortBy(opt.value)}
+                  onSelect={() => setSortBy(sortBy === opt.value ? 'featured' : opt.value)}
                 >
                   {opt.label}
                 </DropdownMenu.Item>

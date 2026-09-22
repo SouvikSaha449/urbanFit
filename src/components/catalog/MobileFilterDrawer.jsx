@@ -79,7 +79,7 @@ export default function MobileFilterDrawer({
                   <button
                     key={opt.value}
                     type="button"
-                    onClick={() => setSortBy?.(opt.value)}
+                    onClick={() => setSortBy?.(isActive ? 'featured' : opt.value)}
                     className={`w-full flex items-center gap-3 rounded-[12px] px-4 py-3 text-xs font-semibold transition cursor-pointer ${
                       isActive
                         ? 'bg-[#1c1713] text-white'
