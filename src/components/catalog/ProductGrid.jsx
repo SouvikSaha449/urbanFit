@@ -11,6 +11,7 @@ import MobileFilterDrawer from './MobileFilterDrawer'
 import { fetchProducts } from '../../data/products'
 import { useScrollLock } from '../../utils/scrollLock'
 import { useInfiniteBatch } from '../../hooks/useInfiniteBatch'
+import { scoreProduct } from '../../utils/searchEngine'
 import {
   parseFilters,
   buildFilterParams,
@@ -71,42 +72,55 @@ export default function ProductGrid({ categoryFilter }) {
     setSearchParams(clearFilterParams(searchParams), { replace: true })
   }
 
+  const groupParam = searchParams.get('group')?.toLowerCase()
+
+  // Base products strictly scoped to gender group if ?group= is provided
+  const scopedProducts = useMemo(() => {
+    if (!groupParam) return allProducts
+    return allProducts.filter((p) => p.group?.toLowerCase() === groupParam)
+  }, [allProducts, groupParam])
+
   const filteredProducts = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = query.trim()
     const scope = Array.isArray(categoryFilter)
       ? new Set(categoryFilter)
       : categoryFilter ? new Set([categoryFilter]) : null
     const catScope = filters.category ? new Set([filters.category]) : scope
 
-    return allProducts
-      .filter((p) => {
-        if (catScope && !catScope.has(p.category)) return false
-        if (p.price > filters.maxPrice) return false
-        if (p.price < filters.minPrice) return false
-        if (filters.colors.length > 0 && !p.colors?.some((c) => filters.colors.includes(c))) return false
-        if (filters.inStockOnly && p.stock === 0) return false
-        if (filters.minDiscount > 0) {
-          const discountPct = p.originalPrice > p.price
-            ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
-            : 0
-          if (discountPct < filters.minDiscount) return false
-        }
-        if (
-          q &&
-          !`${p.title} ${p.category} ${p.description} ${p.group} ${p.colors?.join(' ')} ${p.features?.join(' ')}`
-            .toLowerCase()
-            .includes(q)
-        )
-          return false
-        return true
-      })
-      .sort((a, b) => {
-        if (sortBy === 'low-to-high') return a.price - b.price
-        if (sortBy === 'high-to-low') return b.price - a.price
-        if (sortBy === 'rating') return b.rating - a.rating
-        return b.reviews - a.reviews
-      })
-  }, [allProducts, categoryFilter, query, filters, sortBy])
+    const matchesWithScore = []
+
+    for (const p of scopedProducts) {
+      if (catScope && !catScope.has(p.category)) continue
+      if (p.price > filters.maxPrice) continue
+      if (p.price < filters.minPrice) continue
+      if (filters.colors.length > 0 && !p.colors?.some((c) => filters.colors.includes(c))) continue
+      if (filters.inStockOnly && p.stock === 0) continue
+      if (filters.minDiscount > 0) {
+        const discountPct = p.originalPrice > p.price
+          ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+          : 0
+        if (discountPct < filters.minDiscount) continue
+      }
+
+      let searchScore = 0
+      if (q) {
+        searchScore = scoreProduct(p, q)
+        if (searchScore <= 0) continue
+      }
+
+      matchesWithScore.push({ product: p, score: searchScore })
+    }
+
+    matchesWithScore.sort((a, b) => {
+      if (sortBy === 'low-to-high') return a.product.price - b.product.price
+      if (sortBy === 'high-to-low') return b.product.price - a.product.price
+      if (sortBy === 'rating') return (b.product.rating ?? 0) - (a.product.rating ?? 0)
+      if (q && a.score !== b.score) return b.score - a.score
+      return (b.product.reviews ?? 0) - (a.product.reviews ?? 0)
+    })
+
+    return matchesWithScore.map((m) => m.product)
+  }, [scopedProducts, categoryFilter, query, filters, sortBy])
 
   const activeFilterCount = getActiveFilterCount(filters)
 
@@ -119,7 +133,7 @@ export default function ProductGrid({ categoryFilter }) {
 
   const gridClasses = gridMode === 'large'
     ? 'grid grid-cols-1 gap-y-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6'
-    : 'grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+    : 'grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-3 xl:grid-cols-4'
 
   const progressPct = totalCount > 0 ? Math.round((loadedCount / totalCount) * 100) : 100
 
@@ -130,7 +144,7 @@ export default function ProductGrid({ categoryFilter }) {
         label={query.trim() ? 'All products' : displayLabel}
         sortBy={sortBy}
         setSortBy={setSortBy}
-        hasFilters={activeFilterCount > 0}
+        hasFilters={activeFilterCount > 0 || sortBy !== 'featured'}
         onClearFilters={clearAllFilters}
         onOpenMobileFilters={() => setMobileFiltersOpen(true)}
         filterCount={activeFilterCount + (sortBy !== 'featured' ? 1 : 0)}
@@ -138,15 +152,21 @@ export default function ProductGrid({ categoryFilter }) {
         setGridMode={setGridMode}
       />
 
-      <ActiveFilterPills filters={filters} setFilters={setFilters} />
+      <ActiveFilterPills
+        filters={filters}
+        setFilters={setFilters}
+        sortBy={sortBy}
+        setSortBy={setSortBy}
+        onClearAll={clearAllFilters}
+      />
 
       <div className="flex gap-6 sm:gap-8">
-        {/* Desktop Sticky Sidebar */}
-        <aside className="hidden w-52 shrink-0 lg:block xl:w-56">
+        {/* Filter Sidebar — visible from md (768px tablet) upward */}
+        <aside className="hidden w-52 shrink-0 md:block lg:w-56">
           <div className="sticky top-28 rounded-[20px] border border-[#efe4dc] bg-[#fffaf7] p-4 sm:p-5">
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#1c1713]">Filters</p>
             <FilterSidebar
-              allProducts={allProducts}
+              allProducts={scopedProducts}
               filters={filters}
               setFilters={setFilters}
               categoryFilter={categoryFilter}
@@ -208,7 +228,7 @@ export default function ProductGrid({ categoryFilter }) {
       <MobileFilterDrawer
         isOpen={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}
-        allProducts={allProducts}
+        allProducts={scopedProducts}
         filters={filters}
         setFilters={setFilters}
         categoryFilter={categoryFilter}
