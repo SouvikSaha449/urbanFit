@@ -1,5 +1,5 @@
-import DeliveryStepper, { STAGES } from '../ui/DeliveryStepper'
-import Badge from '../ui/Badge'
+import DeliveryStepper, { STAGES } from '@/components/ui/DeliveryStepper'
+import Badge from '@/components/ui/Badge'
 
 export default function OrderTimeline({ order }) {
   if (!order) return null
@@ -9,7 +9,7 @@ export default function OrderTimeline({ order }) {
 
   return (
     <div className="rounded-[24px] border border-[#efe4dc] bg-white p-6 sm:p-8 shadow-sm">
-      {/* Header Info */}
+
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#efe4dc] pb-6">
         <div>
           <div className="flex items-center gap-2.5">
@@ -37,7 +37,6 @@ export default function OrderTimeline({ order }) {
         )}
       </div>
 
-      {/* Cancelled Alert */}
       {isCancelled ? (
         <div className="my-6 rounded-[18px] border border-[#f5c7be] bg-[#fdf2f0] p-5 text-center">
           <p className="text-xs sm:text-sm font-bold text-[#a65f42]">
@@ -45,13 +44,12 @@ export default function OrderTimeline({ order }) {
           </p>
         </div>
       ) : (
-        /* Unified Delivery Milestone Stepper */
+
         <div className="py-6 sm:py-8">
           <DeliveryStepper status={order.status} variant="detailed" />
         </div>
       )}
 
-      {/* Detailed Activity Logs */}
       <div className="mt-4 border-t border-[#efe4dc] pt-6">
         <h3 className="text-xs font-bold uppercase tracking-[0.16em] text-[#8a807a] mb-4">
           Tracking Activity

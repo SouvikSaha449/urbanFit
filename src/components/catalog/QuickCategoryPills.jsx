@@ -1,4 +1,7 @@
-import { Link, useSearchParams } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { useState, useEffect, useRef } from 'react'
 
 const CATEGORY_TABS = [
@@ -12,12 +15,11 @@ const CATEGORY_TABS = [
 ]
 
 export default function QuickCategoryPills() {
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearchParams()
   const currentGroup = searchParams.get('group')?.toLowerCase()
   const currentCat = searchParams.get('category')?.toLowerCase()
   const isDiscount = searchParams.get('discount')
 
-  // Scroll-up sticky: hide on scroll down, show on scroll up
   const [visible, setVisible] = useState(true)
   const lastScrollY = useRef(0)
 
@@ -25,11 +27,11 @@ export default function QuickCategoryPills() {
     function handleScroll() {
       const currentY = window.scrollY
       if (currentY < 60) {
-        setVisible(true) // always show near top
+        setVisible(true)
       } else if (currentY > lastScrollY.current) {
-        setVisible(false) // scrolling down → hide
+        setVisible(false)
       } else {
-        setVisible(true)  // scrolling up → show
+        setVisible(true)
       }
       lastScrollY.current = currentY
     }
@@ -65,7 +67,7 @@ export default function QuickCategoryPills() {
             return (
               <Link
                 key={idx}
-                to={tab.to}
+                href={tab.to}
                 className={`
                   relative py-3 px-4 text-[11px] font-bold uppercase tracking-[0.1em] whitespace-nowrap transition-all duration-200 cursor-pointer
                   sm:rounded-full sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.12em] sm:shadow-2xs
@@ -76,7 +78,7 @@ export default function QuickCategoryPills() {
                 `}
               >
                 {tab.label}
-                {/* Mobile underline indicator */}
+
                 {active && (
                   <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#1c1713] sm:hidden" />
                 )}

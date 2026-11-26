@@ -1,6 +1,5 @@
-// Comprehensive color dictionary for apparel & footwear color swatches
 export const COLOR_PALETTE = {
-  // Neutrals & basics
+  
   black:       { hex: '#191817', label: 'Black' },
   white:       { hex: '#ffffff', label: 'White', border: true },
   ivory:       { hex: '#f8f4ea', label: 'Ivory', border: true },
@@ -10,18 +9,18 @@ export const COLOR_PALETTE = {
   champagne:   { hex: '#e8ded2', label: 'Champagne', border: true },
   ecru:        { hex: '#f2ece0', label: 'Ecru', border: true },
 
-  // Greys & charcoals
+  
   charcoal:    { hex: '#34383c', label: 'Charcoal' },
   grey:        { hex: '#8c8b88', label: 'Grey' },
   gray:        { hex: '#8c8b88', label: 'Gray' },
   ash:         { hex: '#9d9b97', label: 'Ash' },
   stone:       { hex: '#c5beb4', label: 'Stone' },
 
-  // Blues & navies
+  
   navy:        { hex: '#1c283c', label: 'Navy' },
   denim:       { hex: '#3d566e', label: 'Denim' },
 
-  // Browns & tans
+  
   brown:       { hex: '#5e4033', label: 'Brown' },
   tan:         { hex: '#c39c71', label: 'Tan' },
   camel:       { hex: '#c19a6b', label: 'Camel' },
@@ -31,13 +30,13 @@ export const COLOR_PALETTE = {
   sand:        { hex: '#dfd1be', label: 'Sand' },
   beige:       { hex: '#dacbbb', label: 'Beige', border: true },
 
-  // Greens
+  
   olive:       { hex: '#56623e', label: 'Olive' },
   moss:        { hex: '#5f6c51', label: 'Moss' },
   sage:        { hex: '#899e85', label: 'Sage' },
   mint:        { hex: '#5dbca4', label: 'Mint' },
 
-  // Pinks & reds
+  
   rose:        { hex: '#d99191', label: 'Rose' },
   peony:       { hex: '#e398b2', label: 'Peony' },
   mauve:       { hex: '#9e758f', label: 'Mauve' },
@@ -47,20 +46,18 @@ export const COLOR_PALETTE = {
   burgundy:    { hex: '#631f2f', label: 'Burgundy' },
   maroon:      { hex: '#722634', label: 'Maroon' },
 
-  // Others
+  
   turquoise:   { hex: '#48c3b5', label: 'Turquoise' },
   default:     { hex: '#b0875a', label: 'Default' },
 }
 
-/**
- * Resolve a color name to a hex code and border requirement.
- */
+
 export function getColorMeta(colorName) {
   if (!colorName) return COLOR_PALETTE.default
   const key = String(colorName).trim().toLowerCase()
   if (COLOR_PALETTE[key]) return COLOR_PALETTE[key]
 
-  // Fallback hash to pick an aesthetic natural tone
+  
   let hash = 0
   for (let i = 0; i < key.length; i++) {
     hash = key.charCodeAt(i) + ((hash << 5) - hash)

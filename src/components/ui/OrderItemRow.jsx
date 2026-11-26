@@ -1,22 +1,8 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import PriceTag from './PriceTag'
 import QuantityStepper from './QuantityStepper'
 import ImageWithFallback from './ImageWithFallback'
 
-/**
- * OrderItemRow — Standardized Item Row Component
- *
- * Used uniformly across Cart Drawer, Checkout Summary, Order History,
- * Returns, and Confirmation screens.
- *
- * @param {object} item - Item object { id, title, image, price, quantity, selectedSize, selectedColor }
- * @param {'cart'|'summary'|'order'|'selectable'} [variant='summary'] - Display mode
- * @param {boolean} [selected=false] - For selectable mode
- * @param {Function} [onSelect] - Select checkbox handler
- * @param {Function} [onUpdateQty] - Quantity change handler (newQty)
- * @param {Function} [onRemove] - Item deletion handler
- * @param {Function} [onReorder] - Re-purchase handler
- */
 export default function OrderItemRow({
   item,
   variant = 'summary',
@@ -37,7 +23,7 @@ export default function OrderItemRow({
         selected ? 'border-[#1c1713] bg-[#fffaf7]' : ''
       } ${className}`}
     >
-      {/* Optional Checkbox for Returns */}
+
       {variant === 'selectable' && onSelect && (
         <input
           type="checkbox"
@@ -47,7 +33,6 @@ export default function OrderItemRow({
         />
       )}
 
-      {/* Thumbnail */}
       <ImageWithFallback
         src={item.image}
         alt={item.title}
@@ -55,17 +40,15 @@ export default function OrderItemRow({
         className="h-16 w-13 sm:h-20 sm:w-16 rounded-[10px] shrink-0"
       />
 
-      {/* Info Block */}
       <div className="flex-1 min-w-0">
         <div className="flex items-start justify-between gap-2">
           <Link
-            to={`/product/${item.id}`}
+            href={`/product/${item.id}`}
             className="text-xs font-bold text-[#1c1713] hover:text-[#b0875a] transition truncate block"
           >
             {item.title}
           </Link>
 
-          {/* Remove Cross in Cart mode */}
           {variant === 'cart' && onRemove && (
             <button
               type="button"
@@ -78,14 +61,12 @@ export default function OrderItemRow({
           )}
         </div>
 
-        {/* Badges: Size & Color */}
         <p className="mt-0.5 text-[10px] sm:text-[11px] font-semibold text-[#8a807a] uppercase tracking-[0.06em]">
           {item.selectedSize ? `Size: ${item.selectedSize}` : ''}
           {item.selectedSize && item.selectedColor ? ' · ' : ''}
           {item.selectedColor ? `Color: ${item.selectedColor}` : ''}
         </p>
 
-        {/* Pricing & Controls Row */}
         <div className="mt-2 flex items-center justify-between">
           <div>
             <PriceTag price={itemTotal} size="xs" showBadge={false} />
@@ -96,7 +77,6 @@ export default function OrderItemRow({
             )}
           </div>
 
-          {/* Interactive QuantityStepper in Cart mode */}
           {variant === 'cart' && onUpdateQty && (
             <QuantityStepper
               value={item.quantity}
@@ -107,14 +87,12 @@ export default function OrderItemRow({
             />
           )}
 
-          {/* Static Quantity pill in Summary mode */}
           {variant === 'summary' && (
             <span className="rounded-full bg-[#f5f1ee] px-2 py-0.5 text-[10px] font-bold text-[#8a807a]">
               Qty: {item.quantity}
             </span>
           )}
 
-          {/* Buy Again button in Order history mode */}
           {variant === 'order' && onReorder && (
             <button
               type="button"

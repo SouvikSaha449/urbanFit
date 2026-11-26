@@ -1,5 +1,7 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 const STORAGE_KEY = 'urbanfit_cookie_consent'
 
@@ -9,7 +11,7 @@ export default function CookieBanner() {
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) {
-      // Small delay on first load
+
       const timer = setTimeout(() => setShow(true), 1200)
       return () => clearTimeout(timer)
     }
@@ -43,7 +45,7 @@ export default function CookieBanner() {
           </h4>
           <p className="mt-1 text-[11px] leading-relaxed text-[#5d534f]">
             We use cookies to personalize your shopping lookbook, remember your bag, and analyze performance in compliance with DPDPA &amp; GDPR.{' '}
-            <Link to="/privacy" className="text-[#b0875a] underline underline-offset-2">
+            <Link href="/privacy" className="text-[#b0875a] underline underline-offset-2">
               Privacy Policy
             </Link>
           </p>

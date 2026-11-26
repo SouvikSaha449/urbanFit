@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import QuantityStepper from '../components/ui/QuantityStepper'
+import QuantityStepper from '@/components/ui/QuantityStepper'
 
 describe('<QuantityStepper /> UI Primitive', () => {
   it('increments quantity when plus button is clicked', () => {

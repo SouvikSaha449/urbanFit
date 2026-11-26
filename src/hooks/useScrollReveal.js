@@ -1,15 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 
-/**
- * useScrollReveal — Viewport Intersection Hook
- *
- * Observes DOM element entrance into the viewport to trigger fluid entrance animations.
- *
- * @param {{ threshold?: number, rootMargin?: string, triggerOnce?: boolean }} [options]
- */
 export function useScrollReveal({
-  threshold = 0.15,
-  rootMargin = '0px 0px -50px 0px',
+  threshold = 0.01,
+  rootMargin = '0px 0px 80px 0px',
   triggerOnce = true,
 } = {}) {
   const ref = useRef(null)
@@ -19,6 +12,19 @@ export function useScrollReveal({
     const node = ref.current
     if (!node || typeof IntersectionObserver === 'undefined') {
       setIsVisible(true)
+      return
+    }
+
+    const checkInView = () => {
+      const rect = node.getBoundingClientRect()
+      if (rect.top < window.innerHeight + 80) {
+        setIsVisible(true)
+        return true
+      }
+      return false
+    }
+
+    if (checkInView() && triggerOnce) {
       return
     }
 
@@ -37,7 +43,19 @@ export function useScrollReveal({
     )
 
     observer.observe(node)
-    return () => observer.disconnect()
+
+    const onScroll = () => {
+      if (checkInView() && triggerOnce) {
+        window.removeEventListener('scroll', onScroll, true)
+        observer.disconnect()
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true, capture: true })
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('scroll', onScroll, true)
+    }
   }, [threshold, rootMargin, triggerOnce])
 
   return [ref, isVisible]

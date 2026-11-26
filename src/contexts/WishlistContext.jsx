@@ -1,14 +1,17 @@
+'use client'
+
 import {
   createContext,
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   useCallback,
 } from 'react'
-import { auth } from '../firebase'
+import { auth } from '@/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
-import { syncWishlistToFirestore, getUserFromFirestore } from '../utils/firestoreService'
+import { syncWishlistToFirestore, getUserFromFirestore } from '@/utils/firestoreService'
 
 const WishlistStateContext = createContext(null)
 const WishlistDispatchContext = createContext(null)
@@ -24,10 +27,20 @@ function readStoredWishlist() {
 }
 
 export function WishlistProvider({ children }) {
-  const [items, setItems] = useState(readStoredWishlist)
+  const [items, setItems] = useState([])
   const [currentUser, setCurrentUser] = useState(null)
+  const hasHydratedRef = useRef(false)
 
-  // Listen to Auth State and hydrate wishlist from Firestore / migrate local items
+  useEffect(() => {
+    queueMicrotask(() => {
+      const stored = readStoredWishlist()
+      hasHydratedRef.current = true
+      if (stored.length > 0) {
+        setItems(stored)
+      }
+    })
+  }, [])
+
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user)
@@ -35,9 +48,9 @@ export function WishlistProvider({ children }) {
         try {
           const localItems = readStoredWishlist()
           const cloudUser = await getUserFromFirestore(user)
-          
+
           if (cloudUser?.wishlist && Array.isArray(cloudUser.wishlist) && cloudUser.wishlist.length > 0) {
-            // Merge local and cloud items without duplicates
+
             const merged = [...cloudUser.wishlist]
             localItems.forEach((lItem) => {
               if (!merged.some((m) => String(m.id) === String(lItem.id))) {
@@ -47,7 +60,7 @@ export function WishlistProvider({ children }) {
             setItems(merged)
             syncWishlistToFirestore(user, merged)
           } else if (localItems.length > 0) {
-            // Push pre-existing local wishlist items to Cloud Firestore immediately
+
             syncWishlistToFirestore(user, localItems)
           }
         } catch (err) {
@@ -58,8 +71,8 @@ export function WishlistProvider({ children }) {
     return () => unsubscribe()
   }, [])
 
-  // 1. Sync to localStorage & Cloud Firestore (debounced)
   useEffect(() => {
+    if (!hasHydratedRef.current) return
     try {
       window.localStorage.setItem(wishlistStorageKey, JSON.stringify(items))
       if (currentUser?.uid) {
@@ -71,7 +84,6 @@ export function WishlistProvider({ children }) {
     } catch {}
   }, [items, currentUser])
 
-  // 2. Multi-Tab Live Sync
   useEffect(() => {
     function handleStorage(event) {
       if (event.key === wishlistStorageKey && event.newValue) {
@@ -86,7 +98,6 @@ export function WishlistProvider({ children }) {
     return () => window.removeEventListener('storage', handleStorage)
   }, [])
 
-  // 3. Stable Action Dispatches
   const toggleWishlist = useCallback((product) => {
     setItems((current) =>
       current.some((item) => String(item.id) === String(product.id))
@@ -106,7 +117,6 @@ export function WishlistProvider({ children }) {
     [toggleWishlist, removeFromWishlist]
   )
 
-  // 4. Computed State
   const stateValue = useMemo(() => {
     const idsSet = new Set(items.map((item) => String(item.id)))
     return {

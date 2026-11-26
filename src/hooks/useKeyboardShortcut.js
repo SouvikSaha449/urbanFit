@@ -1,12 +1,5 @@
 import { useEffect } from 'react'
 
-/**
- * useKeyboardShortcut — Global keyboard shortcut listener
- *
- * @param {string} key - Target key ('/' | 'Escape' | 'k' | 'b')
- * @param {Function} callback - Function to execute
- * @param {{ metaKey?: boolean, ctrlKey?: boolean, altKey?: boolean, preventDefault?: boolean }} [options]
- */
 export function useKeyboardShortcut(
   key,
   callback,
@@ -14,7 +7,7 @@ export function useKeyboardShortcut(
 ) {
   useEffect(() => {
     function handleKeyDown(event) {
-      // Ignore shortcut when typing in input/textarea/select unless it is Escape
+
       const target = event.target
       const isInput =
         target.tagName === 'INPUT' ||

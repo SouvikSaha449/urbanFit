@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom'
-import PageShell from '../ui/PageShell'
-import OrderItemRow from '../ui/OrderItemRow'
-import PriceTag from '../ui/PriceTag'
-import { downloadOrderInvoice } from '../../utils/invoiceGenerator'
+import Link from 'next/link'
+import PageShell from '@/components/ui/PageShell'
+import OrderItemRow from '@/components/ui/OrderItemRow'
+import PriceTag from '@/components/ui/PriceTag'
+import { downloadOrderInvoice } from '@/utils/invoiceGenerator'
 
-// Enriched confirmation screen with order summary, track CTA, and delivery ETA.
+
 export default function ConfirmationScreen({ form, orderNumber, order, onContinue }) {
   const items = order?.items ?? []
   const total = order?.total ?? 0
@@ -14,7 +14,7 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
   return (
     <PageShell maxWidth="max-w-2xl" py="py-12 sm:py-16">
       <div className="flex flex-col items-center text-center">
-        {/* Success icon */}
+        
         <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#b0875a] text-3xl text-white shadow-[0_8px_32px_rgba(176,135,90,0.45)]">
           <i className="fa-solid fa-check" />
         </div>
@@ -30,7 +30,7 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
           )}
         </p>
 
-        {/* Order meta strip */}
+        
         <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
           <span className="rounded-full bg-[#f7eee7] px-4 py-1.5 text-xs font-bold text-[#b0875a] tracking-[0.1em]">
             Order {orderNumber}
@@ -45,7 +45,7 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
         </div>
       </div>
 
-      {/* Order item summary */}
+      
       {items.length > 0 && (
         <div className="mt-8 rounded-[20px] border border-[#efe4dc] bg-[#fffaf7] p-4 text-left space-y-2.5">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a] mb-3">
@@ -69,10 +69,10 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
         </div>
       )}
 
-      {/* CTAs */}
+      
       <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
-          to={`/track-order?id=${orderNumber}`}
+          href={`/track-order?id=${orderNumber}`}
           className="w-full sm:w-auto flex items-center justify-center gap-2 rounded-full bg-[#1c1713] px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#b0875a]"
         >
           <i className="fa-solid fa-location-dot text-[10px]" />
@@ -95,7 +95,7 @@ export default function ConfirmationScreen({ form, orderNumber, order, onContinu
         </button>
       </div>
 
-      {/* Delivery address */}
+      
       {form.address && (
         <p className="mt-6 text-center text-[11px] text-[#8a807a]">
           <i className="fa-solid fa-location-dot mr-1.5 text-[#b0875a]" />

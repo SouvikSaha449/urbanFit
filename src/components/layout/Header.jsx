@@ -1,5 +1,7 @@
+'use client'
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import PromoBar from './PromoBar'
 import MobileDrawer from './MobileDrawer'
 import NavLinks from './NavLinks'
@@ -18,39 +20,77 @@ export default function Header() {
         <PromoBar />
 
         <nav className="flex h-16 items-center bg-brand-dark lg:h-20 w-full min-w-0">
-          <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-3 sm:px-5 lg:hidden min-w-0">
-            <div className="flex items-center justify-start gap-1">
+
+          <div className="relative mx-auto flex h-full w-full max-w-[1440px] items-center justify-between px-3 sm:px-5 md:hidden min-w-0">
+
+            <div className="flex items-center">
               <button
-                className="rounded p-1.5 sm:p-2 text-brand-light transition-colors hover:text-brand-gold focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 cursor-pointer"
+                className="flex h-10 w-10 items-center justify-center rounded text-brand-light transition-colors hover:text-brand-gold focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 cursor-pointer"
                 onClick={() => setIsDrawerOpen(true)}
                 aria-label="Open menu"
               >
-                <i className="fa-solid fa-bars text-lg"></i>
+                <i className="fa-solid fa-bars text-xl" />
               </button>
+            </div>
+
+            <div className="absolute left-1/2 -translate-x-1/2">
+              <Link href="/" className="flex items-baseline gap-0 no-underline">
+                <span className="font-sans text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-brand-light uppercase">URBAN FIT</span>
+                <span className="font-sans text-[18px] sm:text-[20px] font-extrabold text-brand-gold">.</span>
+              </Link>
+            </div>
+
+            <div className="flex items-center gap-0.5">
               <button
-                className={`rounded p-1.5 sm:p-2 transition-colors cursor-pointer ${
-                  isSearchOpen ? 'text-brand-gold' : 'text-brand-light hover:text-brand-gold'
-                }`}
+                className={`flex h-10 w-10 items-center justify-center rounded transition-colors cursor-pointer ${isSearchOpen ? 'text-brand-gold' : 'text-brand-light hover:text-brand-gold'
+                  }`}
                 onClick={() => setIsSearchOpen((v) => !v)}
                 aria-label={isSearchOpen ? 'Close search' : 'Open search'}
               >
                 <i className={`fa-solid ${isSearchOpen ? 'fa-xmark' : 'fa-magnifying-glass'} text-base`} />
               </button>
+              <IconButtons onOpenCart={() => setIsCartOpen(true)} />
             </div>
-            <div className="absolute left-1/2 -translate-x-1/2">
-              <Link to="/" className="flex items-baseline gap-0 no-underline">
-                <span className="font-sans text-[17px] sm:text-[19px] font-extrabold tracking-[0.12em] text-brand-light uppercase">URBAN FIT</span>
-                <span className="font-sans text-[18px] sm:text-[20px] font-extrabold text-brand-gold">.</span>
-              </Link>
+          </div>
+
+          <div className="mx-auto hidden h-full w-full max-w-[1440px] items-center justify-between px-5 md:flex lg:hidden gap-3 min-w-0">
+
+            <Link href="/" className="flex items-baseline gap-0 no-underline shrink-0">
+              <span className="font-sans text-[17px] font-extrabold tracking-[0.12em] text-brand-light uppercase">URBAN FIT</span>
+              <span className="font-sans text-[18px] font-extrabold text-brand-gold">.</span>
+            </Link>
+
+            <div className="flex items-center h-full gap-0.5 min-w-0">
+              {[
+                { label: 'NEW IN', href: '/products' },
+                { label: 'WOMEN', href: '/products?group=women' },
+                { label: 'MEN', href: '/products?group=men' },
+                { label: 'SALE', href: '/products?discount=true' },
+              ].map(({ label, href }) => (
+                <Link
+                  key={label}
+                  href={href}
+                  className={`px-3 py-2 text-[11px] font-bold uppercase tracking-[0.1em] whitespace-nowrap transition-colors rounded ${label === 'SALE'
+                    ? 'text-brand-muted hover:text-brand-gold'
+                    : 'text-brand-muted hover:text-brand-light'
+                    }`}
+                >
+                  {label}
+                </Link>
+              ))}
             </div>
-            <div className="flex items-center justify-end">
+
+            <div className="flex items-center gap-2 shrink-0">
+              <div className="w-40 md:focus-within:w-60 transition-all duration-300">
+                <SearchComponent />
+              </div>
               <IconButtons onOpenCart={() => setIsCartOpen(true)} />
             </div>
           </div>
 
           <div className="mx-auto hidden h-full w-full max-w-[1440px] items-center justify-between px-4 lg:px-6 xl:px-10 lg:flex gap-2 xl:gap-4">
             <div className="flex items-center h-full shrink-0">
-              <Link to="/" className="flex items-baseline gap-0 no-underline shrink-0">
+              <Link href="/" className="flex items-baseline gap-0 no-underline shrink-0">
                 <span className="font-sans text-[18px] xl:text-[19px] font-extrabold tracking-[0.12em] text-brand-light uppercase">URBAN FIT</span>
                 <span className="font-sans text-[19px] xl:text-[20px] font-extrabold text-brand-gold">.</span>
               </Link>
@@ -65,9 +105,8 @@ export default function Header() {
           </div>
         </nav>
 
-        {/* Mobile Expandable Search Bar */}
         {isSearchOpen && (
-          <div className="border-t border-brand-brown bg-brand-dark px-3 sm:px-4 py-2 lg:hidden w-full min-w-0 animate-in slide-in-from-top-2 duration-150">
+          <div className="border-t border-brand-brown bg-brand-dark px-3 sm:px-4 py-2 md:hidden w-full min-w-0 animate-in slide-in-from-top-2 duration-150">
             <SearchComponent autoFocus onClose={() => setIsSearchOpen(false)} />
           </div>
         )}

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { createPortal } from 'react-dom'
-import { useScrollLock } from '../../utils/scrollLock'
+import { useScrollLock } from '@/utils/scrollLock'
 
 export default function ProductLightbox({
   isOpen,
@@ -13,16 +13,16 @@ export default function ProductLightbox({
   useScrollLock(isOpen)
   const [zoomLevel, setZoomLevel] = useState(1)
   const [offset, setOffset] = useState({ x: 0, y: 0 })
+  const [prevIndex, setPrevIndex] = useState(selectedIndex)
   const [isDragging, setIsDragging] = useState(false)
   const dragStartRef = useRef({ x: 0, y: 0, startOffsetX: 0, startOffsetY: 0 })
 
-  // Reset zoom on slide change
-  useEffect(() => {
+  if (prevIndex !== selectedIndex) {
+    setPrevIndex(selectedIndex)
     setZoomLevel(1)
     setOffset({ x: 0, y: 0 })
-  }, [selectedIndex])
+  }
 
-  // Keyboard navigation
   useEffect(() => {
     if (!isOpen) return
 
@@ -84,7 +84,7 @@ export default function ProductLightbox({
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
     >
-      {/* Top Controls Bar */}
+
       <div className="flex h-16 items-center justify-between px-6 border-b border-white/10 shrink-0">
         <div>
           <p className="text-xs font-bold uppercase tracking-wider text-[#d4af37]">{title}</p>
@@ -114,9 +114,8 @@ export default function ProductLightbox({
         </div>
       </div>
 
-      {/* Main Canvas */}
       <div className="relative flex-1 flex items-center justify-center overflow-hidden p-4">
-        {/* Previous Button */}
+
         {images.length > 1 && (
           <button
             type="button"
@@ -129,7 +128,6 @@ export default function ProductLightbox({
           </button>
         )}
 
-        {/* Current Image with Pan & Zoom */}
         <div
           className={`relative max-h-full max-w-full transition-transform ${
             isDragging ? 'cursor-grabbing duration-0' : zoomLevel > 1 ? 'cursor-grab duration-200' : 'cursor-zoom-in duration-200'
@@ -148,7 +146,6 @@ export default function ProductLightbox({
           />
         </div>
 
-        {/* Next Button */}
         {images.length > 1 && (
           <button
             type="button"
@@ -164,7 +161,6 @@ export default function ProductLightbox({
         )}
       </div>
 
-      {/* Bottom Thumbnail Strip */}
       {images.length > 1 && (
         <div className="flex h-20 items-center justify-center gap-3 border-t border-white/10 px-6 shrink-0 overflow-x-auto">
           {images.map((img, idx) => (

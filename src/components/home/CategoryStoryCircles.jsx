@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
+import Image from 'next/image'
 
 const CATEGORY_STORIES = [
   {
@@ -43,24 +44,26 @@ export default function CategoryStoryCircles() {
   return (
     <section className="border-b border-[#efe4dc] bg-[#fffaf7] py-6 sm:py-8">
       <div className="mx-auto max-w-7xl px-4">
-        {/* Horizontal touch scroll strip */}
+
         <div className="flex items-center justify-start sm:justify-center gap-4 sm:gap-8 overflow-x-auto no-scrollbar pb-1">
           {CATEGORY_STORIES.map((cat, idx) => (
             <Link
               key={idx}
-              to={cat.link}
+              href={cat.link}
               className="group flex flex-col items-center gap-2 shrink-0 cursor-pointer text-center"
             >
               <div className="relative">
-                {/* Ring container */}
-                <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-full p-[2px] ring-2 ring-[#b0875a]/40 transition-all duration-300 group-hover:ring-[#b0875a] group-hover:scale-105 shadow-sm bg-white">
-                  <img
+
+                <div className="relative h-16 w-16 sm:h-20 sm:w-20 rounded-full p-[2px] ring-2 ring-[#b0875a]/40 transition-all duration-300 group-hover:ring-[#b0875a] group-hover:scale-105 shadow-sm bg-white overflow-hidden">
+                  <Image
                     src={cat.image}
                     alt={cat.name}
-                    className="h-full w-full rounded-full object-cover"
+                    fill
+                    sizes="80px"
+                    className="rounded-full object-cover"
                   />
                 </div>
-                {/* Mini Tag Badge */}
+
                 <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 rounded-full bg-[#1c1713] px-2 py-0.5 text-[8px] font-bold uppercase tracking-[0.1em] text-white shadow-xs group-hover:bg-[#b0875a] transition">
                   {cat.tag}
                 </span>

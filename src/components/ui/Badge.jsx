@@ -1,11 +1,3 @@
-/**
- * Badge — Standardized Status, Promo, & Stock Indicator Primitive
- *
- * @param {'sale'|'success'|'warning'|'error'|'gold'|'neutral'|'dark'} [variant='neutral']
- * @param {'xs'|'sm'|'md'} [size='sm']
- * @param {boolean} [dot=false] - Optional live pulsing status dot
- * @param {React.ReactNode} children
- */
 export default function Badge({
   variant = 'neutral',
   size = 'sm',

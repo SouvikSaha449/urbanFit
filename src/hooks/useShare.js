@@ -1,9 +1,6 @@
 import { useCallback } from 'react'
-import { toast } from '../utils/toast'
+import { toast } from '@/utils/toast'
 
-/**
- * useShare — Native Web Share API with Clipboard Auto-Fallback
- */
 export function useShare() {
   const share = useCallback(async ({ title, text, url }) => {
     const shareData = {
@@ -17,11 +14,10 @@ export function useShare() {
         await navigator.share(shareData)
         return true
       } catch (err) {
-        if (err.name === 'AbortError') return false // User dismissed share sheet
+        if (err.name === 'AbortError') return false
       }
     }
 
-    // Fallback: Copy link to clipboard
     try {
       await navigator.clipboard.writeText(shareData.url)
       toast.success('Link copied to clipboard!')

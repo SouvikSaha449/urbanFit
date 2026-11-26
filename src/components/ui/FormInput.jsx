@@ -1,23 +1,5 @@
 import { useId } from 'react'
 
-/**
- * FormInput — Standardized Luxury Form Input Primitive
- *
- * Uses React 18+ useId() for deterministic, collision-free accessibility
- * bindings between label, input, and error descriptions.
- *
- * @param {string} label
- * @param {string} [name]
- * @param {string} [type='text']
- * @param {string|number} value
- * @param {Function} onChange
- * @param {string} [placeholder]
- * @param {string} [error]
- * @param {string} [helperText]
- * @param {string} [prefixIcon] - FontAwesome icon string (e.g. 'fa-magnifying-glass')
- * @param {string} [suffixIcon]
- * @param {boolean} [required=false]
- */
 export default function FormInput({
   label,
   name,

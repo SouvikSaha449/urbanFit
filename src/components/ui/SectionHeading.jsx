@@ -1,5 +1,3 @@
-// Eyebrow label + heading pattern used throughout the site.
-// label: small uppercase tag, title: main heading, as: heading tag ('h1'|'h2'|'h3')
 export default function SectionHeading({ label, title, as: Tag = 'h2', className = '' }) {
   return (
     <div className={className}>

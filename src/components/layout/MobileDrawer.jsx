@@ -1,8 +1,10 @@
-import { Link } from 'react-router-dom'
-import { useScrollLock } from '../../utils/scrollLock'
+import Link from 'next/link'
+import { useScrollLock } from '@/utils/scrollLock'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 export default function MobileDrawer({ isOpen, onClose }) {
   useScrollLock(isOpen)
+  const { currency, currencyCode, setCurrencyCode, currencies } = useCurrency()
 
   const shopLinks = [
     { label: 'NEW IN', href: '/products', badge: 'New', badgeColor: 'bg-[#b0875a] text-white' },
@@ -22,7 +24,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
 
   return (
     <>
-      {/* Backdrop */}
+
       <div
         className={`fixed inset-0 bg-black/60 backdrop-blur-xs z-1001 transition-opacity duration-300 ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'
@@ -31,7 +33,6 @@ export default function MobileDrawer({ isOpen, onClose }) {
         aria-hidden="true"
       />
 
-      {/* Slide-out Drawer Surface */}
       <div
         className={`fixed left-0 top-0 z-1002 flex h-screen w-[min(84vw,22rem)] flex-col bg-[#14100d] border-r border-[#2d2521] px-5 py-5 shadow-2xl transition-transform duration-300 ease-out overflow-y-auto ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
@@ -40,9 +41,9 @@ export default function MobileDrawer({ isOpen, onClose }) {
         aria-modal="true"
         aria-label="Navigation Menu"
       >
-        {/* Header */}
+
         <div className="flex items-center justify-between border-b border-[#2d2521] pb-4 shrink-0">
-          <Link to="/" onClick={onClose} className="flex items-baseline gap-0 no-underline">
+          <Link href="/" onClick={onClose} className="flex items-baseline gap-0 no-underline">
             <span className="text-lg font-extrabold uppercase tracking-[0.16em] text-[#faf6f2]">URBAN FIT</span>
             <span className="text-lg font-extrabold text-[#b0875a]">.</span>
           </Link>
@@ -55,7 +56,6 @@ export default function MobileDrawer({ isOpen, onClose }) {
           </button>
         </div>
 
-        {/* Shop Collections Section */}
         <div className="mt-5 shrink-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">
             Shop Collections
@@ -66,7 +66,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
               return (
                 <Link
                   key={link.label}
-                  to={link.href}
+                  href={link.href}
                   onClick={onClose}
                   className="flex items-center justify-between py-3.5 no-underline transition-colors group cursor-pointer"
                 >
@@ -91,7 +91,6 @@ export default function MobileDrawer({ isOpen, onClose }) {
           </nav>
         </div>
 
-        {/* Customer Care Section */}
         <div className="mt-6 pt-5 border-t border-[#2d2521] shrink-0">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">
             Customer Care &amp; Services
@@ -100,7 +99,7 @@ export default function MobileDrawer({ isOpen, onClose }) {
             {serviceLinks.map((link) => (
               <Link
                 key={link.label}
-                to={link.href}
+                href={link.href}
                 onClick={onClose}
                 className="flex items-center justify-between rounded-lg px-2.5 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#9c8e85] hover:text-white hover:bg-white/5 transition group cursor-pointer"
               >
@@ -114,7 +113,30 @@ export default function MobileDrawer({ isOpen, onClose }) {
           </nav>
         </div>
 
-        {/* Value Proposition Footer Strip */}
+        <div className="mt-6 pt-5 border-t border-[#2d2521] shrink-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a] mb-3">
+            Currency
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {currencies.map((c) => (
+              <button
+                key={c.code}
+                type="button"
+                onClick={() => setCurrencyCode(c.code)}
+                className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] font-bold transition cursor-pointer border ${
+                  currencyCode === c.code
+                    ? 'border-[#b0875a] bg-[#b0875a]/15 text-[#b0875a]'
+                    : 'border-[#2d2521] bg-transparent text-[#6b5e58] hover:border-[#6b5e58] hover:text-[#d9cdc4]'
+                }`}
+              >
+                <span>{c.flag}</span>
+                <span>{c.code}</span>
+                <span className="text-[9px] font-mono opacity-60">{c.symbol}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="mt-auto pt-6 pb-2 shrink-0">
           <div className="flex items-center gap-3 rounded-[14px] border border-[#2d2521] bg-[#1c1713] p-3.5">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#b0875a]/15 text-[#b0875a]">

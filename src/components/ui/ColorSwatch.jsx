@@ -1,4 +1,4 @@
-import { getColorMeta } from '../../utils/colors'
+import { getColorMeta } from '@/utils/colors'
 
 export default function ColorSwatch({
   color,

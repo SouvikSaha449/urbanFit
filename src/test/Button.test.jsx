@@ -1,7 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import { BrowserRouter } from 'react-router-dom'
-import Button from '../components/ui/Button'
+import Button from '@/components/ui/Button'
 
 describe('<Button /> UI Primitive', () => {
   it('renders standard button and fires onClick handler', () => {
@@ -24,11 +23,7 @@ describe('<Button /> UI Primitive', () => {
   })
 
   it('renders as a Link when to prop is provided', () => {
-    render(
-      <BrowserRouter>
-        <Button to="/checkout">Checkout Now</Button>
-      </BrowserRouter>
-    )
+    render(<Button to="/checkout">Checkout Now</Button>)
 
     const link = screen.getByRole('link', { name: /checkout now/i })
     expect(link).toHaveAttribute('href', '/checkout')

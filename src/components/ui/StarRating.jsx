@@ -1,5 +1,3 @@
-// Displays read-only star icons (filled/outlined) for a given rating.
-// size: 'sm' | 'lg'
 export default function StarRating({ rating, size = 'sm' }) {
   return (
     <span className="inline-flex gap-0.5">

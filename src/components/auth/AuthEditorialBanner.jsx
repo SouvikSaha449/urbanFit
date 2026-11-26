@@ -1,10 +1,7 @@
-/**
- * AuthEditorialBanner — Left-hand Editorial Brand Campaign Canvas with Member Privileges
- */
 export default function AuthEditorialBanner() {
   return (
     <div className="relative hidden lg:flex lg:col-span-5 xl:col-span-5 flex-col justify-between p-8 xl:p-12 overflow-hidden bg-[#1c1713] text-white select-none">
-      {/* Background Editorial Image */}
+
       <div
         className="absolute inset-0 bg-cover bg-center opacity-35 filter saturate-80"
         style={{
@@ -14,7 +11,6 @@ export default function AuthEditorialBanner() {
       />
       <div className="absolute inset-0 bg-gradient-to-t from-[#1c1713] via-[#1c1713]/70 to-transparent" />
 
-      {/* Top Brand Tag */}
       <div className="relative z-10">
         <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-3.5 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#d4c3b3]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#b0875a] animate-pulse" />
@@ -28,7 +24,6 @@ export default function AuthEditorialBanner() {
         </p>
       </div>
 
-      {/* Bottom Member Perks List */}
       <div className="relative z-10 space-y-3.5 pt-12">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#d4c3b3]/80">
           Exclusive Member Privileges

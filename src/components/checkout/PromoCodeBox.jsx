@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { useCart } from '../../contexts/CartContext'
-import { VALID_COUPONS } from '../cart/CartSummarySidebar'
+import { useCart } from '@/contexts/CartContext'
+import { VALID_COUPONS } from '@/components/cart/CartSummarySidebar'
 
-// Collapsible promo code input connected to CartContext
 export default function PromoCodeBox({ subtotal, onDiscount }) {
   const { coupon: applied, applyCoupon, removeCoupon } = useCart()
   const [open, setOpen]     = useState(false)

@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
 
 export default function AddAddressModal({ isOpen, onClose, onAdd }) {
   const { addToast } = useToast()
@@ -45,7 +45,7 @@ export default function AddAddressModal({ isOpen, onClose, onAdd }) {
       maxWidth="max-w-lg"
     >
       <form onSubmit={handleSaveAddress} className="space-y-3.5">
-        {/* Address Type */}
+
         <div className="flex gap-2">
           {['Home', 'Office', 'Other'].map((t) => (
             <button

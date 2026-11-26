@@ -1,8 +1,5 @@
-import { useOnlineStatus } from '../../hooks/useOnlineStatus'
+import { useOnlineStatus } from '@/hooks/useOnlineStatus'
 
-/**
- * OfflineBanner — Real-time connection drop warning badge
- */
 export default function OfflineBanner() {
   const isOnline = useOnlineStatus()
 

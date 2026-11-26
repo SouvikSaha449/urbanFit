@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
+import Image from 'next/image'
 
 const COMMUNITY_LOOKS = [
   {
@@ -60,33 +61,31 @@ export default function CommunityUGCSection() {
         </a>
       </div>
 
-      {/* UGC Cards Grid: 2 cols on mobile, 4 on tablet/desktop */}
       <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {COMMUNITY_LOOKS.map((look, idx) => (
           <div
             key={idx}
             className="group relative overflow-hidden rounded-[18px] sm:rounded-[22px] bg-[#1c1713] aspect-[4/5] shadow-xs"
           >
-            <img
+            <Image
               src={look.image}
               alt={`Look by ${look.handle}`}
-              loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              fill
+              sizes="(max-width: 768px) 50vw, 25vw"
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
             />
-            {/* Dark gradient */}
+
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-            {/* Top handle badge */}
             <div className="absolute left-2.5 top-2.5">
               <span className="rounded-full bg-black/50 backdrop-blur-md px-2.5 py-1 text-[9px] font-bold text-white tracking-wide">
                 {look.handle}
               </span>
             </div>
 
-            {/* Bottom clickable product tag */}
             <div className="absolute inset-x-2.5 bottom-2.5">
               <Link
-                to={`/product/${look.productId}`}
+                href={`/product/${look.productId}`}
                 className="flex items-center justify-between gap-1.5 rounded-xl bg-white/95 backdrop-blur-md p-2 text-[#1c1713] transition hover:bg-white shadow-sm"
               >
                 <div className="min-w-0 flex-1">

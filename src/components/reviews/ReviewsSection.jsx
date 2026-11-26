@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import RatingSummary from './RatingSummary'
 import ReviewCard from './ReviewCard'
 import WriteReviewForm from './WriteReviewForm'
-import BaseModal from '../ui/BaseModal'
-import { fetchProductReviews, submitProductReview, calculateReviewStats } from '../../utils/firestore/reviews'
+import BaseModal from '@/components/ui/BaseModal'
+import { fetchProductReviews, submitProductReview, calculateReviewStats } from '@/utils/firestore/reviews'
 
-// Full reviews section: rating summary + review cards + write-review modal (Universal Fashion Benchmark).
+
 export default function ReviewsSection({ product }) {
   const [userReviews, setUserReviews] = useState([])
   const [modalOpen, setModalOpen]     = useState(false)
@@ -28,16 +28,16 @@ export default function ReviewsSection({ product }) {
 
   const allReviews = userReviews
 
-  // Apply star filtering
+  
   const filteredReviews = starFilter
     ? allReviews.filter((r) => r.rating === starFilter)
     : allReviews
 
-  // Apply sorting
+  
   const displayedReviews = [...filteredReviews].sort((a, b) => {
     if (sortBy === 'highest') return (b.rating || 5) - (a.rating || 5)
     if (sortBy === 'lowest') return (a.rating || 5) - (b.rating || 5)
-    // Default 'recent'
+    
     return new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
   })
 
@@ -63,7 +63,7 @@ export default function ReviewsSection({ product }) {
 
   return (
     <section className="mt-12 sm:mt-16 max-w-6xl mx-auto">
-      {/* 1. Header with Direct Call to Action */}
+      
       <div className="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-[#efe4dc] pb-5">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
@@ -88,7 +88,7 @@ export default function ReviewsSection({ product }) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-[290px_1fr]">
-        {/* 2. Left Summary Panel with Sizing & Recommendation Spectrum */}
+        
         <RatingSummary
           avgRating={avgRating}
           totalCount={totalCount}
@@ -102,9 +102,9 @@ export default function ReviewsSection({ product }) {
           activeStarFilter={starFilter}
         />
 
-        {/* 3. Right Review Feed */}
+        
         <div className="space-y-4">
-          {/* Sorting & Filter Toolbar (Nike / Alo Yoga / SSENSE Benchmark) */}
+          
           <div className="flex items-center justify-between gap-3 rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3 shadow-2xs">
             <div className="flex items-center gap-2 text-xs font-semibold text-[#4d4541]">
               <span>Sort by:</span>
@@ -180,7 +180,7 @@ export default function ReviewsSection({ product }) {
         </div>
       </div>
 
-      {/* Write review modal */}
+      
       <BaseModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}

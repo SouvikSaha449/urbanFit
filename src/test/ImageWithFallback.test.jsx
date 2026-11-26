@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import ImageWithFallback from '../components/ui/ImageWithFallback'
+import ImageWithFallback from '@/components/ui/ImageWithFallback'
 
 describe('<ImageWithFallback /> Progressive Image Primitive', () => {
   it('renders image element with src and alt', () => {

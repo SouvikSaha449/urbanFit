@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { useShare } from '../hooks/useShare'
+import { useShare } from '@/hooks/useShare'
 
 describe('useShare Hook', () => {
   beforeEach(() => {

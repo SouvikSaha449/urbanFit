@@ -1,10 +1,5 @@
 import { useState, useEffect } from 'react'
 
-/**
- * useOnlineStatus — Tracks browser network connectivity
- *
- * @returns {boolean} isOnline
- */
 export function useOnlineStatus() {
   const [isOnline, setIsOnline] = useState(() => {
     return typeof navigator !== 'undefined' && typeof navigator.onLine === 'boolean'

@@ -3,9 +3,6 @@ import { useState, useEffect, useCallback } from 'react'
 const STORAGE_KEY = 'urbanfit_recently_viewed'
 const MAX_ITEMS = 8
 
-/**
- * useRecentlyViewed — Manages persistent recently viewed products in localStorage
- */
 export function useRecentlyViewed() {
   const [recentlyViewed, setRecentlyViewed] = useState(() => {
     try {
@@ -16,7 +13,6 @@ export function useRecentlyViewed() {
     }
   })
 
-  // Add product to recently viewed
   const addProduct = useCallback((product) => {
     if (!product || !product.id) return
 

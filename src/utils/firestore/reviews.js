@@ -1,4 +1,4 @@
-import { db } from '../../firebase'
+import { db } from '@/firebase'
 import {
   collection,
   addDoc,
@@ -38,13 +38,11 @@ function saveLocalReview(productId, review) {
     all[productId].unshift(review)
     localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(all))
   } catch {
-    // ignore
+    
   }
 }
 
-/**
- * Fetch all verified customer reviews for a given product
- */
+
 export async function fetchProductReviews(productId) {
   const localList = getLocalReviews(productId)
 
@@ -65,7 +63,7 @@ export async function fetchProductReviews(productId) {
       ...doc.data(),
     }))
 
-    // Merge without duplicates
+    
     const combined = [...firestoreReviews]
     for (const loc of localList) {
       if (!combined.some((r) => r.id === loc.id || (r.text === loc.text && r.name === loc.name))) {
@@ -78,9 +76,7 @@ export async function fetchProductReviews(productId) {
   }
 }
 
-/**
- * Submit a new customer review for a product
- */
+
 export async function submitProductReview(productId, reviewData) {
   const overallRating = Number(reviewData.rating) || 5
   const newReview = {
@@ -99,10 +95,10 @@ export async function submitProductReview(productId, reviewData) {
     createdAt: new Date().toISOString(),
   }
 
-  // Always save locally immediately for optimistic UI
+  
   saveLocalReview(productId, newReview)
 
-  // Sync to Firestore in the background
+  
   if (isFirebaseConfigured()) {
     try {
       const reviewsRef = collection(db, 'reviews')
@@ -111,16 +107,14 @@ export async function submitProductReview(productId, reviewData) {
         serverCreatedAt: serverTimestamp(),
       })
     } catch {
-      // Local fallback is already active
+      
     }
   }
 
   return newReview
 }
 
-/**
- * Recalculate dynamic rating summary and attribute scores from an array of reviews
- */
+
 export function calculateReviewStats(reviews = [], baseRating = 4.8, baseReviewsCount = 120) {
   if (!Array.isArray(reviews) || reviews.length === 0) {
     const recPct = Math.min(98, Math.max(85, Math.round(baseRating * 19.5)))
@@ -181,7 +175,7 @@ export function calculateReviewStats(reviews = [], baseRating = 4.8, baseReviews
     distribution[s] = total > 0 ? Math.round((counts[s] / total) * 100) : 0
   }
 
-  // Sizing consensus
+  
   const fitBreakdown = totalWithFit > 0 ? {
     runsSmall: Math.round((fitCounts['Runs Small'] / totalWithFit) * 100),
     trueToSize: Math.round((fitCounts['True to Size'] / totalWithFit) * 100),
@@ -200,7 +194,7 @@ export function calculateReviewStats(reviews = [], baseRating = 4.8, baseReviews
     dominantPct: 90,
   }
 
-  // Width consensus
+  
   const widthBreakdown = totalWithWidth > 0 ? {
     narrow: Math.round((widthCounts['Narrow'] / totalWithWidth) * 100),
     standard: Math.round((widthCounts['Standard'] / totalWithWidth) * 100),

@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom'
-import { useWishlist } from '../../contexts/WishlistContext'
-import { useToast } from '../../contexts/ToastContext'
-import PriceTag from '../ui/PriceTag'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useWishlist } from '@/contexts/WishlistContext'
+import { useToast } from '@/contexts/ToastContext'
+import PriceTag from '@/components/ui/PriceTag'
 
 export default function CartItemCard({ item, onUpdateQuantity, onRemove }) {
   const { toggleWishlist, isWishlisted } = useWishlist()
@@ -22,11 +23,13 @@ export default function CartItemCard({ item, onUpdateQuantity, onRemove }) {
 
   return (
     <div className="grid grid-cols-[5.5rem_1fr] gap-3.5 rounded-[18px] border border-[#efe4dc] bg-white p-3.5 sm:grid-cols-[7rem_1fr] sm:gap-5 sm:p-4 shadow-2xs">
-      <Link to={`/product/${item.id}`} className="block overflow-hidden rounded-[12px] bg-[#f5f1ee] aspect-[3/4]">
-        <img
+      <Link href={`/product/${item.id}`} className="relative block overflow-hidden rounded-[12px] bg-[#f5f1ee] aspect-[3/4]">
+        <Image
           src={item.image}
           alt={item.title}
-          className="h-full w-full object-cover object-[center_top] transition-transform duration-300 hover:scale-105"
+          fill
+          sizes="(max-width: 640px) 88px, 112px"
+          className="object-cover object-[center_top] transition-transform duration-300 hover:scale-105"
         />
       </Link>
 
@@ -38,7 +41,7 @@ export default function CartItemCard({ item, onUpdateQuantity, onRemove }) {
                 {item.category?.replaceAll('-', ' ') || 'Apparel'}
               </p>
               <Link
-                to={`/product/${item.id}`}
+                href={`/product/${item.id}`}
                 className="text-sm font-bold uppercase tracking-wide text-[#1c1713] hover:text-[#b0875a] transition block mt-0.5 line-clamp-1"
               >
                 {item.title}
@@ -81,7 +84,7 @@ export default function CartItemCard({ item, onUpdateQuantity, onRemove }) {
         </div>
 
         <div className="flex items-center justify-between gap-3 border-t border-[#efe4dc]/60 pt-2.5">
-          {/* Stepper Quantity Control */}
+
           <div className="flex items-center rounded-full border border-[#d9cdc4] bg-[#fffaf7] p-0.5">
             <button
               type="button"
@@ -102,7 +105,6 @@ export default function CartItemCard({ item, onUpdateQuantity, onRemove }) {
             </button>
           </div>
 
-          {/* Move to Wishlist */}
           <button
             type="button"
             onClick={handleMoveToWishlist}

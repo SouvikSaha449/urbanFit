@@ -1,7 +1,10 @@
-import { NavLink } from "react-router-dom"
-import { useCart } from "../../contexts/CartContext"
-import { useWishlist } from "../../contexts/WishlistContext"
-import { useOrders } from "../../contexts/OrdersContext"
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useCart } from "@/contexts/CartContext"
+import { useWishlist } from "@/contexts/WishlistContext"
+import { useOrders } from "@/contexts/OrdersContext"
 
 const NAV_ITEMS = [
   { label: "Home", icon: "fa-house", to: "/", exact: true },
@@ -12,6 +15,7 @@ const NAV_ITEMS = [
 ]
 
 export default function BottomNav() {
+  const pathname = usePathname()
   const { totalItems: cartCount } = useCart()
   const { items: wishlistItems } = useWishlist()
   const { isAuthenticated } = useOrders()
@@ -34,16 +38,14 @@ export default function BottomNav() {
         {NAV_ITEMS.map(({ label, icon, to, exact }) => {
           const badge = getBadge(label)
           const href = label === "Account" && !isAuthenticated ? "/login" : to
+          const isActive = exact ? pathname === href : pathname.startsWith(href)
           return (
-            <NavLink
+            <Link
               key={label}
-              to={href}
-              end={exact}
-              className={({ isActive }) =>
-                `flex flex-col items-center justify-center gap-0.5 flex-1 h-full relative transition-colors duration-150 cursor-pointer ${
-                  isActive ? "text-[#b0875a]" : "text-[#6b5e58] hover:text-[#d9cdc4]"
-                }`
-              }
+              href={href}
+              className={`flex flex-col items-center justify-center gap-0.5 flex-1 h-full relative transition-colors duration-150 cursor-pointer ${
+                isActive ? "text-[#b0875a]" : "text-[#6b5e58] hover:text-[#d9cdc4]"
+              }`}
               aria-label={label}
             >
               <div className="relative">
@@ -55,7 +57,7 @@ export default function BottomNav() {
                 )}
               </div>
               <span className="text-[9px] font-bold uppercase tracking-[0.08em]">{label}</span>
-            </NavLink>
+            </Link>
           )
         })}
       </div>

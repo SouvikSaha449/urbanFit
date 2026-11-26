@@ -1,6 +1,8 @@
+'use client'
+
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useToast } from '../../contexts/ToastContext'
+import Link from 'next/link'
+import { useToast } from '@/contexts/ToastContext'
 
 const TRUST_PILLARS = [
   { icon: 'fa-truck-fast', title: 'Free Express Shipping', desc: 'On orders over ₹999' },
@@ -65,7 +67,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-16 sm:mt-24 border-t border-[#342a24] bg-[#14100d] text-[#f5f0ea] w-full min-w-0">
-      {/* 1. Trust Pillars Strip */}
+
       <div className="border-b border-[#241c17] bg-[#181310] py-5 sm:py-6">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-4 lg:gap-6">
@@ -84,12 +86,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* 2. Main Footer Navigation Grid */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:py-16 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-10 lg:gap-12 items-start text-left">
-          {/* Brand Info & Newsletter */}
+
           <div className="lg:col-span-2 space-y-4">
-            <Link to="/" className="flex items-baseline gap-0 no-underline">
+            <Link href="/" className="flex items-baseline gap-0 no-underline">
               <span className="font-sans text-xl font-extrabold tracking-[0.12em] text-white uppercase">
                 URBAN FIT
               </span>
@@ -122,7 +123,6 @@ export default function Footer() {
             </form>
           </div>
 
-          {/* Nav Columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title} className="space-y-3">
               <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">
@@ -132,7 +132,7 @@ export default function Footer() {
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
-                      to={link.href}
+                      href={link.href}
                       className="text-[#a99d95] hover:text-white transition duration-200"
                     >
                       {link.label}
@@ -144,9 +144,17 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* 3. Bottom Bar */}
         <div className="mt-12 border-t border-[#241c17] pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8a807a]">
-          <p>© {new Date().getFullYear()} UrbanFit Ltd. All rights reserved.</p>
+          <div className="flex items-center gap-4 flex-wrap justify-center sm:justify-start">
+            <p>© {new Date().getFullYear()} UrbanFit Ltd. All rights reserved.</p>
+            <Link
+              href="/flow-checker"
+              className="text-[#a99d95] hover:text-[#b0875a] transition flex items-center gap-1.5 font-semibold"
+            >
+              <i className="fa-solid fa-list-check text-[10px] text-[#b0875a]" />
+              <span>QA Flow Checker</span>
+            </Link>
+          </div>
 
           <div className="flex items-center gap-4">
             {SOCIAL_LINKS.map((s) => (

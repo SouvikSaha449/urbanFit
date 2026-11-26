@@ -1,12 +1,17 @@
+'use client'
+
 import { useState } from 'react'
+import { submitNewsletterAction } from '@/app/actions/storefront'
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    if (email.trim()) {
+    if (!email.trim()) return
+    const res = await submitNewsletterAction(email)
+    if (res?.ok) {
       setSubscribed(true)
     }
   }

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { submitProductReview, fetchProductReviews, calculateReviewStats } from '../utils/firestore/reviews'
+import { submitProductReview, fetchProductReviews, calculateReviewStats } from '@/utils/firestore/reviews'
 
 describe('Product Reviews Service', () => {
   beforeEach(() => {

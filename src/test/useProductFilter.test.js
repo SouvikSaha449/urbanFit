@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import { useProductFilter } from '../hooks/useProductFilter'
+import { useProductFilter } from '@/hooks/useProductFilter'
 
 const MOCK_PRODUCTS = [
   { id: 1, title: 'Linen Shirt', price: 1500, category: 'mens-shirts', colors: ['White', 'Olive'], rating: 4.8, originalPrice: 2000 },

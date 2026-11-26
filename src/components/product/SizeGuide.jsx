@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import BaseModal from '../ui/BaseModal'
-import SegmentedControl from '../ui/SegmentedControl'
+import BaseModal from '@/components/ui/BaseModal'
+import SegmentedControl from '@/components/ui/SegmentedControl'
 
 export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true, zIndex = 'z-[1300]' }) {
-  const [unit, setUnit] = useState('cm') // 'cm' | 'in'
+  const [unit, setUnit] = useState('cm')
 
   const cmData = [
     { size: 'XS', chest: '80–84', waist: '64–68', hip: '88–92' },
@@ -25,7 +25,7 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
 
   return (
     <>
-      {/* Sleek inline trigger button */}
+
       {showTrigger && (
         <button
           type="button"
@@ -40,7 +40,6 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
         </button>
       )}
 
-      {/* Modal Dialog */}
       <BaseModal
         isOpen={isOpen}
         onClose={onClose}
@@ -49,7 +48,7 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
         maxWidth="max-w-lg"
         zIndex={zIndex}
       >
-        {/* Unit Switcher */}
+
         <div className="flex items-center justify-between">
           <span className="text-xs text-[#5d534f]">Standard Body Dimensions</span>
           <SegmentedControl
@@ -63,7 +62,6 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
           />
         </div>
 
-        {/* Table */}
         <div className="mt-3 overflow-hidden rounded-[16px] border border-[#efe4dc] bg-[#fffaf7]">
           <table className="w-full text-center text-xs">
             <thead>
@@ -87,7 +85,6 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
           </table>
         </div>
 
-        {/* Measurement Tips */}
         <div className="mt-4 rounded-[14px] bg-[#f7f2ee] p-3.5 text-xs text-[#5d534f] space-y-1.5">
           <p className="font-bold text-[#1c1713] flex items-center gap-1.5">
             <i className="fa-solid fa-lightbulb text-[#b0875a]" />
@@ -100,7 +97,6 @@ export default function SizeGuide({ isOpen, onClose, onOpen, showTrigger = true,
           </ul>
         </div>
 
-        {/* Footer */}
         <div className="mt-5 flex items-center justify-between pt-3 border-t border-[#efe4dc]">
           <span className="text-[11px] text-[#8a807a]">Between sizes? Order one size up for a relaxed fit.</span>
           <button

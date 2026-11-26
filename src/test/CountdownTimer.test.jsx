@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import CountdownTimer from '../components/ui/CountdownTimer'
+import CountdownTimer from '@/components/ui/CountdownTimer'
 
 describe('<CountdownTimer /> Urgency Primitive', () => {
   it('renders countdown clock with hours, minutes, and seconds', () => {

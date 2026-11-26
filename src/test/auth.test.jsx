@@ -1,19 +1,16 @@
 import { describe, it, expect, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
-import LoginForm from '../components/auth/LoginForm'
-import SignupForm from '../components/auth/SignupForm'
-import ForgotPasswordModal from '../components/auth/ForgotPasswordModal'
-import { OrdersProvider } from '../contexts/OrdersContext'
-import { ToastProvider } from '../contexts/ToastContext'
+import LoginForm from '@/components/auth/LoginForm'
+import SignupForm from '@/components/auth/SignupForm'
+import ForgotPasswordModal from '@/components/auth/ForgotPasswordModal'
+import { OrdersProvider } from '@/contexts/OrdersContext'
+import { ToastProvider } from '@/contexts/ToastContext'
 
 function renderWithProviders(ui) {
   return render(
-    <MemoryRouter>
-      <ToastProvider>
-        <OrdersProvider>{ui}</OrdersProvider>
-      </ToastProvider>
-    </MemoryRouter>
+    <ToastProvider>
+      <OrdersProvider>{ui}</OrdersProvider>
+    </ToastProvider>
   )
 }
 
@@ -24,13 +21,11 @@ describe('Authentication Components', () => {
 
     renderWithProviders(<LoginForm onForgotPassword={onForgot} onSwitchToSignup={onSwitch} />)
 
-    // Form inputs exist
     const emailInput = screen.getByPlaceholderText('name@example.com')
     const passwordInput = screen.getByPlaceholderText('Enter your password')
     expect(emailInput).toBeInTheDocument()
     expect(passwordInput).toBeInTheDocument()
 
-    // Password visibility toggle works
     expect(passwordInput).toHaveAttribute('type', 'password')
     const toggleBtn = screen.getByLabelText('Show password')
     fireEvent.click(toggleBtn)
@@ -44,7 +39,6 @@ describe('Authentication Components', () => {
     expect(screen.getByPlaceholderText('e.g. Vikram Sharma')).toBeInTheDocument()
     expect(screen.getByText(/Instant ₹250 Member Welcome Reward/i)).toBeInTheDocument()
 
-    // Password strength updates dynamically
     const passwordInput = screen.getByPlaceholderText('At least 6 characters')
     fireEvent.change(passwordInput, { target: { value: 'short' } })
     expect(screen.getByText(/Weak/i)).toBeInTheDocument()

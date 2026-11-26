@@ -1,6 +1,6 @@
 import { memo } from 'react'
-import { getColorMeta } from '../../utils/colors'
-import { useCurrency } from '../../contexts/CurrencyContext'
+import { getColorMeta } from '@/utils/colors'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 const DISCOUNT_OPTIONS = [
@@ -59,7 +59,7 @@ const FilterSidebar = memo(function FilterSidebar({
 
   return (
     <div className="flex flex-col gap-6 text-left">
-      {/* 1. In-Stock Switch */}
+
       <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3.5">
         <label className="flex items-center justify-between text-xs font-bold text-[#1c1713] cursor-pointer">
           <span className="flex items-center gap-2">
@@ -77,17 +77,15 @@ const FilterSidebar = memo(function FilterSidebar({
         </label>
       </div>
 
-      {/* 2. Price Range */}
       <div>
         {label('Price Range')}
         <div className="space-y-2">
-          {/* Price labels */}
+
           <div className="flex items-center justify-between text-xs font-bold text-[#1c1713]">
             <span>{formatPrice(0)}</span>
             <span>{formatPrice(filters.maxPrice)}</span>
           </div>
 
-          {/* Single slider */}
           <input
             type="range"
             min={0}
@@ -104,7 +102,6 @@ const FilterSidebar = memo(function FilterSidebar({
 
       <div className="h-px bg-[#efe4dc]" />
 
-      {/* 3. Sizes */}
       <div>
         {label('Sizes')}
         <div className="flex flex-wrap gap-2">
@@ -130,7 +127,6 @@ const FilterSidebar = memo(function FilterSidebar({
 
       <div className="h-px bg-[#efe4dc]" />
 
-      {/* 4. Colors */}
       <div>
         {label('Colours')}
         <div className="flex flex-wrap gap-2.5">
@@ -171,7 +167,6 @@ const FilterSidebar = memo(function FilterSidebar({
 
       <div className="h-px bg-[#efe4dc]" />
 
-      {/* 5. Discount Filter */}
       <div>
         {label('Minimum Discount')}
         <div className="space-y-1.5">

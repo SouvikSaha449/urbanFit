@@ -1,15 +1,3 @@
-/**
- * toast.js — Standalone Imperative Toast Dispatcher
- *
- * Allows firing toast alerts from anywhere in the codebase (including helper utilities,
- * network handlers, and outside the React component tree).
- *
- * Usage:
- * import { toast } from '../utils/toast'
- * toast.success('Added to bag!')
- * toast.error('Payment failed')
- */
-
 const listeners = new Set()
 
 export const toast = {

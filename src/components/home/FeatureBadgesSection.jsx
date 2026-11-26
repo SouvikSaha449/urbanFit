@@ -5,7 +5,6 @@ const FEATURES = [
   { title: 'Premium fabrics', text: 'Comfort-first styles for daily wear' },
 ]
 
-// 4-column trust/feature badges row
 export default function FeatureBadgesSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-12 md:py-16">

@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { useDebounce } from '../hooks/useDebounce'
+import { useDebounce } from '@/hooks/useDebounce'
 
 describe('useDebounce Hook', () => {
   beforeEach(() => {
@@ -18,11 +18,9 @@ describe('useDebounce Hook', () => {
 
     expect(result.current).toBe('linen')
 
-    // Update input rapidly
     rerender({ value: 'linen shirts', delay: 300 })
-    expect(result.current).toBe('linen') // Not updated yet
+    expect(result.current).toBe('linen')
 
-    // Fast-forward time
     act(() => {
       vi.advanceTimersByTime(300)
     })

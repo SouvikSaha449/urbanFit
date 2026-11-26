@@ -9,23 +9,10 @@ import {
 
 const DropdownContext = createContext(null)
 
-/**
- * DropdownMenu — Compound Component Pattern with Keyboard Navigation
- *
- * Usage:
- * <DropdownMenu>
- *   <DropdownMenu.Trigger>Sort By</DropdownMenu.Trigger>
- *   <DropdownMenu.Content>
- *     <DropdownMenu.Item onSelect={...}>Price: Low to High</DropdownMenu.Item>
- *     <DropdownMenu.Item onSelect={...}>Price: High to Low</DropdownMenu.Item>
- *   </DropdownMenu.Content>
- * </DropdownMenu>
- */
 export default function DropdownMenu({ children, className = '' }) {
   const [isOpen, setIsOpen] = useState(false)
   const menuRef = useRef(null)
 
-  // Click outside to close
   useEffect(() => {
     if (!isOpen) return
 

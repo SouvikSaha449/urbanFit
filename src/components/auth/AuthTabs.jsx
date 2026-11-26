@@ -1,6 +1,3 @@
-/**
- * AuthTabs — Mode switcher between "Sign In" and "Create Account"
- */
 export default function AuthTabs({ mode, onChangeMode }) {
   return (
     <div className="flex rounded-full bg-[#f0e8e0] p-1 mb-6 sm:mb-8">

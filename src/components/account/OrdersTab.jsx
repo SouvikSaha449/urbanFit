@@ -1,10 +1,10 @@
 import { useState, useMemo, useCallback } from 'react'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 import OrderDetailsModal from './OrderDetailsModal'
 import ReturnRequestModal from './ReturnRequestModal'
 import OrderCard from './OrderCard'
-import EmptyState from '../ui/EmptyState'
+import EmptyState from '@/components/ui/EmptyState'
 
 const STATUS_FILTERS = ['All', 'In Transit', 'Delivered', 'Cancelled']
 
@@ -58,9 +58,9 @@ export default function OrdersTab() {
 
   return (
     <div className="space-y-4 sm:space-y-6 w-full min-w-0 max-w-full">
-      {/* Header controls: Search & Status Filters */}
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between w-full min-w-0">
-        {/* Status Filters: scrollable row on mobile */}
+
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar w-full min-w-0 sm:w-auto sm:flex-wrap">
           {STATUS_FILTERS.map((st) => (
             <button
@@ -78,7 +78,6 @@ export default function OrdersTab() {
           ))}
         </div>
 
-        {/* Search Input */}
         <div className="relative w-full sm:w-60 sm:max-w-xs shrink-0">
           <i className="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-xs text-[#8a807a]" />
           <input
@@ -91,7 +90,6 @@ export default function OrdersTab() {
         </div>
       </div>
 
-      {/* Orders List / Empty State */}
       {filteredOrders.length === 0 ? (
         <div className="rounded-[24px] border border-dashed border-[#d9cdc4] bg-[#fffaf7] p-8 sm:p-12">
           <EmptyState
@@ -116,7 +114,6 @@ export default function OrdersTab() {
         </div>
       )}
 
-      {/* Reusable Modals */}
       <OrderDetailsModal
         order={selectedOrder}
         isOpen={Boolean(selectedOrder)}

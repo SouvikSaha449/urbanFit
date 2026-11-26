@@ -1,5 +1,7 @@
+'use client'
+
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import { toast } from '../utils/toast'
+import { toast } from '@/utils/toast'
 
 const ToastContext = createContext(null)
 const MAX_VISIBLE_TOASTS = 3
@@ -17,7 +19,7 @@ export function ToastProvider({ children }) {
 
       setToasts((prev) => {
         const next = [...prev, { id, message, type, action }]
-        // Clamp to maximum active toasts
+
         return next.slice(-MAX_VISIBLE_TOASTS)
       })
 
@@ -28,7 +30,6 @@ export function ToastProvider({ children }) {
     [removeToast]
   )
 
-  // Listen to imperative toast.success(), toast.error(), etc.
   useEffect(() => {
     return toast.subscribe((toastItem) => {
       addToast(toastItem)

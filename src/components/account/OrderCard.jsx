@@ -1,14 +1,12 @@
 import { memo } from 'react'
-import { Link } from 'react-router-dom'
-import OrderItemRow from '../ui/OrderItemRow'
-import PriceTag from '../ui/PriceTag'
-import Badge from '../ui/Badge'
-import DeliveryStepper from '../ui/DeliveryStepper'
-import { downloadOrderInvoice } from '../../utils/invoiceGenerator'
+import Link from 'next/link'
+import OrderItemRow from '@/components/ui/OrderItemRow'
+import PriceTag from '@/components/ui/PriceTag'
+import Badge from '@/components/ui/Badge'
+import DeliveryStepper from '@/components/ui/DeliveryStepper'
+import { downloadOrderInvoice } from '@/utils/invoiceGenerator'
 
-/**
- * OrderCard — Clean, Isolated Order History Card Component
- */
+
 const OrderCard = memo(function OrderCard({
   order,
   onViewDetails,
@@ -27,7 +25,7 @@ const OrderCard = memo(function OrderCard({
 
   return (
     <article className="rounded-[24px] border border-[#efe4dc] bg-white p-4 sm:p-6 shadow-2xs space-y-4">
-      {/* Header Info */}
+      
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#efe4dc] pb-3">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-full bg-[#f7eee7] text-[#b0875a] flex items-center justify-center font-bold text-sm shrink-0">
@@ -69,7 +67,7 @@ const OrderCard = memo(function OrderCard({
         </div>
       </div>
 
-      {/* Order Item Rows */}
+      
       <div className="space-y-2">
         {order.items?.map((item, idx) => (
           <OrderItemRow
@@ -80,14 +78,14 @@ const OrderCard = memo(function OrderCard({
         ))}
       </div>
 
-      {/* Mini Inline Delivery Stepper for Active Orders */}
+      
       {isInTransit && (
         <div className="border-t border-[#efe4dc] pt-2">
           <DeliveryStepper status={order.status} variant="compact" />
         </div>
       )}
 
-      {/* Footer Action Buttons */}
+      
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#efe4dc] pt-3">
         <div className="text-[11px] text-[#8a807a]">
           Payment: <span className="font-semibold text-[#1c1713]">{order.paymentMethod || 'Prepaid'}</span>
@@ -96,7 +94,7 @@ const OrderCard = memo(function OrderCard({
         <div className="flex items-center gap-2">
           {isInTransit && (
             <Link
-              to={`/track-order?id=${order.id}`}
+              href={`/track-order?id=${order.id}`}
               className="inline-flex items-center gap-1.5 rounded-full bg-[#1c1713] px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white hover:bg-[#b0875a] transition"
             >
               <i className="fa-solid fa-location-dot text-[9px]" />

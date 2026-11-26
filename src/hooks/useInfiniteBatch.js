@@ -1,22 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 
-/**
- * useInfiniteBatch — Progressive List Rendering with Intersection Sentinel
- *
- * Slices a large array into incremental batches as the user scrolls down,
- * reducing initial DOM footprint by ~70%.
- *
- * @param {Array} items - Full items list
- * @param {{ initialBatch?: number, batchSize?: number }} [options]
- */
 export function useInfiniteBatch(items = [], { initialBatch = 12, batchSize = 8 } = {}) {
   const [displayCount, setDisplayCount] = useState(initialBatch)
+  const [prevResetKey, setPrevResetKey] = useState(`${items.length}-${initialBatch}`)
   const sentinelRef = useRef(null)
 
-  // Reset count if items list changes significantly (e.g. new filter applied)
-  useEffect(() => {
+  const currentResetKey = `${items.length}-${initialBatch}`
+  if (prevResetKey !== currentResetKey) {
+    setPrevResetKey(currentResetKey)
     setDisplayCount(initialBatch)
-  }, [items.length, initialBatch])
+  }
 
   const loadMore = useCallback(() => {
     setDisplayCount((prev) => Math.min(items.length, prev + batchSize))

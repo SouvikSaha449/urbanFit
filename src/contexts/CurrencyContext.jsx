@@ -1,3 +1,5 @@
+'use client'
+
 import { createContext, useContext, useEffect, useState } from 'react'
 
 export const CURRENCIES = {
@@ -18,14 +20,18 @@ const CurrencyContext = createContext({
 })
 
 export function CurrencyProvider({ children }) {
-  const [currencyCode, setCurrencyCodeState] = useState(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY)
-      return saved && CURRENCIES[saved] ? saved : 'INR'
-    } catch {
-      return 'INR'
-    }
-  })
+  const [currencyCode, setCurrencyCodeState] = useState('INR')
+
+  useEffect(() => {
+    queueMicrotask(() => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY)
+        if (saved && CURRENCIES[saved]) {
+          setCurrencyCodeState(saved)
+        }
+      } catch {}
+    })
+  }, [])
 
   const currentCurrency = CURRENCIES[currencyCode] || CURRENCIES.INR
 

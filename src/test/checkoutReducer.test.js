@@ -3,7 +3,7 @@ import {
   checkoutReducer,
   initialCheckoutState,
   CHECKOUT_STEPS,
-} from '../reducers/checkoutReducer'
+} from '@/reducers/checkoutReducer'
 
 describe('checkoutReducer State Machine', () => {
   it('updates current step from shipping to payment', () => {

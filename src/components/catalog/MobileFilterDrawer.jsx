@@ -44,17 +44,15 @@ export default function MobileFilterDrawer({
 
   return (
     <>
-      {/* Backdrop — blocks interaction with background */}
+
       <div
         className="fixed inset-0 z-[1001] bg-black/60 backdrop-blur-sm touch-none"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      {/* Full-screen drawer */}
       <div className="fixed inset-0 z-[1002] flex flex-col bg-white">
 
-        {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-4 border-b border-[#efe4dc] shrink-0">
           <p className="text-sm font-bold uppercase tracking-[0.18em] text-[#1c1713]">Filter & Sort</p>
           <button
@@ -66,10 +64,8 @@ export default function MobileFilterDrawer({
           </button>
         </div>
 
-        {/* Scrollable content */}
         <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 py-5 space-y-6">
 
-          {/* Sort By section */}
           <div>
             <p className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#8a807a] mb-3">Sort By</p>
             <div className="space-y-2">
@@ -95,10 +91,8 @@ export default function MobileFilterDrawer({
             </div>
           </div>
 
-          {/* Divider */}
           <div className="h-px bg-[#efe4dc]" />
 
-          {/* Filters */}
           <FilterSidebar
             allProducts={allProducts}
             filters={filters}
@@ -108,7 +102,6 @@ export default function MobileFilterDrawer({
           />
         </div>
 
-        {/* Sticky footer */}
         <div className="shrink-0 border-t border-[#efe4dc] bg-white px-6 py-4 flex items-center gap-3">
           {hasActiveFilters && (
             <button

@@ -1,4 +1,7 @@
-import { Link, useNavigate } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 
 export default function PageHeaderNav({
   backTo,
@@ -7,20 +10,18 @@ export default function PageHeaderNav({
   breadcrumbs = [],
   className = 'mb-6 sm:mb-8'
 }) {
-  const navigate = useNavigate()
+  const router = useRouter()
 
   function handleBackClick(e) {
     if (onBack) {
       e.preventDefault()
       onBack()
-    } else if (backTo) {
-      // Standard link navigation happens
-    } else {
+    } else if (!backTo) {
       e.preventDefault()
       if (window.history.length > 1) {
-        navigate(-1)
+        router.back()
       } else {
-        navigate('/')
+        router.push('/')
       }
     }
   }
@@ -29,7 +30,7 @@ export default function PageHeaderNav({
     <div
       className={`flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b border-[#efe4dc]/70 pb-3.5 sm:pb-4 ${className} w-full min-w-0`}
     >
-      {/* LEFT: Hierarchical Breadcrumb Navigation */}
+
       {breadcrumbs.length > 0 ? (
         <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 text-xs text-[#8a807a] min-w-0">
           {breadcrumbs.map((crumb, idx) => {
@@ -43,7 +44,7 @@ export default function PageHeaderNav({
                   </span>
                 ) : crumb.href ? (
                   <Link
-                    to={crumb.href}
+                    href={crumb.href}
                     className="font-medium text-[#8a807a] hover:text-[#1c1713] hover:underline transition truncate"
                   >
                     {crumb.label}
@@ -65,11 +66,10 @@ export default function PageHeaderNav({
         <div />
       )}
 
-      {/* RIGHT (Desktop) / ROW 2 (Mobile): Distinguished Back Button */}
       <div className="flex items-center shrink-0 self-start sm:self-center">
         {backTo && !onBack ? (
           <Link
-            to={backTo}
+            href={backTo}
             className="group inline-flex items-center gap-1.5 rounded-full border border-[#d9cdc4] bg-white px-3.5 py-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] text-[#1c1713] transition hover:border-[#b0875a] hover:bg-[#fffaf7] hover:text-[#b0875a] shadow-2xs shrink-0"
             aria-label={backLabel}
           >

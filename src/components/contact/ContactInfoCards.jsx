@@ -1,7 +1,7 @@
 export default function ContactInfoCards() {
   return (
     <div className="space-y-4">
-      {/* WhatsApp Express Card */}
+
       <div className="rounded-[24px] border border-[#efe4dc] bg-[#eef7f0] p-6 space-y-3">
         <div className="flex items-center gap-2.5 text-[#2e683b]">
           <i className="fa-brands fa-whatsapp text-2xl" />
@@ -20,7 +20,6 @@ export default function ContactInfoCards() {
         </a>
       </div>
 
-      {/* Operational Hours */}
       <div className="rounded-[24px] border border-[#efe4dc] bg-[#fffaf7] p-6 space-y-3 text-xs">
         <div className="flex items-center gap-2 text-[#b0875a]">
           <i className="fa-solid fa-clock text-base" />
@@ -32,7 +31,6 @@ export default function ContactInfoCards() {
         </div>
       </div>
 
-      {/* Direct channels */}
       <div className="rounded-[24px] border border-[#efe4dc] bg-white p-6 space-y-3 text-xs">
         <h3 className="font-bold uppercase tracking-[0.1em] text-[#1c1713]">Direct Channels</h3>
         <div className="space-y-2 text-[#4d4541]">

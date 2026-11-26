@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import InteractiveStars from '../ui/InteractiveStars'
-import { useCurrency } from '../../contexts/CurrencyContext'
+import InteractiveStars from '@/components/ui/InteractiveStars'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 function FieldError({ error }) {
   if (!error) return null
@@ -19,7 +19,7 @@ const STAR_SENTIMENTS = {
   1: 'Poor (1/5)',
 }
 
-// Universal E-Commerce Review Modal (Nike / Alo Yoga / Lululemon / H&M / Zara Benchmark)
+
 export default function WriteReviewForm({ product, onClose, onSubmit }) {
   const { formatPrice } = useCurrency()
   const isFootwear = Boolean(
@@ -93,7 +93,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4 sm:space-y-5">
-      {/* 1. Visual Product Header (Alo Yoga / Nike / Zara Benchmark) */}
+      
       <div className="flex items-center gap-3.5 rounded-[18px] border border-[#efe4dc] bg-[#fffaf7] p-3 shadow-2xs">
         <img
           src={product.image}
@@ -109,7 +109,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         </div>
       </div>
 
-      {/* 2. Direct Overall Star Rating with Dynamic Sentiment */}
+      
       <div className="rounded-[18px] border border-[#efe4dc] bg-white p-4 shadow-2xs">
         <div className="flex items-center justify-between">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
@@ -132,9 +132,9 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         <FieldError error={errors.rating} />
       </div>
 
-      {/* 3. Category-Aware Sizing & Fit Section */}
+      
       <div className="rounded-[18px] border border-[#efe4dc] bg-[#fffaf7] p-4 space-y-4">
-        {/* Sizing / Fit Experience */}
+        
         <div>
           <div className="mb-1.5 flex justify-between items-center text-xs font-semibold text-[#1c1713]">
             <span>{isFootwear ? 'Shoe Sizing' : 'Fit Experience'}</span>
@@ -157,7 +157,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
           </div>
         </div>
 
-        {/* Footwear-Specific Metric: Width Feel (Nike / On Running / Allbirds) */}
+        
         {isFootwear && (
           <div className="pt-2 border-t border-[#efe4dc]/70">
             <div className="mb-1.5 flex justify-between items-center text-xs font-semibold text-[#1c1713]">
@@ -183,7 +183,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         )}
       </div>
 
-      {/* 4. Recommendation Toggle (Nike / Lululemon / Zara) */}
+      
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 rounded-[16px] border border-[#efe4dc] bg-white p-3.5 shadow-2xs">
         <span className="text-xs font-semibold text-[#1c1713]">Would you recommend this item?</span>
         <div className="flex gap-2">
@@ -212,7 +212,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         </div>
       </div>
 
-      {/* 5. Reviewer Name */}
+      
       <div>
         <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
           Your name <span className="text-[#b56c51]">*</span>
@@ -227,7 +227,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         <FieldError error={errors.name} />
       </div>
 
-      {/* 6. Review Headline */}
+      
       <div>
         <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
           Review headline{' '}
@@ -242,7 +242,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         />
       </div>
 
-      {/* 7. Review Text Body */}
+      
       <div>
         <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
           Your review <span className="text-[#b56c51]">*</span>
@@ -263,7 +263,7 @@ export default function WriteReviewForm({ product, onClose, onSubmit }) {
         </div>
       </div>
 
-      {/* Submit Button */}
+      
       <button
         type="submit"
         className="w-full rounded-full bg-[#1c1713] py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#b0875a] shadow-md cursor-pointer flex items-center justify-center gap-2"

@@ -16,9 +16,6 @@ import {
   formatDate,
 } from './core'
 
-/**
- * Hydrates complete customer account from Root + All Subcollections
- */
 export async function getUserFromFirestore(userOrUid) {
   const userRef = getUserDocRef(userOrUid)
   if (!userRef) return null
@@ -76,9 +73,6 @@ export async function getUserFromFirestore(userOrUid) {
   }
 }
 
-/**
- * Initializes or updates user documents on Auth
- */
 export async function syncUserDocumentOnAuth(authUser, extraProfile = {}) {
   const userRef = getUserDocRef(authUser, extraProfile.name)
   if (!userRef) return null
@@ -141,9 +135,6 @@ export async function syncUserDocumentOnAuth(authUser, extraProfile = {}) {
   }
 }
 
-/**
- * Subscribes to real-time updates for customer profile
- */
 export function subscribeToUserDocument(userOrUid, onUpdate) {
   const userRef = getUserDocRef(userOrUid)
   if (!userRef) return () => {}
@@ -159,9 +150,6 @@ export function subscribeToUserDocument(userOrUid, onUpdate) {
   }
 }
 
-/**
- * Saves complete account state in parallel
- */
 export async function saveAccountStateToFirestore(userOrUid, data) {
   const userRef = getUserDocRef(userOrUid, data?.profile?.name)
   if (!userRef || !data) return

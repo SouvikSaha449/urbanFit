@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
-import ProductCard from '../product/ProductCard'
+import Link from 'next/link'
+import ProductCard from '@/components/product/ProductCard'
 
-// "Trending now / Fresh essentials" product grid with View all link
 export default function FreshEssentialsSection({ products }) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:py-12 md:py-16">
@@ -13,14 +12,13 @@ export default function FreshEssentialsSection({ products }) {
           </h2>
         </div>
         <Link
-          to="/products"
+          href="/products"
           className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap text-xs font-bold uppercase tracking-[0.12em] text-[#1c1713] transition-colors hover:text-[#b0875a] sm:text-sm"
         >
           View all <span aria-hidden="true" className="text-sm leading-none">→</span>
         </Link>
       </div>
 
-      {/* Responsive Grid: 2 cols on mobile, 3 on tablet, 4 on desktop */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />

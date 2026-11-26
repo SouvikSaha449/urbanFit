@@ -1,12 +1,3 @@
-/**
- * QuantityStepper — Bounded Increment/Decrement Counter Primitive
- *
- * @param {number} value - Current count
- * @param {Function} onChange - (newQty: number) => void
- * @param {number} [min=1]
- * @param {number} [max=10]
- * @param {'sm'|'md'|'lg'} [size='sm']
- */
 export default function QuantityStepper({
   value = 1,
   onChange,

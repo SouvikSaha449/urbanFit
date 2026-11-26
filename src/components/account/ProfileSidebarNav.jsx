@@ -1,8 +1,5 @@
 import { memo } from 'react'
 
-/**
- * ProfileSidebarNav — Account Navigation Menu Component
- */
 const ProfileSidebarNav = memo(function ProfileSidebarNav({
   tabs = [],
   activeTab = 'overview',

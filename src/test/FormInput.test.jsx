@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import FormInput from '../components/ui/FormInput'
+import FormInput from '@/components/ui/FormInput'
 
 describe('<FormInput /> UI Primitive', () => {
   it('connects label to input via deterministic useId', () => {

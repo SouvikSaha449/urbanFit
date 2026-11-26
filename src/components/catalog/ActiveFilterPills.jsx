@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { useCurrency } from '../../contexts/CurrencyContext'
-import { getColorMeta } from '../../utils/colors'
+import { useCurrency } from '@/contexts/CurrencyContext'
+import { getColorMeta } from '@/utils/colors'
 
 const MAX_PRICE = 5000
 

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import ColorSwatch from '../components/ui/ColorSwatch'
+import ColorSwatch from '@/components/ui/ColorSwatch'
 
 describe('<ColorSwatch /> UI Primitive', () => {
   it('renders swatch with correct title and triggers onClick', () => {

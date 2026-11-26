@@ -11,9 +11,6 @@ import {
   formatDate,
 } from './core'
 
-/**
- * Adds an order & calculates/credits loyalty coins
- */
 export async function addOrderToFirestore(userOrUid, order, earnedCoins = 0) {
   const userRef = getUserDocRef(userOrUid)
   if (!userRef || !order?.id) return

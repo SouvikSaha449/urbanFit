@@ -1,6 +1,7 @@
-import { useCart } from '../../contexts/CartContext'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
+import Image from 'next/image'
+import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
 
 export default function OrderDetailsModal({ order, isOpen, onClose }) {
   const { addToCart } = useCart()
@@ -182,7 +183,7 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
       maxWidth="max-w-2xl"
     >
       <div className="space-y-5">
-        {/* Tracking info banner */}
+
         <div className="flex items-center justify-between rounded-[16px] bg-[#fffaf7] p-3.5 border border-[#efe4dc]">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a]">
@@ -202,7 +203,6 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
           </button>
         </div>
 
-        {/* Item List */}
         <div className="space-y-3">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a807a]">
             Purchased Items ({order.items?.length || 0})
@@ -214,10 +214,12 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
                 className="flex items-center justify-between rounded-[14px] border border-[#efe4dc] bg-[#fffaf7] p-3"
               >
                 <div className="flex items-center gap-3">
-                  <img
+                  <Image
                     src={item.image}
                     alt={item.title}
-                    className="h-12 w-10 rounded-[8px] object-cover bg-[#f5f1ee]"
+                    width={40}
+                    height={48}
+                    className="h-12 w-10 rounded-[8px] object-cover bg-[#f5f1ee] shrink-0"
                   />
                   <div>
                     <h4 className="text-xs font-bold text-[#1c1713]">{item.title}</h4>
@@ -242,9 +244,8 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Grid: Delivery Address + Price Breakdown */}
         <div className="grid gap-4 sm:grid-cols-2">
-          {/* Shipping Address */}
+
           <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3.5 space-y-1">
             <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a807a] mb-1">
               Shipping Destination
@@ -255,7 +256,6 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
             <p className="text-[#8a807a] mt-1 text-[11px]">Phone: {order.shippingAddress?.phone}</p>
           </div>
 
-          {/* Price Breakdown */}
           <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3.5 space-y-1.5">
             <p className="text-[9px] font-bold uppercase tracking-[0.14em] text-[#8a807a] mb-1">Payment Breakdown</p>
             <div className="flex justify-between text-[#5d534f] text-[11px]">
@@ -283,7 +283,6 @@ export default function OrderDetailsModal({ order, isOpen, onClose }) {
           </div>
         </div>
 
-        {/* Modal footer */}
         <div className="flex items-center justify-between border-t border-[#efe4dc] pt-3">
           <button
             type="button"

@@ -1,14 +1,5 @@
 import Button from './Button'
 
-/**
- * EmptyState — Standardized Zero-Data State Primitive
- *
- * @param {string} [icon='fa-box-open'] - FontAwesome icon
- * @param {string} title
- * @param {string} [description]
- * @param {{ label: string, href?: string, onClick?: Function }} [action]
- * @param {'sm'|'md'|'lg'} [size='md']
- */
 export default function EmptyState({
   icon = 'fa-box-open',
   title = 'No items found',

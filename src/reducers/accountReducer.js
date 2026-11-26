@@ -1,9 +1,3 @@
-/**
- * accountReducer.js — Centralized Account, Orders & Rewards State Machine
- *
- * Replaces fragmented useState hooks with predictable, atomic reducer transitions.
- */
-
 export const ACCOUNT_ACTIONS = {
   ADD_ORDER: 'ADD_ORDER',
   CANCEL_ORDER: 'CANCEL_ORDER',
@@ -21,11 +15,14 @@ export const ACCOUNT_ACTIONS = {
   SIGNUP: 'SIGNUP',
   LOGOUT: 'LOGOUT',
   SYNC_FIRESTORE: 'SYNC_FIRESTORE',
+  HYDRATE_LOCAL: 'HYDRATE_LOCAL',
 }
 
 export function accountReducer(state, action) {
   switch (action.type) {
-    // Cloud Firestore synchronization
+    case ACCOUNT_ACTIONS.HYDRATE_LOCAL: {
+      return action.payload || state
+    }
     case ACCOUNT_ACTIONS.SYNC_FIRESTORE: {
       const data = action.payload
       if (!data) return state
@@ -50,7 +47,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 0. Authentication Transitions
     case ACCOUNT_ACTIONS.LOGIN: {
       return {
         ...state,
@@ -66,7 +62,7 @@ export function accountReducer(state, action) {
       const newUser = action.payload
       const userKey = newUser.uid || newUser.email || newUser.phone || 'anonymous'
       const alreadyClaimed = state.claimedBonusUsers && state.claimedBonusUsers[userKey]
-      
+
       const nowFormatted = new Date().toLocaleDateString('en-IN', {
         day: 'numeric',
         month: 'short',
@@ -103,7 +99,7 @@ export function accountReducer(state, action) {
           balance: alreadyClaimed ? (state.coins?.balance || 0) : ((state.coins?.balance || 0) + 250),
           history: alreadyClaimed ? (state.coins?.history || []) : [welcomeEntry, ...(state.coins?.history || [])],
         },
-        // Fresh accounts start with clean orders, addresses, and payment methods
+
         orders: [],
         addresses: [],
         paymentMethods: [],
@@ -137,7 +133,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 1. Orders & Automatic Coin Reward (Atomic Transaction)
     case ACCOUNT_ACTIONS.ADD_ORDER: {
       const newOrder = action.payload
       const earnedCoins = Math.round((newOrder.total || 0) * 0.1)
@@ -174,7 +169,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 2. Profile Management
     case ACCOUNT_ACTIONS.UPDATE_PROFILE: {
       return {
         ...state,
@@ -182,7 +176,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 3. Addresses Management
     case ACCOUNT_ACTIONS.ADD_ADDRESS: {
       const newAddr = { ...action.payload, id: `addr-${Date.now()}` }
       let updatedAddresses
@@ -213,7 +206,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 4. Payment Methods Management
     case ACCOUNT_ACTIONS.ADD_PAYMENT_METHOD: {
       const newPayment = { ...action.payload, id: `pay-${Date.now()}` }
       let updatedPayments
@@ -244,7 +236,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 5. Support & Return Tickets
     case ACCOUNT_ACTIONS.CREATE_TICKET: {
       const newTicket = {
         id: `TKT-${Math.floor(1000 + Math.random() * 9000)}`,
@@ -271,7 +262,6 @@ export function accountReducer(state, action) {
       }
     }
 
-    // 6. Coins Redemption
     case ACCOUNT_ACTIONS.REDEEM_COINS: {
       const amountToRedeem = action.payload
       const newBalance = Math.max(0, (state.coins?.balance || 0) - amountToRedeem)

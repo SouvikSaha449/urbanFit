@@ -1,10 +1,13 @@
+'use client'
+
 import { useState } from 'react'
-import { useNavigate, useSearchParams, Link } from 'react-router-dom'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
-import { useAuthForm } from '../../hooks/useAuthForm'
-import { validateSignup } from '../../utils/authValidation'
-import { signupWithEmail, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
+import Link from 'next/link'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
+import { useAuthForm } from '@/hooks/useAuthForm'
+import { validateSignup } from '@/utils/authValidation'
+import { signupWithEmail, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
 import AuthInput from './AuthInput'
 import PasswordStrengthCheck from './PasswordStrengthCheck'
 import MemberPerkCallout from './MemberPerkCallout'
@@ -14,8 +17,8 @@ import PhoneAuthModal from './PhoneAuthModal'
 export default function SignupForm({ onSwitchToLogin }) {
   const { signup } = useOrders()
   const { addToast } = useToast()
-  const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  const router = useRouter()
+  const searchParams = useSearchParams()
   const redirectPath = searchParams.get('redirect') || '/profile'
   const [isPhoneAuthOpen, setIsPhoneAuthOpen] = useState(false)
   const [firebaseSubmitting, setFirebaseSubmitting] = useState(false)
@@ -41,7 +44,7 @@ export default function SignupForm({ onSwitchToLogin }) {
         })
 
         addToast({ message: '🎉 Welcome to UrbanFit! ₹250 Welcome Reward credited.', type: 'success' })
-        navigate(redirectPath)
+        router.push(redirectPath)
       } catch (err) {
         console.error('Firebase Signup Error:', err)
         addToast({ message: getFirebaseAuthErrorMessage(err), type: 'error' })
@@ -58,7 +61,7 @@ export default function SignupForm({ onSwitchToLogin }) {
       phone: userData.phone || '',
       uid: userData.uid,
     })
-    navigate(redirectPath)
+    router.push(redirectPath)
   }
 
   return (
@@ -114,7 +117,7 @@ export default function SignupForm({ onSwitchToLogin }) {
               className="h-4 w-4 rounded border-[#d9cdc4] accent-[#1c1713] cursor-pointer mt-0.5"
             />
             <span className="text-[11px] leading-relaxed text-[#5d534f]">
-              I agree to the UrbanFit <Link to="/legal" className="text-[#1c1713] font-semibold hover:underline">Terms</Link> and <Link to="/legal" className="text-[#1c1713] font-semibold hover:underline">Privacy Policy</Link>.
+              I agree to the UrbanFit <Link href="/legal" className="text-[#1c1713] font-semibold hover:underline">Terms</Link> and <Link href="/legal" className="text-[#1c1713] font-semibold hover:underline">Privacy Policy</Link>.
             </span>
           </label>
           {errors.agreeTerms && <p className="mt-1 text-[11px] font-semibold text-[#b56c51]">{errors.agreeTerms}</p>}

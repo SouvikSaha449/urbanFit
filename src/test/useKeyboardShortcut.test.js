@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut'
+import { useKeyboardShortcut } from '@/hooks/useKeyboardShortcut'
 
 describe('useKeyboardShortcut Hook', () => {
   it('triggers callback on matching key press', () => {

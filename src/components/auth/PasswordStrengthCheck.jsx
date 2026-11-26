@@ -25,7 +25,7 @@ export default function PasswordStrengthCheck({ password }) {
 
   return (
     <div className="mt-2 space-y-2 rounded-[14px] border border-[#efe4dc] bg-[#fffaf7] p-3 text-left">
-      {/* Strength Bar */}
+
       <div className="space-y-1">
         <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[#e8ddd5]">
           <div
@@ -61,7 +61,6 @@ export default function PasswordStrengthCheck({ password }) {
         </div>
       </div>
 
-      {/* Criteria Checklist */}
       <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-[#efe4dc]">
         {criteria.map((c) => (
           <div

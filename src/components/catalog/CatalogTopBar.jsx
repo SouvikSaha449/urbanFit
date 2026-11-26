@@ -1,4 +1,4 @@
-import DropdownMenu from '../ui/DropdownMenu'
+import DropdownMenu from '@/components/ui/DropdownMenu'
 
 const SORT_OPTIONS = [
   { value: 'featured', label: 'Featured Edit', icon: 'fa-sparkles' },
@@ -22,7 +22,7 @@ export default function CatalogTopBar({
 
   return (
     <div className="mb-0 sm:mb-5 flex items-center justify-between gap-3 border-b sm:border-y border-[#efe4dc]/80 py-2 sm:py-3.5">
-      {/* Left: Mobile/Tablet Filters CTA & Item Count */}
+
       <div className="flex items-center gap-3">
         <button
           type="button"
@@ -45,9 +45,8 @@ export default function CatalogTopBar({
         </p>
       </div>
 
-      {/* Right: Grid Switcher (desktop only) + Filter Clear + Sort */}
       <div className="flex items-center gap-2.5 sm:gap-3.5">
-        {/* Grid Layout Switcher — hidden on mobile */}
+
         {setGridMode && (
           <div className="hidden sm:flex items-center rounded-full bg-white border border-[#d9cdc4] p-0.5 shadow-2xs">
             <button
@@ -89,7 +88,6 @@ export default function CatalogTopBar({
           </button>
         )}
 
-        {/* Sort Dropdown — desktop only, sort is inside drawer on mobile */}
         <div className="hidden sm:block">
           <DropdownMenu>
             <DropdownMenu.Trigger className="group rounded-full border border-[#d9cdc4] bg-white py-1.5 px-3 text-[11px] sm:text-xs font-bold text-[#1c1713] shadow-2xs hover:border-[#b0875a] hover:shadow-sm flex items-center gap-1.5 transition-all duration-200">

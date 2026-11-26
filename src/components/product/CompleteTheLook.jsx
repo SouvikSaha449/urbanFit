@@ -1,8 +1,9 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { useCart } from '../../contexts/CartContext'
-import { useToast } from '../../contexts/ToastContext'
-import { useCurrency } from '../../contexts/CurrencyContext'
+import { useState, Fragment } from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 const DEFAULT_SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
@@ -13,7 +14,7 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
   const [addedBundle, setAddedBundle] = useState(false)
   const [selectedSizes, setSelectedSizes] = useState({})
 
-  // Curate 2 complementary pieces
+  
   const pairings = allProducts
     .filter((p) => p.id !== currentProduct.id && (p.group === currentProduct.group || p.category !== currentProduct.category))
     .slice(0, 2)
@@ -22,7 +23,7 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
 
   const bundleItems = [currentProduct, ...pairings]
   const fullPrice = bundleItems.reduce((s, i) => s + i.price, 0)
-  const bundleDiscount = Math.round(fullPrice * 0.15) // 15% bundle discount
+  const bundleDiscount = Math.round(fullPrice * 0.15) 
   const bundlePrice = fullPrice - bundleDiscount
 
   function handleSizeSelect(productId, size) {
@@ -49,7 +50,7 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
   return (
     <section className="mt-14 sm:mt-16 max-w-6xl mx-auto">
       <div className="rounded-[24px] border border-[#efe4dc] bg-[#fffaf7] p-6 sm:p-8 lg:p-10 shadow-2xs">
-        {/* Header */}
+        
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-[#efe4dc] pb-5">
           <div>
             <div className="flex items-center gap-2">
@@ -70,25 +71,21 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
           </span>
         </div>
 
-        {/* Product Items Deck with Plus Connectors (Alo Yoga / Zara Benchmark) */}
-        <div className="mt-8 flex flex-col md:flex-row items-center justify-center gap-4 lg:gap-6">
+        
+        <div className="mt-8 flex flex-col md:flex-row md:items-stretch gap-4 md:gap-3 lg:gap-0 lg:items-center justify-center">
           {bundleItems.map((item, idx) => {
             const chosenSize = selectedSizes[item.id] || 'M'
 
             return (
-              <div key={item.id} className="flex flex-col md:flex-row items-center w-full md:w-auto">
-                {/* Product Card */}
-                <div className="w-full max-w-[280px] sm:max-w-[290px] md:w-[240px] lg:w-[260px] rounded-[20px] bg-white p-3.5 border border-[#efe4dc] transition-all hover:border-[#b0875a] hover:shadow-md flex flex-col">
-                  {/* Portrait Image Frame */}
+              <Fragment key={item.id}>
+                
+                <div className="w-full max-w-[280px] mx-auto md:flex-1 md:min-w-0 md:max-w-none md:mx-0 lg:max-w-[268px] rounded-[20px] bg-white p-3.5 border border-[#efe4dc] transition-all hover:border-[#b0875a] hover:shadow-md flex flex-col">
+                  
                   <Link
-                    to={`/product/${item.id}`}
-                    className="relative block h-56 sm:h-64 md:h-56 lg:h-64 w-full rounded-[14px] bg-[#f5f1ee] overflow-hidden aspect-[3/4]"
+                    href={`/product/${item.id}`}
+                    className="relative block w-full rounded-[14px] bg-[#f5f1ee] overflow-hidden aspect-[3/4]"
                   >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover object-[center_top] transition-transform duration-500 hover:scale-105"
-                    />
+                    <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 280px, 268px" className="object-cover object-[center_top] transition-transform duration-500 hover:scale-105" />
                     {idx === 0 ? (
                       <span className="absolute left-2 top-2 rounded-full bg-[#1c1713] px-2.5 py-1 text-[8px] font-bold text-white uppercase tracking-wider shadow-md">
                         Current Item
@@ -100,13 +97,13 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
                     )}
                   </Link>
 
-                  {/* Info */}
+                  
                   <div className="mt-3 space-y-1 text-left flex-1 flex flex-col">
                     <p className="text-[9px] font-bold uppercase tracking-wider text-[#8a807a]">
                       {item.category?.replaceAll('-', ' ')}
                     </p>
                     <Link
-                      to={`/product/${item.id}`}
+                      href={`/product/${item.id}`}
                       className="text-xs font-bold text-[#1c1713] hover:text-[#b0875a] transition truncate block"
                       title={item.title}
                     >
@@ -116,7 +113,7 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
                       {formatPrice(item.price)}
                     </p>
 
-                    {/* Quick Size Pills */}
+                    
                     <div className="pt-2 mt-auto border-t border-[#efe4dc]/70">
                       <p className="text-[8px] font-bold uppercase tracking-wider text-[#8a807a] mb-1.5">
                         Size: <span className="text-[#1c1713]">{chosenSize}</span>
@@ -146,20 +143,20 @@ export default function CompleteTheLook({ currentProduct, allProducts = [] }) {
                   </div>
                 </div>
 
-                {/* Plus (+) Connector between cards (hidden on last item and on mobile) */}
+                
                 {idx < bundleItems.length - 1 && (
-                  <div className="my-2 md:my-0 md:mx-2 lg:mx-3 flex items-center justify-center">
+                  <div className="flex items-center justify-center my-1 md:hidden lg:flex lg:my-0 lg:mx-2 xl:mx-3">
                     <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white border border-[#efe4dc] text-[#b0875a] text-xs font-extrabold shadow-2xs">
                       +
                     </span>
                   </div>
                 )}
-              </div>
+              </Fragment>
             )
           })}
         </div>
 
-        {/* Bundle CTA Summary Bar */}
+        
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#efe4dc] pt-6 max-w-4xl mx-auto">
           <div className="text-center sm:text-left">
             <div className="flex items-baseline justify-center sm:justify-start gap-2">

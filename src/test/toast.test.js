@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest'
-import { toast } from '../utils/toast'
+import { toast } from '@/utils/toast'
 
 describe('toast Imperative Dispatcher', () => {
   it('notifies subscribers with message and success type', () => {

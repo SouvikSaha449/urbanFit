@@ -1,12 +1,5 @@
 import { useState, useEffect } from 'react'
 
-/**
- * CountdownTimer — Urgency Flash Sale & Next-Day Dispatch Ticker
- *
- * @param {number} [targetHours=4] - Countdown duration in hours from now
- * @param {string} [label='Offer ends in:']
- * @param {'inline'|'cards'|'compact'} [variant='inline']
- */
 export default function CountdownTimer({
   targetHours = 4,
   label = 'Offer ends in',

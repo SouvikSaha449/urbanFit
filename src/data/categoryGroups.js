@@ -7,7 +7,7 @@ export const categoryGroups = [
   {
     label: "Men",
     type: "simple",
-    slugs: ["mens-shirts", "mens-shoes"],
+    slugs: ["mens-shirts", "tops", "mens-shoes"],
   },
   {
     label: "Sale",

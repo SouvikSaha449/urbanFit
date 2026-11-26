@@ -1,3 +1,5 @@
+import Image from 'next/image'
+
 export default function SearchResultsList({
   query,
   suggestions,
@@ -28,10 +30,12 @@ export default function SearchResultsList({
           onClick={() => onSelectProduct(product)}
           className="flex w-full items-center gap-3 rounded-[12px] p-2 text-left hover:bg-[#f7f2ee] transition cursor-pointer"
         >
-          <img
+          <Image
             src={product.image}
             alt=""
-            className="h-11 w-9 rounded-[8px] object-cover object-[center_top] bg-[#f5f1ee]"
+            width={36}
+            height={44}
+            className="h-11 w-9 rounded-[8px] object-cover object-[center_top] bg-[#f5f1ee] shrink-0"
           />
           <div className="min-w-0 flex-1">
             <span className="block truncate text-xs font-bold text-[#1c1713]">{product.title}</span>

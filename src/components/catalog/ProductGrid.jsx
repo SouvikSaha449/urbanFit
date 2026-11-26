@@ -1,17 +1,18 @@
+'use client'
+
 import { useEffect, useMemo, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
-import { useSearch } from '../../contexts/SearchContext'
-import ProductCard from '../product/ProductCard'
+import { useSearchParams, useRouter, usePathname } from 'next/navigation'
+import { useSearch } from '@/contexts/SearchContext'
+import ProductCard from '@/components/product/ProductCard'
 import FilterSidebar from './FilterSidebar'
 import ActiveFilterPills from './ActiveFilterPills'
 import CatalogTopBar from './CatalogTopBar'
 import CatalogEmptyState from './CatalogEmptyState'
-import GridSkeleton from './GridSkeleton'
 import MobileFilterDrawer from './MobileFilterDrawer'
-import { fetchProducts } from '../../data/products'
-import { useScrollLock } from '../../utils/scrollLock'
-import { useInfiniteBatch } from '../../hooks/useInfiniteBatch'
-import { scoreProduct } from '../../utils/searchEngine'
+import { products as allCatalogProducts } from '@/data/products'
+import { useScrollLock } from '@/utils/scrollLock'
+import { useInfiniteBatch } from '@/hooks/useInfiniteBatch'
+import { scoreProduct } from '@/utils/searchEngine'
 import {
   parseFilters,
   buildFilterParams,
@@ -21,9 +22,10 @@ import {
 
 export default function ProductGrid({ categoryFilter }) {
   const { query } = useSearch()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [allProducts, setAllProducts] = useState([])
-  const [loading, setLoading] = useState(true)
+  const searchParams = useSearchParams()
+  const router = useRouter()
+  const pathname = usePathname()
+  const [allProducts] = useState(allCatalogProducts)
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [gridMode, setGridMode] = useState('standard')
 
@@ -36,45 +38,31 @@ export default function ProductGrid({ categoryFilter }) {
       ? categoryFilter.replaceAll('-', ' ')
       : 'All Products'
 
-  useEffect(() => {
-    let active = true
-    fetchProducts().then((p) => {
-      if (active) {
-        setAllProducts(p)
-        setLoading(false)
-      }
-    })
-    return () => {
-      active = false
-    }
-  }, [])
-
   useScrollLock(mobileFiltersOpen)
 
   function setFilters(updater) {
     const next = typeof updater === 'function' ? updater(filters) : updater
-    setSearchParams(buildFilterParams(searchParams, next), { replace: true })
+    const nextParams = buildFilterParams(searchParams, next)
+    const qs = nextParams.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname)
   }
 
   function setSortBy(val) {
-    setSearchParams(
-      (prev) => {
-        const params = new URLSearchParams(prev)
-        if (val !== 'featured') params.set('sort', val)
-        else params.delete('sort')
-        return params
-      },
-      { replace: true }
-    )
+    const params = new URLSearchParams(searchParams.toString())
+    if (val !== 'featured') params.set('sort', val)
+    else params.delete('sort')
+    const qs = params.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname)
   }
 
   function clearAllFilters() {
-    setSearchParams(clearFilterParams(searchParams), { replace: true })
+    const nextParams = clearFilterParams(searchParams)
+    const qs = nextParams.toString()
+    router.replace(qs ? `${pathname}?${qs}` : pathname)
   }
 
   const groupParam = searchParams.get('group')?.toLowerCase()
 
-  // Base products strictly scoped to gender group if ?group= is provided
   const scopedProducts = useMemo(() => {
     if (!groupParam) return allProducts
     return allProducts.filter((p) => p.group?.toLowerCase() === groupParam)
@@ -129,8 +117,6 @@ export default function ProductGrid({ categoryFilter }) {
     batchSize: 6,
   })
 
-  if (loading) return <GridSkeleton />
-
   const gridClasses = gridMode === 'large'
     ? 'grid grid-cols-1 gap-y-10 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-x-6'
     : 'grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-5 sm:gap-y-10 md:grid-cols-3 md:gap-x-5 lg:grid-cols-3 xl:grid-cols-4'
@@ -161,7 +147,7 @@ export default function ProductGrid({ categoryFilter }) {
       />
 
       <div className="flex gap-6 sm:gap-8">
-        {/* Filter Sidebar — visible from md (768px tablet) upward */}
+
         <aside className="hidden w-52 shrink-0 md:block lg:w-56">
           <div className="sticky top-28 rounded-[20px] border border-[#efe4dc] bg-[#fffaf7] p-4 sm:p-5">
             <p className="mb-4 text-[10px] font-bold uppercase tracking-[0.22em] text-[#1c1713]">Filters</p>
@@ -174,7 +160,6 @@ export default function ProductGrid({ categoryFilter }) {
           </div>
         </aside>
 
-        {/* Product Cards Grid */}
         <div className="min-w-0 flex-1">
           {filteredProducts.length === 0 ? (
             <CatalogEmptyState hasFilters={activeFilterCount > 0} onClear={clearAllFilters} />
@@ -186,7 +171,6 @@ export default function ProductGrid({ categoryFilter }) {
                 ))}
               </div>
 
-              {/* Progress & Load More Section */}
               <div className="pt-10 pb-6 flex flex-col items-center gap-3.5 text-center">
                 <p className="text-xs font-semibold text-[#8a807a]">
                   You&apos;ve viewed <span className="font-bold text-[#1c1713]">{loadedCount}</span> of <span className="font-bold text-[#1c1713]">{totalCount}</span> pieces
@@ -208,7 +192,7 @@ export default function ProductGrid({ categoryFilter }) {
                       <i className="fa-solid fa-arrow-down text-[10px]" />
                       <span>Load More Pieces</span>
                     </button>
-                    {/* Intersection Sentinel */}
+
                     <div ref={sentinelRef} className="h-4 w-full" />
                   </div>
                 ) : (
@@ -224,7 +208,6 @@ export default function ProductGrid({ categoryFilter }) {
         </div>
       </div>
 
-      {/* Mobile Bottom Sheet Drawer */}
       <MobileFilterDrawer
         isOpen={mobileFiltersOpen}
         onClose={() => setMobileFiltersOpen(false)}

@@ -1,4 +1,4 @@
-import { useOrders } from '../../contexts/OrdersContext'
+import { useOrders } from '@/contexts/OrdersContext'
 
 const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',
@@ -9,7 +9,6 @@ const INDIAN_STATES = [
   'Delhi NCR', 'Chandigarh', 'Jammu & Kashmir', 'Ladakh'
 ]
 
-// Reusable form field: label + input/select + inline error.
 function FormField({ label, name, type = 'text', value, onChange, onRawChange, placeholder, error, colSpan, inputMode, options }) {
   const inputCls = `mt-1.5 w-full rounded-[10px] border bg-white px-3 py-2.5 text-xs font-medium text-[#1c1713] outline-none transition focus:border-[#b0875a] ${
     error ? 'border-[#b56c51]' : 'border-[#d9cdc4]'
@@ -44,8 +43,7 @@ function FormField({ label, name, type = 'text', value, onChange, onRawChange, p
   )
 }
 
-// Step 1: Contact details + Delivery address with 1-Tap Saved Address fill
-export default function ContactStep({ form, errors, updateField: onChange }) {
+export default function ContactStep({ form, errors, updateField: onChange, onContinue }) {
   const { addresses, profile } = useOrders()
 
   function handleSelectSavedAddress(addr) {
@@ -60,7 +58,7 @@ export default function ContactStep({ form, errors, updateField: onChange }) {
 
   return (
     <div className="space-y-6">
-      {/* Quick Select Saved Address Bar */}
+
       {addresses?.length > 0 && (
         <section className="rounded-[18px] border border-[#efe4dc] bg-[#fffaf7] p-4 sm:p-5">
           <div className="flex items-center justify-between mb-3">
@@ -97,7 +95,6 @@ export default function ContactStep({ form, errors, updateField: onChange }) {
         </section>
       )}
 
-      {/* Contact */}
       <section className="rounded-[20px] border border-[#efe4dc] bg-[#fffaf7] p-5 md:p-6">
         <div className="mb-4 flex items-center justify-between gap-3">
           <div>
@@ -124,7 +121,6 @@ export default function ContactStep({ form, errors, updateField: onChange }) {
         </div>
       </section>
 
-      {/* Address */}
       <section className="rounded-[20px] border border-[#efe4dc] bg-[#fffaf7] p-5 md:p-6">
         <div className="mb-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">02</p>
@@ -145,6 +141,17 @@ export default function ContactStep({ form, errors, updateField: onChange }) {
           />
         </div>
       </section>
+
+      {onContinue && (
+        <button
+          type="button"
+          onClick={onContinue}
+          className="md:hidden mt-4 min-h-12 w-full rounded-full bg-[#1c1713] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-md transition hover:bg-[#b0875a] cursor-pointer flex items-center justify-center gap-2"
+        >
+          <span>Continue to Payment</span>
+          <i className="fa-solid fa-arrow-right text-[10px]" />
+        </button>
+      )}
     </div>
   )
 }

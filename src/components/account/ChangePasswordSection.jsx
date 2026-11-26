@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import { updateUserPassword, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
-import FormInput from '../ui/FormInput'
-import Button from '../ui/Button'
+import { useToast } from '@/contexts/ToastContext'
+import { updateUserPassword, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
+import FormInput from '@/components/ui/FormInput'
+import Button from '@/components/ui/Button'
 
 export default function ChangePasswordSection() {
   const { addToast } = useToast()

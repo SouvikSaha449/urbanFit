@@ -1,14 +1,16 @@
+'use client'
+
 import { createContext, useContext, useEffect, useMemo, useReducer, useCallback, useRef } from 'react'
-import { accountReducer, ACCOUNT_ACTIONS } from '../reducers/accountReducer'
-import { auth } from '../firebase'
+import { accountReducer, ACCOUNT_ACTIONS } from '@/reducers/accountReducer'
+import { auth } from '@/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
-import { logoutUser } from '../utils/firebaseAuth'
+import { logoutUser } from '@/utils/firebaseAuth'
 import {
   syncUserDocumentOnAuth,
   subscribeToUserDocument,
   saveAccountStateToFirestore,
   addOrderToFirestore,
-} from '../utils/firestoreService'
+} from '@/utils/firestoreService'
 
 const OrdersContext = createContext(null)
 const ACCOUNT_STORAGE_KEY = 'urbanfit-account-state'
@@ -90,7 +92,6 @@ function readStoredAccount() {
     if (!raw) return DEFAULT_ACCOUNT_STATE
     const parsed = JSON.parse(raw)
 
-    // Purge any stale demo seed data cached in browser from earlier versions
     if (
       parsed.profile?.name === 'Ananya Roy' ||
       parsed.profile?.email === 'ananya.roy@example.com' ||
@@ -114,11 +115,27 @@ function readStoredAccount() {
 }
 
 export function OrdersProvider({ children }) {
-  const [state, dispatch] = useReducer(accountReducer, null, readStoredAccount)
+  const [state, dispatch] = useReducer(accountReducer, DEFAULT_ACCOUNT_STATE)
   const isRemoteUpdateRef = useRef(false)
+  const hasHydratedRef = useRef(false)
 
-  // Synchronize state with Cloud Firestore whenever local changes occur (skips write if triggered by Firestore snapshot)
   useEffect(() => {
+    const stored = readStoredAccount()
+    hasHydratedRef.current = true
+    dispatch({ type: ACCOUNT_ACTIONS.HYDRATE_LOCAL, payload: stored })
+  }, [])
+
+  useEffect(() => {
+    if (!hasHydratedRef.current || typeof document === 'undefined') return
+    if (state.isAuthenticated) {
+      document.cookie = 'urbanfit_session=1; path=/; max-age=604800; SameSite=Lax'
+    } else {
+      document.cookie = 'urbanfit_session=; path=/; max-age=0; SameSite=Lax'
+    }
+  }, [state.isAuthenticated])
+
+  useEffect(() => {
+    if (!hasHydratedRef.current) return
     try {
       window.localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(state))
       if (isRemoteUpdateRef.current) {
@@ -135,7 +152,6 @@ export function OrdersProvider({ children }) {
     } catch {}
   }, [state])
 
-  // Dispatches
   const addOrder = useCallback((orderData) => {
     const newOrder = {
       id: orderData.id || `UF${Date.now().toString().slice(-8)}`,
@@ -160,7 +176,6 @@ export function OrdersProvider({ children }) {
     const earnedCoins = Math.round((newOrder.total || 0) * 0.1)
     dispatch({ type: ACCOUNT_ACTIONS.ADD_ORDER, payload: newOrder })
 
-    // Immediately persist to Cloud Firestore for authenticated user
     const targetUser = auth.currentUser || state.profile
     if (targetUser?.uid) {
       addOrderToFirestore(targetUser, newOrder, earnedCoins).catch((err) =>
@@ -219,14 +234,13 @@ export function OrdersProvider({ children }) {
     dispatch({ type: ACCOUNT_ACTIONS.SIGNUP, payload: userData })
   }, [])
 
-  // Listen to Firebase Auth state & Cloud Firestore real-time customer data
   useEffect(() => {
     let firestoreUnsub = null
 
     const unsubscribeAuth = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         try {
-          // 1. Sync or initialize user document in Cloud Firestore
+
           const syncedDoc = await syncUserDocumentOnAuth(firebaseUser)
           if (syncedDoc) {
             isRemoteUpdateRef.current = true
@@ -236,7 +250,6 @@ export function OrdersProvider({ children }) {
             })
           }
 
-          // 2. Real-time subscription to user's Firestore document
           firestoreUnsub = subscribeToUserDocument(firebaseUser, (cloudData) => {
             if (!cloudData) return
             isRemoteUpdateRef.current = true

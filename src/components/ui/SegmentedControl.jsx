@@ -1,12 +1,3 @@
-/**
- * SegmentedControl — Standardized Pill Toggle & Tab Switcher Primitive
- *
- * @param {Array<{ value: string, label: string, icon?: string, badge?: number|string }>} options
- * @param {string} value - Currently active value
- * @param {Function} onChange - (newValue) => void
- * @param {'sm'|'md'|'lg'} [size='md']
- * @param {boolean} [fullWidth=false]
- */
 export default function SegmentedControl({
   options = [],
   value,
