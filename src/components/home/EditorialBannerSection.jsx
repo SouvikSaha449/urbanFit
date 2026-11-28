@@ -11,7 +11,7 @@ export default function EditorialBannerSection() {
             alt="Editorial fashion collection"
             fill
             sizes="(max-width: 1024px) 100vw, 60vw"
-            className="object-cover"
+            className="object-cover object-[center_30%]"
           />
         </div>
         <div className="flex flex-col justify-center rounded-[30px] border border-[#efe4dc] bg-white p-6 md:p-8">

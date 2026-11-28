@@ -9,7 +9,6 @@ import MarqueeTicker from '@/components/home/MarqueeTicker'
 import FeaturedCollectionSection from '@/components/home/FeaturedCollectionSection'
 import FreshEssentialsSection from '@/components/home/FreshEssentialsSection'
 import EditorialBannerSection from '@/components/home/EditorialBannerSection'
-import CommunityUGCSection from '@/components/home/CommunityUGCSection'
 import FeatureBadgesSection from '@/components/home/FeatureBadgesSection'
 import TestimonialsSection from '@/components/home/TestimonialsSection'
 import NewsletterSection from '@/components/home/NewsletterSection'
@@ -33,8 +32,6 @@ export default function HomePage() {
         <FreshEssentialsSection products={featuredProducts} />
 
         <EditorialBannerSection />
-
-        <CommunityUGCSection />
 
         <FeatureBadgesSection />
 

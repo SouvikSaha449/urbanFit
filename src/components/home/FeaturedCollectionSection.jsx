@@ -2,10 +2,34 @@ import Link from 'next/link'
 import Image from 'next/image'
 
 const MINI_CARDS = [
-  { title: 'Smart workwear',    text: 'Polished layers that move from morning to night.',           image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80', link: '/products?category=mens-shirts' },
-  { title: 'Weekend essentials',text: 'Tees, denims and relaxed silhouettes for easy styling.',    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80', link: '/products?category=womens-dresses' },
-  { title: 'Premium basics',    text: 'Minimal, breathable and quietly luxurious.',                image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80', link: '/products?category=mens-shirts' },
-  { title: 'Occasion edit',     text: 'Dress sharper for dinners, events and celebrations.',       image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80', link: '/products?category=womens-dresses' },
+  { 
+    title: 'Smart workwear',    
+    text: 'Polished layers that move from morning to night.',           
+    image: 'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80', 
+    link: '/products?category=mens-shirts', 
+    imagePosition: 'object-[center_20%]' 
+  },
+  { 
+    title: 'Weekend essentials',
+    text: 'Tees, denims and relaxed silhouettes for easy styling.',    
+    image: 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=900&q=80', 
+    link: '/products?category=womens-dresses', 
+    imagePosition: 'object-center' 
+  },
+  { 
+    title: 'Premium basics',    
+    text: 'Minimal, breathable and quietly luxurious.',                
+    image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80', 
+    link: '/products?category=mens-shirts', 
+    imagePosition: 'object-[center_10%]' 
+  },
+  { 
+    title: 'Occasion edit',     
+    text: 'Dress sharper for dinners, events and celebrations.',       
+    image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=80', 
+    link: '/products?category=womens-dresses', 
+    imagePosition: 'object-[center_30%]' 
+  },
 ]
 
 export default function FeaturedCollectionSection() {
@@ -60,7 +84,7 @@ export default function FeaturedCollectionSection() {
                   alt={item.title}
                   fill
                   sizes="(max-width: 1024px) 50vw, 25vw"
-                  className="object-cover transition duration-500 group-hover:scale-105"
+                  className={`object-cover ${item.imagePosition || 'object-center'} transition duration-500 group-hover:scale-105`}
                 />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#1c1713]/75 via-[#1c1713]/10 to-transparent" />
