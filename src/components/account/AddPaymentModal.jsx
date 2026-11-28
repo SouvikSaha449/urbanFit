@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
-import SegmentedControl from '../ui/SegmentedControl'
-import FormInput from '../ui/FormInput'
-import Button from '../ui/Button'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
+import SegmentedControl from '@/components/ui/SegmentedControl'
+import FormInput from '@/components/ui/FormInput'
+import Button from '@/components/ui/Button'
 
 export default function AddPaymentModal({ isOpen, onClose, onAdd }) {
   const { addToast } = useToast()
@@ -74,7 +74,7 @@ export default function AddPaymentModal({ isOpen, onClose, onAdd }) {
       maxWidth="max-w-md"
     >
       <div className="space-y-5">
-        {/* Payment Method Switcher */}
+
         <SegmentedControl
           fullWidth
           options={[
@@ -85,7 +85,6 @@ export default function AddPaymentModal({ isOpen, onClose, onAdd }) {
           onChange={setMethodType}
         />
 
-        {/* Card Form */}
         {methodType === 'Card' && (
           <form onSubmit={handleSaveCard} className="space-y-4">
             <FormInput
@@ -149,7 +148,6 @@ export default function AddPaymentModal({ isOpen, onClose, onAdd }) {
           </form>
         )}
 
-        {/* UPI Form */}
         {methodType === 'UPI' && (
           <form onSubmit={handleSaveUpi} className="space-y-4">
             <FormInput

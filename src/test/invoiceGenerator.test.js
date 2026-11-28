@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateInvoiceHTML } from '../utils/invoiceGenerator'
+import { generateInvoiceHTML } from '@/utils/invoiceGenerator'
 
 describe('invoiceGenerator', () => {
   const mockOrder = {

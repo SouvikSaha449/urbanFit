@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
-import ErrorBoundary from '../components/ui/ErrorBoundary'
+import ErrorBoundary from '@/components/ui/ErrorBoundary'
 
 function BrokenComponent({ shouldThrow }) {
   if (shouldThrow) {
@@ -21,7 +21,7 @@ describe('<ErrorBoundary /> Fault-Tolerant Container', () => {
   })
 
   it('catches render errors and displays fallback UI with recovery button', () => {
-    // Suppress console.error during expected crash test
+
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
 
     render(

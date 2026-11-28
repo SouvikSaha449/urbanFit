@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
+import Image from 'next/image'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
 
 export default function ShareProductModal({ isOpen, onClose, product }) {
   const { addToast } = useToast()
@@ -8,7 +9,7 @@ export default function ShareProductModal({ isOpen, onClose, product }) {
 
   if (!product) return null
 
-  const shareUrl = window.location.href
+  const shareUrl = typeof window !== 'undefined' ? window.location.href : ''
   const shareText = `Check out the ${product.title} on UrbanFit: ₹${product.price}`
 
   function handleCopy() {
@@ -46,12 +47,14 @@ export default function ShareProductModal({ isOpen, onClose, product }) {
       title="Share Product"
       maxWidth="max-w-sm"
     >
-      {/* Product preview */}
+
       <div className="flex items-center gap-3 rounded-[14px] bg-[#fffaf7] p-3 border border-[#efe4dc]">
-        <img
+        <Image
           src={product.image}
           alt={product.title}
-          className="h-12 w-10 rounded-[8px] object-cover bg-[#f5f1ee]"
+          width={40}
+          height={48}
+          className="h-12 w-10 rounded-[8px] object-cover bg-[#f5f1ee] shrink-0"
         />
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold text-[#1c1713] truncate">{product.title}</p>
@@ -59,7 +62,6 @@ export default function ShareProductModal({ isOpen, onClose, product }) {
         </div>
       </div>
 
-      {/* Share buttons */}
       <div className="mt-4 grid grid-cols-3 gap-2.5 text-center">
         <button
           type="button"

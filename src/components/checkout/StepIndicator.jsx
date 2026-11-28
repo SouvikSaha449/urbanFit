@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 
-// ─── Keyframes injected once ──────────────────────────────────────────────────
 const STYLES = `
 @keyframes ci-fill {
   from { width: 0%; }
@@ -38,7 +37,6 @@ const STEPS = [
   { label: 'Confirmed', sublabel: "You're all set!",   icon: 'fa-circle-check', doneIcon: 'fa-circle-check' },
 ]
 
-// onGoToStep(n) — called when user clicks a PAST step (back navigation only)
 export default function StepIndicator({ step, onGoToStep }) {
   const prevStep = useRef(step)
   const [animKey, setAnimKey] = useState(0)
@@ -58,13 +56,11 @@ export default function StepIndicator({ step, onGoToStep }) {
 
       <div className="relative w-full max-w-lg mx-auto select-none" aria-label="Checkout progress">
 
-        {/* Track background */}
         <div
           className="absolute top-[20px] rounded-full"
           style={{ left: '10%', right: '10%', height: '3px', background: '#e8e0d8' }}
         />
 
-        {/* Animated fill bar */}
         <div
           key={`fill-${animKey}`}
           style={{
@@ -80,7 +76,6 @@ export default function StepIndicator({ step, onGoToStep }) {
           }}
         />
 
-        {/* Nodes */}
         <div
           className="relative flex justify-between"
           style={{ paddingLeft: '10%', paddingRight: '10%' }}
@@ -90,7 +85,7 @@ export default function StepIndicator({ step, onGoToStep }) {
             const isDone   = value < step
             const isActive = value === step
             const isPending = value > step
-            // Only past (done) steps are back-navigable, and only if a handler is provided
+
             const isClickable = isDone && typeof onGoToStep === 'function'
 
             return (
@@ -105,7 +100,7 @@ export default function StepIndicator({ step, onGoToStep }) {
                 className={`flex flex-col items-center gap-2.5 ${isClickable ? 'ci-back-step group' : ''}`}
                 style={{ animation: `ci-label 0.4s ${idx * 0.1}s both` }}
               >
-                {/* Circle node */}
+
                 <div
                   className={`ci-node relative flex items-center justify-center rounded-full border-2 ${
                     isActive
@@ -125,7 +120,7 @@ export default function StepIndicator({ step, onGoToStep }) {
                       : undefined,
                   }}
                 >
-                  {/* Ping ripple on active node */}
+
                   {isActive && (
                     <span
                       style={{
@@ -146,7 +141,6 @@ export default function StepIndicator({ step, onGoToStep }) {
                   />
                 </div>
 
-                {/* Label block */}
                 <div className="flex flex-col items-center text-center" style={{ minWidth: '72px' }}>
                   <span
                     className={`text-[11px] font-bold uppercase tracking-[0.1em] leading-tight ${

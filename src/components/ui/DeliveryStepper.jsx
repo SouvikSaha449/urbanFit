@@ -1,9 +1,3 @@
-/**
- * DeliveryStepper — Standardized Order Milestone Progress Tracker
- *
- * @param {'Confirmed'|'Packed'|'In Transit'|'Out for Delivery'|'Delivered'} status
- * @param {'compact'|'detailed'} [variant='compact']
- */
 export const STAGES = [
   { id: 'Confirmed', label: 'Confirmed', icon: 'fa-circle-check' },
   { id: 'Packed', label: 'Packed', icon: 'fa-box' },
@@ -27,16 +21,14 @@ export default function DeliveryStepper({ status = 'Confirmed', variant = 'compa
   return (
     <div className="w-full py-3">
       <div className="relative">
-        {/* Background track */}
+
         <div className="absolute top-[13px] left-[5%] right-[5%] h-0.5 bg-[#efe4dc] rounded-full" />
 
-        {/* Filled active track */}
         <div
           className="absolute top-[13px] left-[5%] h-0.5 bg-[#b0875a] rounded-full transition-all duration-500"
           style={{ width: `${pct * 0.9}%` }}
         />
 
-        {/* Milestone Nodes */}
         <div className="relative flex justify-between px-[5%]">
           {STAGES.map((s, i) => {
             const done = i < curIdx

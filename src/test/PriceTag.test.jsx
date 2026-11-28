@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import PriceTag from '../components/ui/PriceTag'
-import { CurrencyProvider } from '../contexts/CurrencyContext'
+import PriceTag from '@/components/ui/PriceTag'
+import { CurrencyProvider } from '@/contexts/CurrencyContext'
 
 describe('<PriceTag /> UI Primitive', () => {
   it('renders standard INR formatted price by default', () => {
@@ -21,7 +21,6 @@ describe('<PriceTag /> UI Primitive', () => {
       </CurrencyProvider>
     )
 
-    // 50% discount badge
     expect(screen.getByText('-50%')).toBeInTheDocument()
     expect(screen.getByText(/4,000/)).toBeInTheDocument()
   })

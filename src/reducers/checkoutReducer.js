@@ -17,8 +17,8 @@ export const initialCheckoutState = {
     state: '',
     isDefault: true,
   },
-  deliverySpeed: 'standard', // 'standard' | 'express'
-  paymentMethod: 'cod', // 'cod' | 'card' | 'upi'
+  deliverySpeed: 'standard',
+  paymentMethod: 'cod',
   appliedCoupon: null,
   coinsRedeemed: 0,
   isSubmitting: false,

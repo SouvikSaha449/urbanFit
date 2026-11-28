@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import Accordion from '../components/ui/Accordion'
+import Accordion from '@/components/ui/Accordion'
 
 describe('<Accordion /> UI Primitive', () => {
   const items = [

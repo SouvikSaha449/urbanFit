@@ -1,4 +1,4 @@
-import { useCurrency } from '../../contexts/CurrencyContext'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 export default function ProductTrustBadges({ stock, soldOut }) {
   const { formatPrice } = useCurrency()

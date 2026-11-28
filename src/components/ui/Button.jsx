@@ -1,19 +1,5 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
-/**
- * Button — Standardized Luxury Action Primitive
- *
- * Supports polymorphic rendering (renders as `<Link>` if `to` is provided,
- * or `<button>` otherwise).
- *
- * @param {'primary'|'secondary'|'gold'|'ghost'|'danger'} [variant='primary']
- * @param {'sm'|'md'|'lg'} [size='md']
- * @param {string} [icon] - FontAwesome icon class string (e.g. 'fa-bag-shopping')
- * @param {'left'|'right'} [iconPosition='left']
- * @param {boolean} [loading=false]
- * @param {boolean} [fullWidth=false]
- * @param {string} [to] - If provided, renders as React Router Link
- */
 export default function Button({
   children,
   variant = 'primary',
@@ -68,7 +54,7 @@ export default function Button({
 
   if (to && !disabled && !loading) {
     return (
-      <Link to={to} className={baseClasses} onClick={onClick} {...props}>
+      <Link href={to} className={baseClasses} onClick={onClick} {...props}>
         {content}
       </Link>
     )

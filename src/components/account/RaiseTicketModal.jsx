@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
 
 export default function RaiseTicketModal({ isOpen, onClose, onCreate, orders = [] }) {
   const { addToast } = useToast()

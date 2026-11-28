@@ -1,5 +1,5 @@
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function WalletTab() {
   const { profile, coins } = useOrders()
@@ -25,7 +25,7 @@ export default function WalletTab() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Wallet Balance Hero */}
+
       <div className="rounded-[20px] sm:rounded-[28px] border border-[#efe4dc] bg-gradient-to-br from-[#1c1713] to-[#2b211a] p-5 sm:p-6 md:p-8 text-white shadow-xl">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-6">
           <div>
@@ -46,7 +46,6 @@ export default function WalletTab() {
         </div>
       </div>
 
-      {/* How to earn coins: 1 col on mobile, 3 cols on tablet/desktop */}
       <div className="grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-3">
         {[
           { icon: 'fa-bag-shopping', title: 'Shop & Earn 10%', desc: 'Earn 10% back in coins upon delivery.' },
@@ -63,7 +62,6 @@ export default function WalletTab() {
         ))}
       </div>
 
-      {/* Referral Card */}
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-5 sm:p-6 md:p-8 space-y-3.5 sm:space-y-4">
         <div className="flex items-center gap-2 text-[#b0875a]">
           <i className="fa-solid fa-gift text-base sm:text-lg" />
@@ -95,7 +93,6 @@ export default function WalletTab() {
         </div>
       </div>
 
-      {/* Coin History Ledger */}
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-4 sm:p-6">
         <h3 className="text-xs sm:text-sm font-bold uppercase tracking-[0.12em] text-[#1c1713] mb-3 sm:mb-4">
           Coins Activity History

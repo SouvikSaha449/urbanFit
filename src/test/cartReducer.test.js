@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest'
 
-// Extract and test pure cartReducer logic
 function cartReducer(state, action) {
   switch (action.type) {
     case 'ADD_ITEM': {

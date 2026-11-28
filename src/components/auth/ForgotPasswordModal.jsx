@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import BaseModal from '../ui/BaseModal'
-import { useToast } from '../../contexts/ToastContext'
-import { sendPasswordReset, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
+import BaseModal from '@/components/ui/BaseModal'
+import { useToast } from '@/contexts/ToastContext'
+import { sendPasswordReset, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
 
 export default function ForgotPasswordModal({ isOpen, onClose, initialEmail = '' }) {
   const { addToast } = useToast()

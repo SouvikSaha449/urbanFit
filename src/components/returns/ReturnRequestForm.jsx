@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
+import { useToast } from '@/contexts/ToastContext'
+import { submitReturnAction } from '@/app/actions/storefront'
 
 export default function ReturnRequestForm({ initialOrderId = '' }) {
   const { addToast } = useToast()
@@ -8,15 +9,16 @@ export default function ReturnRequestForm({ initialOrderId = '' }) {
   const [returnType, setReturnType] = useState('Exchange Size')
   const [submitted, setSubmitted] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    if (!orderId.trim()) {
-      addToast({ message: 'Please enter a valid Order ID', type: 'error' })
+    const res = await submitReturnAction({ orderId, reason, returnType })
+    if (!res?.ok) {
+      addToast({ message: res?.error || 'Please enter a valid Order ID', type: 'error' })
       return
     }
     setSubmitted(true)
     addToast({
-      message: `Return request booked for ${orderId.toUpperCase()}. Pickup in 24-48 hrs.`,
+      message: `Return request ${res.requestId} booked for ${res.orderId}. Pickup in 24-48 hrs.`,
       type: 'success'
     })
   }

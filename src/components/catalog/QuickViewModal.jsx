@@ -1,14 +1,15 @@
 import { useState, useCallback } from 'react'
-import { Link } from 'react-router-dom'
-import { useCartActions } from '../../contexts/CartContext'
-import { useToast } from '../../contexts/ToastContext'
-import StarRating from '../ui/StarRating'
-import ColorSwatch from '../ui/ColorSwatch'
-import SizeGuide from '../product/SizeGuide'
-import BaseModal from '../ui/BaseModal'
-import PriceTag from '../ui/PriceTag'
-import WishlistButton from '../ui/WishlistButton'
-import Button from '../ui/Button'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useCartActions } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
+import StarRating from '@/components/ui/StarRating'
+import ColorSwatch from '@/components/ui/ColorSwatch'
+import SizeGuide from '@/components/product/SizeGuide'
+import BaseModal from '@/components/ui/BaseModal'
+import PriceTag from '@/components/ui/PriceTag'
+import WishlistButton from '@/components/ui/WishlistButton'
+import Button from '@/components/ui/Button'
 
 const SIZES = ['XS', 'S', 'M', 'L', 'XL']
 
@@ -21,6 +22,9 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
   const [sizeError, setSizeError] = useState(false)
   const [added, setAdded] = useState(false)
   const [showSizeGuide, setShowSizeGuide] = useState(false)
+
+  const [notifyEmail, setNotifyEmail] = useState('')
+  const [notifySubmitted, setNotifySubmitted] = useState(false)
 
   if (!product) return null
 
@@ -58,22 +62,28 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
       onClose={onClose}
       maxWidth="max-w-3xl"
       hideHeader
-      panelClassName="p-6 md:p-8"
+      panelClassName="p-4 sm:p-6 md:p-8"
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 items-start text-left">
-        {/* Product Media */}
-        <div className="relative overflow-hidden rounded-[18px] bg-[#f5f1ee] aspect-[3/4]">
-          <img
-            src={activeImage}
-            alt={product.title}
-            className="h-full w-full object-cover transition-all duration-300"
-          />
-          <div className="absolute right-3 top-3">
+      
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label="Close quick view"
+        className="absolute right-3 top-3 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-white/95 border border-[#efe4dc] text-[#8a807a] hover:text-[#1c1713] transition shadow-2xs cursor-pointer"
+      >
+        <i className="fa-solid fa-xmark text-xs" />
+      </button>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 md:gap-8 items-start text-left">
+        
+        <div className="relative overflow-hidden rounded-[16px] sm:rounded-[18px] bg-[#f5f1ee] h-72 sm:h-auto sm:aspect-[3/4] w-full">
+          <Image src={activeImage} alt={product.title} fill sizes="(max-width: 768px) 100vw, 400px" className="object-cover object-top transition-all duration-300" />
+          <div className="absolute left-3 top-3">
             <WishlistButton product={product} size="md" />
           </div>
         </div>
 
-        {/* Product Details */}
+        
         <div className="space-y-4">
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a807a]">
@@ -93,7 +103,7 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
             {product.description}
           </p>
 
-          {/* Color Selector */}
+          
           {product.colors && product.colors.length > 0 && (
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a] mb-2">
@@ -115,7 +125,7 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
             </div>
           )}
 
-          {/* Size Selector */}
+          
           <div>
             <div className="flex items-center justify-between mb-2">
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a]">
@@ -150,20 +160,59 @@ export default function QuickViewModal({ product, initialColor, initialColorInde
             </div>
           </div>
 
-          {/* Action Buttons */}
+          
           <div className="pt-2 space-y-2">
-            <Button
-              fullWidth
-              size="lg"
-              onClick={handleAddToBag}
-              disabled={soldOut}
-              loading={added}
-            >
-              {soldOut ? 'Sold Out' : added ? 'Added to Bag!' : 'Add to Bag'}
-            </Button>
+            {soldOut ? (
+              <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3.5 space-y-2.5">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1c1713]">
+                  <i className="fa-regular fa-bell mr-1.5 text-[#b0875a]" />
+                  Notify me when available
+                </p>
+                {notifySubmitted ? (
+                  <p className="text-xs font-semibold text-[#5a8a6a] flex items-center gap-1.5">
+                    <i className="fa-solid fa-check-circle" /> You're on the list! We'll email you when it's back.
+                  </p>
+                ) : (
+                  <form
+                    onSubmit={(e) => {
+                      e.preventDefault()
+                      if (notifyEmail.trim()) {
+                        setNotifySubmitted(true)
+                        addToast({ message: `We'll notify ${notifyEmail} when restocked!`, type: 'success' })
+                      }
+                    }}
+                    className="flex gap-2"
+                  >
+                    <input
+                      type="email"
+                      required
+                      value={notifyEmail}
+                      onChange={(e) => setNotifyEmail(e.target.value)}
+                      placeholder="Your email address"
+                      className="flex-1 rounded-full border border-[#d9cdc4] bg-white px-3.5 py-2 text-xs text-[#1c1713] outline-none placeholder:text-[#8a807a] focus:border-[#b0875a]"
+                    />
+                    <button
+                      type="submit"
+                      className="rounded-full bg-[#1c1713] px-3.5 py-2 text-xs font-bold uppercase tracking-[0.12em] text-white hover:bg-[#b0875a] transition cursor-pointer"
+                    >
+                      Notify Me
+                    </button>
+                  </form>
+                )}
+              </div>
+            ) : (
+              <Button
+                fullWidth
+                size="lg"
+                onClick={handleAddToBag}
+                loading={added}
+              >
+                {added ? 'Added to Bag!' : 'Add to Bag'}
+              </Button>
+            )}
 
             <Link
-              to={`/product/${product.id}`}
+              href={`/product/${product.id}`}
               onClick={onClose}
               className="block text-center text-xs font-bold uppercase tracking-wider text-[#8a807a] hover:text-[#1c1713] transition pt-1"
             >

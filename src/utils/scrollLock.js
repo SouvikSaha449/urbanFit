@@ -1,22 +1,44 @@
 import { useEffect } from 'react'
 
 let lockCount = 0
-let originalOverflow = ''
-let originalPaddingRight = ''
+let savedScrollY = 0
+let originalBodyStyles = {}
+let originalHtmlStyles = {}
 
 export function lockBodyScroll() {
   if (typeof document === 'undefined') return
 
   if (lockCount === 0) {
-    originalOverflow = document.body.style.overflow
-    originalPaddingRight = document.body.style.paddingRight
+    savedScrollY = window.scrollY
 
-    // Prevent layout shift from scrollbar disappearing
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`
+    const body = document.body
+    const html = document.documentElement
+
+    originalBodyStyles = {
+      overflow: body.style.overflow,
+      position: body.style.position,
+      top:      body.style.top,
+      left:     body.style.left,
+      right:    body.style.right,
+      width:    body.style.width,
     }
-    document.body.style.overflow = 'hidden'
+    originalHtmlStyles = {
+      overflow: html.style.overflow,
+    }
+
+    const scrollbarWidth = window.innerWidth - html.clientWidth
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`
+    }
+
+    body.style.overflow  = 'hidden'
+    body.style.position  = 'fixed'
+    body.style.top       = `-${savedScrollY}px`
+    body.style.left      = '0'
+    body.style.right     = '0'
+    body.style.width     = '100%'
+
+    html.style.overflow  = 'hidden'
   }
   lockCount += 1
 }
@@ -26,14 +48,18 @@ export function unlockBodyScroll() {
 
   lockCount = Math.max(0, lockCount - 1)
   if (lockCount === 0) {
-    document.body.style.overflow = originalOverflow
-    document.body.style.paddingRight = originalPaddingRight
+    const body = document.body
+    const html = document.documentElement
+
+    Object.assign(body.style, originalBodyStyles)
+    html.style.overflow = originalHtmlStyles.overflow
+
+    body.style.paddingRight = ''
+
+    window.scrollTo({ top: savedScrollY, behavior: 'instant' })
   }
 }
 
-/**
- * Hook to automatically lock/unlock body scroll when a modal or drawer is open.
- */
 export function useScrollLock(isLocked = false) {
   useEffect(() => {
     if (isLocked) {

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import DeliveryStepper from '../components/ui/DeliveryStepper'
+import DeliveryStepper from '@/components/ui/DeliveryStepper'
 
 describe('<DeliveryStepper /> UI Primitive', () => {
   it('renders all 5 tracking milestones', () => {

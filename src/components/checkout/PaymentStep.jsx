@@ -1,4 +1,3 @@
-// Step 2: Payment method picker + Back button
 const METHODS = [
   ['cod',  'fa-money-bill-wave', 'Cash on delivery', 'Pay at your door'],
   ['upi',  'fa-mobile-screen',   'UPI',               'Fast and secure'],
@@ -39,7 +38,6 @@ export default function PaymentStep({ form, updateField, onBack, onPlace }) {
         ← Back
       </button>
 
-      {/* Mobile-only Place Order CTA — on md+ the sidebar panel has this button */}
       {onPlace && (
         <button
           type="button"

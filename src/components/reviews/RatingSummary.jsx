@@ -1,6 +1,6 @@
-import StarRating from '../ui/StarRating'
+import StarRating from '@/components/ui/StarRating'
 
-// Left-panel luxury rating summary: big score, recommendation callout, star filters, and sizing spectrum.
+
 export default function RatingSummary({
   avgRating,
   totalCount,
@@ -21,7 +21,7 @@ export default function RatingSummary({
 
   return (
     <div className="rounded-[24px] border border-[#efe4dc] bg-[#fffaf7] p-5 sm:p-6 shadow-2xs space-y-5">
-      {/* 1. Overall Score & Stars */}
+      
       <div>
         <div className="flex items-baseline gap-3">
           <span className="text-4xl sm:text-5xl font-extrabold text-[#1c1713] tracking-tight">{avgRating}</span>
@@ -33,14 +33,14 @@ export default function RatingSummary({
           </div>
         </div>
 
-        {/* 2. Recommendation Callout (Nike / Alo Yoga Benchmark) */}
+        
         <div className="mt-3.5 flex items-center gap-2 rounded-[14px] bg-[#f2f8f4] border border-[#3b724e]/20 px-3 py-2 text-xs font-bold text-[#3b724e] shadow-xs">
           <i className="fa-solid fa-circle-check text-xs shrink-0" />
           <span>{recommendPct}% of shoppers recommend this</span>
         </div>
       </div>
 
-      {/* 3. Star Breakdown — Clickable to Filter */}
+      
       <div className="space-y-2 border-t border-[#efe4dc] pt-4">
         <div className="flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a]">
           <span>Rating Breakdown</span>
@@ -82,7 +82,7 @@ export default function RatingSummary({
         })}
       </div>
 
-      {/* 4. Sizing Consensus Spectrum Gauge (Lululemon / Nike Benchmark) */}
+      
       <div className="border-t border-[#efe4dc] pt-4 space-y-3">
         <div className="flex items-center justify-between">
           <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a]">
@@ -93,7 +93,7 @@ export default function RatingSummary({
           </span>
         </div>
 
-        {/* 3-Point Spectrum Bar */}
+        
         <div className="space-y-1.5">
           <div className="grid grid-cols-3 gap-1">
             <div className={`h-2 rounded-l-full transition ${dominantFit === 'Runs Small' ? 'bg-[#1c1713]' : 'bg-[#f1e8e2]'}`} />
@@ -107,7 +107,7 @@ export default function RatingSummary({
           </div>
         </div>
 
-        {/* Width Feel (Footwear Exclusive) */}
+        
         {isFootwear && (
           <div className="pt-2.5 border-t border-[#efe4dc]/70 space-y-1.5">
             <div className="flex items-center justify-between">
@@ -132,7 +132,7 @@ export default function RatingSummary({
         )}
       </div>
 
-      {/* 5. Write Review CTA */}
+      
       <button
         type="button"
         onClick={onWriteReview}

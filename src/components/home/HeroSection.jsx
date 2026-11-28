@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 export default function HeroSection() {
   return (
@@ -15,18 +15,24 @@ export default function HeroSection() {
             Premium essentials for work, weekends, and every moment in between. Designed to move with you and look polished everyday.
           </p>
 
-          <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+          <div className="mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
             <Link
-              to="/products"
-              className="inline-flex items-center justify-center rounded-full bg-[#b0875a] px-7 py-3 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#c79d6a] no-underline"
+              href="/products?group=men"
+              className="inline-flex items-center justify-center rounded-full bg-[#b0875a] px-7 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-white transition hover:bg-[#c79d6a] no-underline shadow-md"
             >
-              Shop collection
+              Shop Men
             </Link>
             <Link
-              to="/products?group=women"
-              className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-7 py-3 text-sm font-bold uppercase tracking-[0.16em] text-[#f5f0ea] transition hover:bg-white/10 no-underline"
+              href="/products?group=women"
+              className="inline-flex items-center justify-center rounded-full border border-white/30 bg-white/5 px-7 py-3.5 text-sm font-bold uppercase tracking-[0.16em] text-[#f5f0ea] transition hover:bg-white/10 hover:border-white no-underline"
             >
-              New in women
+              Shop Women
+            </Link>
+            <Link
+              href="/products"
+              className="inline-flex items-center justify-center text-xs font-bold uppercase tracking-[0.14em] text-[#d7b895] hover:text-white transition py-2 sm:px-2 no-underline"
+            >
+              All Collections →
             </Link>
           </div>
 

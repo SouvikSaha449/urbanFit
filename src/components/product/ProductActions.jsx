@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import SizeGuide from './SizeGuide'
-import ColorSwatch from '../ui/ColorSwatch'
-import WishlistButton from '../ui/WishlistButton'
-import { useToast } from '../../contexts/ToastContext'
+import ColorSwatch from '@/components/ui/ColorSwatch'
+import WishlistButton from '@/components/ui/WishlistButton'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function ProductActions({
   product,
@@ -28,7 +28,7 @@ export default function ProductActions({
 
   return (
     <div className="space-y-5">
-      {/* Colour selection */}
+
       <div className="space-y-2.5">
         <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a807a]">
           Colour — <span className="font-semibold text-[#1c1713] capitalize">{selectedColor}</span>
@@ -51,7 +51,6 @@ export default function ProductActions({
         </div>
       </div>
 
-      {/* Size selection */}
       <div className="space-y-2">
         <div className="flex items-center justify-between">
           <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a807a]">
@@ -93,7 +92,6 @@ export default function ProductActions({
         )}
       </div>
 
-      {/* Quantity Stepper */}
       {!soldOut && (
         <div className="flex items-center gap-3">
           <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a807a]">Quantity</p>
@@ -121,7 +119,6 @@ export default function ProductActions({
         </div>
       )}
 
-      {/* Action Buttons: Add to Bag + Wishlist + Share */}
       <div className="flex items-center gap-2.5 pt-2">
         <button
           type="button"
@@ -135,7 +132,10 @@ export default function ProductActions({
                 : 'bg-[#1c1713] text-white hover:bg-[#b0875a]'
           }`}
         >
-          <i className="fa-solid fa-bag-shopping" />
+          {!soldOut && !selectedSize && !addedFeedback
+            ? <i className="fa-solid fa-lock" />
+            : <i className="fa-solid fa-bag-shopping" />
+          }
           <span>{soldOut ? 'Sold out' : addedFeedback ? '✓ Added to Bag' : selectedSize ? 'Add to Bag' : 'Choose Size'}</span>
         </button>
 
@@ -156,9 +156,8 @@ export default function ProductActions({
         </button>
       </div>
 
-      {/* Notify Me — only shown when sold out */}
       {soldOut && (
-        <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-4 space-y-3">
+        <div id="notify-me-section" className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-4 space-y-3 scroll-mt-28">
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1c1713]">
             <i className="fa-regular fa-bell mr-1.5 text-[#b0875a]" />
             Notify me when available

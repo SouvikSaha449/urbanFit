@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function PreferencesTab() {
   const { profile, updateSizePreferences, updateNotifications } = useOrders()
@@ -39,7 +39,7 @@ export default function PreferencesTab() {
 
   return (
     <div className="space-y-6 sm:space-y-8">
-      {/* Sizing Profile */}
+
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-5 sm:p-6 md:p-8 space-y-4 sm:space-y-5">
         <div>
           <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">Smart Fit Profiler</span>
@@ -130,7 +130,6 @@ export default function PreferencesTab() {
         </form>
       </div>
 
-      {/* Notifications & Communications */}
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-5 sm:p-6 md:p-8 space-y-4">
         <div>
           <h3 className="text-sm sm:text-base font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#1c1713]">

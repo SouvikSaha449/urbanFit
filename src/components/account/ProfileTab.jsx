@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import Image from 'next/image'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 
 const AVATAR_PRESETS = [
   'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80',
@@ -32,15 +33,18 @@ export default function ProfileTab() {
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Avatar & Hero Banner */}
+
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-gradient-to-br from-[#1c1713] to-[#2d241f] p-5 sm:p-6 text-white shadow-lg">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5">
-          {/* Avatar Preview */}
+
           <div className="relative shrink-0">
             {formData.avatarUrl ? (
-              <img
+              <Image
                 src={formData.avatarUrl}
-                alt={formData.name}
+                alt={formData.name || 'User avatar'}
+                width={80}
+                height={80}
+                unoptimized
                 className="h-16 w-16 sm:h-20 sm:w-20 rounded-full object-cover ring-4 ring-[#b0875a]/30 shadow-md"
               />
             ) : (
@@ -64,7 +68,6 @@ export default function ProfileTab() {
           </div>
         </div>
 
-        {/* Preset Avatars Picker */}
         <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-white/10">
           <p className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.16em] text-[#b0875a] mb-2 text-center sm:text-left">
             Choose Avatar Portrait
@@ -79,7 +82,7 @@ export default function ProfileTab() {
                   formData.avatarUrl === url ? 'border-[#b0875a] scale-110' : 'border-transparent opacity-70 hover:opacity-100'
                 }`}
               >
-                <img src={url} alt={`Avatar ${idx}`} className="h-full w-full object-cover" />
+                <Image src={url} alt={`Avatar ${idx}`} width={40} height={40} className="h-full w-full object-cover" />
               </button>
             ))}
             <button
@@ -95,7 +98,6 @@ export default function ProfileTab() {
         </div>
       </div>
 
-      {/* Profile Form */}
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-5 sm:p-6 md:p-8">
         <h3 className="text-sm sm:text-base font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] text-[#1c1713] mb-4 sm:mb-6">
           Personal Information

@@ -1,10 +1,13 @@
+'use client'
+
 import { useState, useRef, useEffect } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { useCart } from '../../contexts/CartContext'
-import { useWishlist } from '../../contexts/WishlistContext'
-import { useCurrency } from '../../contexts/CurrencyContext'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import Link from 'next/link'
+import { useRouter } from 'next/navigation'
+import { useCart } from '@/contexts/CartContext'
+import { useWishlist } from '@/contexts/WishlistContext'
+import { useCurrency } from '@/contexts/CurrencyContext'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function IconButtons({ onOpenCart }) {
   const { totalItems } = useCart()
@@ -12,14 +15,13 @@ export default function IconButtons({ onOpenCart }) {
   const { currency, currencyCode, setCurrencyCode, currencies } = useCurrency()
   const { isAuthenticated, profile, logout } = useOrders()
   const { addToast } = useToast()
-  const navigate = useNavigate()
+  const router = useRouter()
 
   const [currencyOpen, setCurrencyOpen] = useState(false)
   const [profileOpen, setProfileOpen] = useState(false)
   const menuRef = useRef(null)
   const profileRef = useRef(null)
 
-  // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(e) {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
@@ -40,13 +42,13 @@ export default function IconButtons({ onOpenCart }) {
       message: 'You have been signed out.',
       type: 'info',
     })
-    navigate('/login')
+    router.push('/login')
   }
 
   return (
-    <div className="flex h-12 shrink-0 items-center gap-1.5 sm:gap-2">
-      {/* Currency Switcher */}
-      <div className="relative" ref={menuRef}>
+    <div className="flex h-12 shrink-0 items-center gap-1 lg:gap-1.5">
+
+      <div className="relative hidden lg:block" ref={menuRef}>
         <button
           type="button"
           onClick={() => setCurrencyOpen((prev) => !prev)}
@@ -54,7 +56,7 @@ export default function IconButtons({ onOpenCart }) {
           aria-label="Select Currency"
         >
           <span>{currency.flag}</span>
-          <span className="hidden sm:inline">{currency.code}</span>
+          <span>{currency.code}</span>
           <i className={`fa-solid fa-chevron-down text-[8px] text-brand-muted transition-transform duration-200 ${currencyOpen ? 'rotate-180' : ''}`} />
         </button>
 
@@ -88,10 +90,9 @@ export default function IconButtons({ onOpenCart }) {
         )}
       </div>
 
-      {/* Wishlist Icon */}
       <Link
-        to="/wishlist"
-        className="group hidden h-10 w-10 items-center justify-center rounded text-brand-muted transition-colors hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 lg:flex relative"
+        href="/wishlist"
+        className="group hidden h-10 w-10 items-center justify-center rounded text-brand-muted transition-colors hover:text-brand-light focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 md:flex relative"
         aria-label="Wishlist"
       >
         <i className="fa-regular fa-heart flex h-5 w-5 items-center justify-center text-[18px] leading-none" />
@@ -102,7 +103,6 @@ export default function IconButtons({ onOpenCart }) {
         )}
       </Link>
 
-      {/* Cart Icon */}
       <button
         type="button"
         onClick={onOpenCart}
@@ -117,8 +117,7 @@ export default function IconButtons({ onOpenCart }) {
         )}
       </button>
 
-      {/* Profile Icon & Dropdown */}
-      <div className="relative hidden lg:block" ref={profileRef}>
+      <div className="relative hidden md:block" ref={profileRef}>
         <button
           type="button"
           onClick={() => setProfileOpen((v) => !v)}
@@ -143,7 +142,7 @@ export default function IconButtons({ onOpenCart }) {
                 </div>
                 <div className="space-y-0.5 pt-1">
                   <Link
-                    to="/profile"
+                    href="/profile"
                     onClick={() => setProfileOpen(false)}
                     className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-semibold text-[#1c1713] hover:bg-[#fffaf7] transition"
                   >
@@ -151,7 +150,7 @@ export default function IconButtons({ onOpenCart }) {
                     <span>My Account &amp; Orders</span>
                   </Link>
                   <Link
-                    to="/wishlist"
+                    href="/wishlist"
                     onClick={() => setProfileOpen(false)}
                     className="flex items-center gap-2.5 rounded-[10px] px-3 py-2 text-xs font-semibold text-[#1c1713] hover:bg-[#fffaf7] transition"
                   >
@@ -175,14 +174,14 @@ export default function IconButtons({ onOpenCart }) {
                   <p className="text-[10px] text-[#8a807a]">Sign in for member benefits &amp; orders</p>
                 </div>
                 <Link
-                  to="/login"
+                  href="/login"
                   onClick={() => setProfileOpen(false)}
                   className="block w-full rounded-full bg-[#1c1713] py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-white hover:bg-[#b0875a] transition"
                 >
                   Sign In
                 </Link>
                 <Link
-                  to="/signup"
+                  href="/signup"
                   onClick={() => setProfileOpen(false)}
                   className="block w-full rounded-full border border-[#1c1713] py-2 text-center text-xs font-bold uppercase tracking-[0.14em] text-[#1c1713] hover:bg-[#fffaf7] transition"
                 >

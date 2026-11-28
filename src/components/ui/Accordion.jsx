@@ -1,12 +1,5 @@
 import { useState } from 'react'
 
-/**
- * Accordion — Expandable Content Disclosure Primitive
- *
- * @param {Array<{ id?: string, title: string, content: React.ReactNode, icon?: string, defaultOpen?: boolean }>} items
- * @param {boolean} [allowMultiple=false] - Whether multiple items can be open at once
- * @param {'bordered'|'separated'|'minimal'} [variant='bordered']
- */
 export default function Accordion({
   items = [],
   allowMultiple = false,

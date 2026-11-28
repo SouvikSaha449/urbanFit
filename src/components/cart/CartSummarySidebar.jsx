@@ -1,11 +1,10 @@
 import { useState, useMemo, useCallback } from 'react'
-import { Link } from 'react-router-dom'
-import { useToast } from '../../contexts/ToastContext'
-import { useCart } from '../../contexts/CartContext'
-import PriceTag from '../ui/PriceTag'
-import Button from '../ui/Button'
+import Link from 'next/link'
+import { useToast } from '@/contexts/ToastContext'
+import { useCart } from '@/contexts/CartContext'
+import PriceTag from '@/components/ui/PriceTag'
+import Button from '@/components/ui/Button'
 
-// Returns a Date n business days from today (skips Sat/Sun)
 function addBusinessDays(date, days) {
   let result = new Date(date)
   let added = 0
@@ -82,7 +81,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
         Order Summary
       </h2>
 
-      {/* Free Delivery Meter */}
       <div className="rounded-[16px] border border-[#efe4dc] bg-[#fffaf7] p-3.5 space-y-2">
         <p className="text-xs font-bold text-[#4d4541]">
           {isFreeShipping
@@ -97,7 +95,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
         </div>
       </div>
 
-      {/* Promo Code Form & Quick-Apply Chips */}
       <div className="space-y-2.5">
         <form onSubmit={handleApplyCoupon} className="flex gap-2">
           <input
@@ -112,7 +109,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
           </Button>
         </form>
 
-        {/* Quick-Apply Suggestion Chips */}
         <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
           <span className="text-[9.5px] font-bold uppercase tracking-wider text-[#8a807a]">Available:</span>
           {Object.values(VALID_COUPONS).slice(0, 3).map((cp) => {
@@ -164,7 +160,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
         )}
       </div>
 
-      {/* Gift Wrap Toggle */}
       <div className="rounded-[14px] border border-[#efe4dc] p-3 space-y-2">
         <label className="flex items-center justify-between text-xs font-bold text-[#1c1713] cursor-pointer">
           <span className="flex items-center gap-2">
@@ -189,7 +184,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
         )}
       </div>
 
-      {/* Cost Breakdown */}
       <div className="space-y-2.5 text-xs text-[#5d534f] border-t border-[#efe4dc] pt-4">
         <div className="flex justify-between">
           <span>Subtotal ({totalItems} items)</span>
@@ -217,7 +211,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
           </span>
         </div>
 
-        {/* Estimated delivery date */}
         <div className="rounded-[10px] bg-[#f2f8f4] px-3 py-2 flex items-center gap-2 text-[10px] font-semibold text-[#3b724e]">
           <i className="fa-solid fa-truck-fast text-[11px]" />
           <span>
@@ -232,7 +225,6 @@ export default function CartSummarySidebar({ totalItems, subtotal }) {
         </div>
       </div>
 
-      {/* Checkout CTA Button */}
       <Button to="/checkout" fullWidth size="lg">
         Proceed to Checkout
       </Button>

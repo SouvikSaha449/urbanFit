@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
+import Image from 'next/image'
 
 export default function PackageSummaryCard({ order }) {
   return (
     <div className="grid gap-6 md:grid-cols-[1.3fr_0.7fr]">
-      {/* Items */}
+
       <div className="rounded-[24px] border border-[#efe4dc] bg-white p-6">
         <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#1c1713] mb-4">
           Package Contents ({order.items?.length} items)
@@ -11,10 +12,12 @@ export default function PackageSummaryCard({ order }) {
         <div className="divide-y divide-[#efe4dc]">
           {order.items?.map((item, idx) => (
             <div key={idx} className="flex items-center gap-3.5 py-3 first:pt-0 last:pb-0">
-              <img
+              <Image
                 src={item.image}
                 alt={item.title}
-                className="h-16 w-14 rounded-[10px] object-cover bg-[#f7f2ee]"
+                width={56}
+                height={64}
+                className="h-16 w-14 rounded-[10px] object-cover bg-[#f7f2ee] shrink-0"
               />
               <div className="flex-1 min-w-0">
                 <p className="text-xs font-bold text-[#1c1713] truncate">{item.title}</p>
@@ -30,7 +33,6 @@ export default function PackageSummaryCard({ order }) {
         </div>
       </div>
 
-      {/* Delivery Address & Help Card */}
       <div className="space-y-4">
         <div className="rounded-[24px] border border-[#efe4dc] bg-white p-6">
           <h3 className="text-sm font-bold uppercase tracking-[0.14em] text-[#1c1713] mb-3">
@@ -47,7 +49,7 @@ export default function PackageSummaryCard({ order }) {
           <p className="text-xs font-bold text-[#1c1713]">Need delivery assistance?</p>
           <p className="mt-1 text-[11px] text-[#8a807a]">Contact our support team with your tracking ID.</p>
           <Link
-            to="/contact"
+            href="/contact"
             className="mt-3 inline-block rounded-full border border-[#1c1713] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[#1c1713] hover:bg-[#1c1713] hover:text-white transition"
           >
             Contact Support

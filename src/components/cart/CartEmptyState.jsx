@@ -1,5 +1,5 @@
-import PageShell from '../ui/PageShell'
-import EmptyState from '../ui/EmptyState'
+import PageShell from '@/components/ui/PageShell'
+import EmptyState from '@/components/ui/EmptyState'
 
 export default function CartEmptyState() {
   return (

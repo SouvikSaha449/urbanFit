@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import ProductCard from './ProductCard'
-import SectionHeading from '../ui/SectionHeading'
-import { fetchProducts } from '../../data/products'
-import { useRecentlyViewed } from '../../hooks/useRecentlyViewed'
+import SectionHeading from '@/components/ui/SectionHeading'
+import { fetchProducts } from '@/data/products'
+import { useRecentlyViewed } from '@/hooks/useRecentlyViewed'
 
 export function recordRecentlyViewed(productId) {
   try {

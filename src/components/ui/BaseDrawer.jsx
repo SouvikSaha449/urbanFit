@@ -1,26 +1,7 @@
 import { useEffect } from 'react'
 import { createPortal } from 'react-dom'
-import { useScrollLock } from '../../utils/scrollLock'
+import { useScrollLock } from '@/utils/scrollLock'
 
-/**
- * BaseDrawer — Reusable Slide-Over Panel Primitive
- *
- * Rendered via createPortal to document.body.
- *
- * Handles:
- * 1. Background Scroll Lock with useScrollLock
- * 2. Escape key dismissal
- * 3. Animated backdrop
- * 4. Slide transitions from right (cart), left (nav), or bottom (filters)
- * 5. Accessible header & close button
- *
- * @param {boolean} isOpen
- * @param {Function} onClose
- * @param {'left'|'right'|'bottom'} [side='right']
- * @param {string} [title]
- * @param {React.ReactNode} [badge]
- * @param {string} [maxWidth='max-w-md']
- */
 export default function BaseDrawer({
   isOpen,
   onClose,
@@ -42,14 +23,12 @@ export default function BaseDrawer({
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, onClose])
 
-  // Slide directional transforms
   const transformMap = {
     right: isOpen ? 'translate-x-0' : 'translate-x-full',
     left: isOpen ? 'translate-x-0' : '-translate-x-full',
     bottom: isOpen ? 'translate-y-0' : 'translate-y-full',
   }
 
-  // Positioning & Rounded corners
   const positionMap = {
     right: `right-0 top-0 h-full w-full ${maxWidth} sm:rounded-l-[28px]`,
     left: `left-0 top-0 h-full w-full ${maxWidth} sm:rounded-r-[28px]`,
@@ -58,7 +37,7 @@ export default function BaseDrawer({
 
   const drawerNode = (
     <>
-      {/* Backdrop */}
+
       <div
         className={`fixed inset-0 z-[1100] bg-black/50 backdrop-blur-sm transition-opacity duration-300 ${
           isOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
@@ -67,7 +46,6 @@ export default function BaseDrawer({
         aria-hidden="true"
       />
 
-      {/* Slide-over panel */}
       <aside
         role="dialog"
         aria-modal="true"
@@ -76,7 +54,7 @@ export default function BaseDrawer({
           positionMap[side]
         } ${transformMap[side]} ${panelClassName}`}
       >
-        {/* Header if title provided */}
+
         {(title || badge) && (
           <div className="flex items-center justify-between border-b border-[#efe4dc] px-6 py-4.5 bg-white shrink-0">
             <div className="flex items-center gap-2.5">
@@ -96,7 +74,6 @@ export default function BaseDrawer({
           </div>
         )}
 
-        {/* Content */}
         {children}
       </aside>
     </>

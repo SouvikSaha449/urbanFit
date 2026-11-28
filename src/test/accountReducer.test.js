@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { accountReducer, ACCOUNT_ACTIONS } from '../reducers/accountReducer'
+import { accountReducer, ACCOUNT_ACTIONS } from '@/reducers/accountReducer'
 
 describe('accountReducer State Machine', () => {
   const initialState = {
@@ -19,11 +19,9 @@ describe('accountReducer State Machine', () => {
       payload: newOrder,
     })
 
-    // 1. Order was inserted at the front
     expect(nextState.orders).toHaveLength(1)
     expect(nextState.orders[0].id).toBe('UF99999999')
 
-    // 2. 10% of ₹3000 = 300 coins credited
     expect(nextState.coins.balance).toBe(800)
     expect(nextState.coins.history).toHaveLength(1)
     expect(nextState.coins.history[0].amount).toBe(300)
@@ -86,7 +84,7 @@ describe('accountReducer State Machine', () => {
 
     expect(nextState.isAuthenticated).toBe(true)
     expect(nextState.profile.name).toBe('Riya Sen')
-    expect(nextState.coins.balance).toBe(750) // 500 initial + 250 welcome
+    expect(nextState.coins.balance).toBe(750)
     expect(nextState.coins.history[0].reason).toBe('Atelier Club Welcome Bonus')
     expect(nextState.coins.history[0].amount).toBe(250)
   })

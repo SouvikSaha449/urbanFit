@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { useCart } from '../../contexts/CartContext'
-import { useToast } from '../../contexts/ToastContext'
-import PriceTag from '../ui/PriceTag'
+import { useCart } from '@/contexts/CartContext'
+import { useToast } from '@/contexts/ToastContext'
+import PriceTag from '@/components/ui/PriceTag'
 import PincodeChecker from './PincodeChecker'
 import ShareProductModal from './ShareProductModal'
 import StickyMobileBar from './StickyMobileBar'
@@ -74,7 +74,7 @@ export default function ProductInfo({ product, selectedColor: controlledColor, o
           </div>
         </div>
 
-        {/* 2. Price Block */}
+        
         <div className="space-y-1 border-y border-[#efe4dc]/70 py-3">
           <PriceTag
             price={product.price}
@@ -84,10 +84,10 @@ export default function ProductInfo({ product, selectedColor: controlledColor, o
           <p className="text-[10px] text-[#8a807a]">Inclusive of all taxes · Free express shipping over ₹999</p>
         </div>
 
-        {/* Description */}
+        
         <p className="text-xs sm:text-sm leading-relaxed text-[#4d4541]">{product.description}</p>
 
-        {/* 3. Action Controls (Sizes, Colors, Quantity, Add to Bag, Notify Me) */}
+        
         <ProductActions
           product={product}
           sizes={sizes}
@@ -106,17 +106,17 @@ export default function ProductInfo({ product, selectedColor: controlledColor, o
           onOpenShare={() => setShowShareModal(true)}
         />
 
-        {/* 4. Pincode Estimator */}
+        
         <PincodeChecker />
 
-        {/* 5. Editorial Accordion Drawers */}
+        
         <ProductAccordions product={product} />
 
-        {/* 6. Trust Badges Strip */}
+        
         <ProductTrustBadges stock={product.stock} soldOut={soldOut} />
       </div>
 
-      {/* Sticky Mobile Add to Bag Bar */}
+      
       <StickyMobileBar
         product={product}
         selectedSize={selectedSize}
@@ -130,7 +130,7 @@ export default function ProductInfo({ product, selectedColor: controlledColor, o
         isAdded={addedFeedback}
       />
 
-      {/* Share Modal */}
+      
       <ShareProductModal
         isOpen={showShareModal}
         onClose={() => setShowShareModal(false)}

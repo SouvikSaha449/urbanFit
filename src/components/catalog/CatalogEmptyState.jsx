@@ -1,4 +1,4 @@
-import EmptyState from '../ui/EmptyState'
+import EmptyState from '@/components/ui/EmptyState'
 
 export default function CatalogEmptyState({ hasFilters, onClear }) {
   return (

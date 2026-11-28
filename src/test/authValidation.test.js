@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { validateLogin, validateSignup } from '../utils/authValidation'
+import { validateLogin, validateSignup } from '@/utils/authValidation'
 
 describe('authValidation Utility', () => {
   describe('validateLogin', () => {

@@ -1,7 +1,3 @@
-/**
- * authValidation.js — Pure validation functions for Login and Sign Up forms
- */
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function validateLogin(form) {

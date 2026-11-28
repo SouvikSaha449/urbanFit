@@ -1,5 +1,5 @@
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function CouponsTab() {
   const { coupons } = useOrders()
@@ -29,7 +29,7 @@ export default function CouponsTab() {
             key={coupon.code}
             className="relative overflow-hidden rounded-[20px] sm:rounded-[22px] border-2 border-dashed border-[#d9cdc4] bg-[#fffaf7] p-4 sm:p-5 shadow-xs hover:border-[#b0875a] transition"
           >
-            {/* Cutout notch circles */}
+
             <div className="absolute -left-3 top-1/2 -translate-y-1/2 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-[#fffaf7] border-r-2 border-[#d9cdc4]" />
             <div className="absolute -right-3 top-1/2 -translate-y-1/2 h-5 w-5 sm:h-6 sm:w-6 rounded-full bg-[#fffaf7] border-l-2 border-[#d9cdc4]" />
 

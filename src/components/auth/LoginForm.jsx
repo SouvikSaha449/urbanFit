@@ -1,10 +1,12 @@
+'use client'
+
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useToast } from '../../contexts/ToastContext'
-import { useAuthForm } from '../../hooks/useAuthForm'
-import { validateLogin } from '../../utils/authValidation'
-import { loginWithEmail, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useToast } from '@/contexts/ToastContext'
+import { useAuthForm } from '@/hooks/useAuthForm'
+import { validateLogin } from '@/utils/authValidation'
+import { loginWithEmail, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
 import AuthInput from './AuthInput'
 import SocialAuthButtons from './SocialAuthButtons'
 import PhoneAuthModal from './PhoneAuthModal'
@@ -12,8 +14,8 @@ import PhoneAuthModal from './PhoneAuthModal'
 export default function LoginForm({ onForgotPassword, onSwitchToSignup }) {
   const { login } = useOrders()
   const { addToast } = useToast()
-  const navigate = useNavigate()
-  const [searchParams] = useSearchParams()
+  const router = useRouter()
+  const searchParams = useSearchParams()
   const redirectPath = searchParams.get('redirect') || '/profile'
   const [isPhoneAuthOpen, setIsPhoneAuthOpen] = useState(false)
   const [firebaseSubmitting, setFirebaseSubmitting] = useState(false)
@@ -21,7 +23,7 @@ export default function LoginForm({ onForgotPassword, onSwitchToSignup }) {
   function handleLoginSuccess(userData, message = 'Welcome back to UrbanFit!') {
     login(userData)
     addToast({ message, type: 'success' })
-    navigate(redirectPath)
+    router.push(redirectPath)
   }
 
   const { form, errors, setField, handleSubmit } = useAuthForm({
@@ -52,7 +54,7 @@ export default function LoginForm({ onForgotPassword, onSwitchToSignup }) {
 
   return (
     <div className="space-y-5 text-left">
-      {/* 1. Main Email & Password Form */}
+
       <form onSubmit={handleSubmit} className="space-y-4">
         <AuthInput
           label="Email Address"
@@ -110,7 +112,6 @@ export default function LoginForm({ onForgotPassword, onSwitchToSignup }) {
         </button>
       </form>
 
-      {/* 2. Divider & Social Login Options */}
       <SocialAuthButtons
         onSelectProvider={(p, user) =>
           handleLoginSuccess(
@@ -121,7 +122,6 @@ export default function LoginForm({ onForgotPassword, onSwitchToSignup }) {
         onOpenPhoneAuth={() => setIsPhoneAuthOpen(true)}
       />
 
-      {/* 3. Bottom Register Link */}
       <p className="text-center text-xs text-[#5d534f] pt-2">
         Don't have an account?{' '}
         <button

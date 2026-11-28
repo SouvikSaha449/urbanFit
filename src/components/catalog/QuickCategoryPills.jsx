@@ -1,4 +1,8 @@
-import { Link, useSearchParams } from 'react-router-dom'
+'use client'
+
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { useState, useEffect, useRef } from 'react'
 
 const CATEGORY_TABS = [
   { label: 'All Items', to: '/products' },
@@ -11,10 +15,30 @@ const CATEGORY_TABS = [
 ]
 
 export default function QuickCategoryPills() {
-  const [searchParams] = useSearchParams()
+  const searchParams = useSearchParams()
   const currentGroup = searchParams.get('group')?.toLowerCase()
   const currentCat = searchParams.get('category')?.toLowerCase()
   const isDiscount = searchParams.get('discount')
+
+  const [visible, setVisible] = useState(true)
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    function handleScroll() {
+      const currentY = window.scrollY
+      if (currentY < 60) {
+        setVisible(true)
+      } else if (currentY > lastScrollY.current) {
+        setVisible(false)
+      } else {
+        setVisible(true)
+      }
+      lastScrollY.current = currentY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
 
   function isActive(tab) {
     if (!tab.match && !currentGroup && !currentCat && !isDiscount) return true
@@ -28,24 +52,40 @@ export default function QuickCategoryPills() {
   }
 
   return (
-    <div className="mb-6 sm:mb-8 w-full overflow-x-auto no-scrollbar pb-1">
-      <div className="flex items-center gap-2 sm:gap-3 min-w-max justify-start sm:justify-center">
-        {CATEGORY_TABS.map((tab, idx) => {
-          const active = isActive(tab)
-          return (
-            <Link
-              key={idx}
-              to={tab.to}
-              className={`rounded-full px-4 sm:px-5 py-2 sm:py-2.5 text-[11px] sm:text-xs font-bold uppercase tracking-[0.1em] sm:tracking-[0.12em] transition-all duration-200 cursor-pointer shadow-2xs whitespace-nowrap ${
-                active
-                  ? 'bg-[#1c1713] text-white shadow-sm ring-1 ring-[#1c1713]'
-                  : 'border border-[#efe4dc] bg-white text-[#5d534f] hover:border-[#b0875a] hover:bg-[#fffaf7] hover:text-[#1c1713]'
-              }`}
-            >
-              {tab.label}
-            </Link>
-          )
-        })}
+    <div
+      className={`
+        sticky top-0 z-40 bg-white border-b border-[#efe4dc] mb-0
+        transition-transform duration-300
+        sm:static sm:mb-6 sm:bg-transparent sm:border-none sm:z-auto sm:translate-y-0
+        ${visible ? 'translate-y-0' : '-translate-y-full'}
+      `}
+    >
+      <div className="w-full overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-0 sm:gap-3 min-w-max sm:justify-center px-2 sm:px-0">
+          {CATEGORY_TABS.map((tab, idx) => {
+            const active = isActive(tab)
+            return (
+              <Link
+                key={idx}
+                href={tab.to}
+                className={`
+                  relative py-3 px-4 text-[11px] font-bold uppercase tracking-[0.1em] whitespace-nowrap transition-all duration-200 cursor-pointer
+                  sm:rounded-full sm:px-5 sm:py-2.5 sm:text-xs sm:tracking-[0.12em] sm:shadow-2xs
+                  ${active
+                    ? 'text-[#1c1713] sm:bg-[#1c1713] sm:text-white sm:ring-1 sm:ring-[#1c1713]'
+                    : 'text-[#8a807a] sm:border sm:border-[#efe4dc] sm:bg-white sm:text-[#5d534f] hover:text-[#1c1713] sm:hover:border-[#b0875a] sm:hover:bg-[#fffaf7] sm:hover:text-[#1c1713]'
+                  }
+                `}
+              >
+                {tab.label}
+
+                {active && (
+                  <span className="absolute bottom-0 left-2 right-2 h-0.5 bg-[#1c1713] sm:hidden" />
+                )}
+              </Link>
+            )
+          })}
+        </div>
       </div>
     </div>
   )

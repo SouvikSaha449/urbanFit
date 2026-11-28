@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
-import BaseModal from '../ui/BaseModal'
-import { useToast } from '../../contexts/ToastContext'
-import { initPhoneRecaptcha, sendPhoneOtp, verifyPhoneOtp, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
+import BaseModal from '@/components/ui/BaseModal'
+import { useToast } from '@/contexts/ToastContext'
+import { initPhoneRecaptcha, sendPhoneOtp, verifyPhoneOtp, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
 
 export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
   const { addToast } = useToast()
   const [phoneNumber, setPhoneNumber] = useState('')
   const [countryCode, setCountryCode] = useState('+91')
   const [otp, setOtp] = useState('')
-  const [step, setStep] = useState('phone') // 'phone' | 'otp'
+  const [step, setStep] = useState('phone')
   const [confirmationResult, setConfirmationResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [resendCountdown, setResendCountdown] = useState(0)
@@ -21,7 +21,6 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
     return () => clearTimeout(timer)
   }, [resendCountdown])
 
-  // Reset when modal closes
   function handleClose() {
     setPhoneNumber('')
     setOtp('')
@@ -96,7 +95,7 @@ export default function PhoneAuthModal({ isOpen, onClose, onSuccess }) {
   return (
     <BaseModal isOpen={isOpen} onClose={handleClose} title="Sign In with Mobile OTP" size="sm">
       <div className="p-5 sm:p-6 text-left space-y-4">
-        {/* Invisible ReCaptcha anchor */}
+
         <div id="phone-recaptcha-container" />
 
         {step === 'phone' ? (

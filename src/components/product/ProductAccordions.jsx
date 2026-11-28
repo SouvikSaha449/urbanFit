@@ -1,5 +1,5 @@
-import Accordion from '../ui/Accordion'
-import { useCurrency } from '../../contexts/CurrencyContext'
+import Accordion from '@/components/ui/Accordion'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
 export default function ProductAccordions({ product }) {
   const { formatPrice } = useCurrency()

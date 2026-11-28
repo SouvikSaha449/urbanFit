@@ -1,6 +1,6 @@
 import { renderHook, act } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import { useInfiniteBatch } from '../hooks/useInfiniteBatch'
+import { useInfiniteBatch } from '@/hooks/useInfiniteBatch'
 
 describe('useInfiniteBatch Hook', () => {
   const items = Array.from({ length: 20 }, (_, i) => ({ id: i + 1, title: `Product ${i + 1}` }))

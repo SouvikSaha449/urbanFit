@@ -1,20 +1,22 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
+import { useToast } from '@/contexts/ToastContext'
+import { submitContactAction } from '@/app/actions/storefront'
 
 export default function ContactForm() {
   const { addToast } = useToast()
   const [form, setForm] = useState({ name: '', email: '', orderId: '', subject: 'Order Inquiry', message: '' })
   const [submitted, setSubmitted] = useState(false)
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
-    if (!form.name || !form.email || !form.message) {
-      addToast({ message: 'Please complete all required fields', type: 'error' })
+    const res = await submitContactAction(form)
+    if (!res?.ok) {
+      addToast({ message: res?.error || 'Please complete all required fields', type: 'error' })
       return
     }
     setSubmitted(true)
     addToast({
-      message: 'Support request received. Ticket #UF-REQ' + Math.floor(1000 + Math.random() * 9000),
+      message: `Support request received. Ticket #${res.ticketId}`,
       type: 'success'
     })
   }

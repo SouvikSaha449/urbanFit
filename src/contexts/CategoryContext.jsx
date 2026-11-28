@@ -1,5 +1,7 @@
+'use client'
+
 import { createContext, useContext, useEffect, useState } from 'react';
-import { allowedClothingSlugs } from '../data/categoryGroups';
+import { allowedClothingSlugs } from '@/data/categoryGroups';
 
 const CategoryContext = createContext();
 
@@ -15,10 +17,10 @@ export const CategoryProvider = ({ children }) => {
       try {
         const response = await fetch('https://dummyjson.com/products/categories');
         if (!response.ok) throw new Error('Failed to fetch categories');
-        const data = await response.json(); 
+        const data = await response.json();
 
         const categorySlugs = data.map(category => category.slug);
-       
+
         const filteredCategories = categorySlugs.filter(catSlug => allowedClothingSlugs.includes(catSlug));
         setCategories(filteredCategories);
       } catch (err) {

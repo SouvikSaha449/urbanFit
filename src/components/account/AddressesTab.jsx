@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useOrders } from '../../contexts/OrdersContext'
+import { useOrders } from '@/contexts/OrdersContext'
 import AddressCard from './AddressCard'
 import AddAddressModal from './AddAddressModal'
 

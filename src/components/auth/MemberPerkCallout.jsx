@@ -1,6 +1,3 @@
-/**
- * MemberPerkCallout — Highlight banner for the ₹250 welcome coins incentive
- */
 export default function MemberPerkCallout() {
   return (
     <div className="rounded-[16px] border border-[#d4c3b3] bg-[#f7eee7] p-3.5 space-y-1.5 shadow-2xs text-left">

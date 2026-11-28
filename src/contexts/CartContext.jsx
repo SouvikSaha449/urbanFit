@@ -1,3 +1,5 @@
+'use client'
+
 import {
   createContext,
   useContext,
@@ -5,11 +7,12 @@ import {
   useMemo,
   useReducer,
   useCallback,
+  useRef,
   useState,
 } from 'react'
-import { auth } from '../firebase'
+import { auth } from '@/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
-import { syncCartToFirestore, getUserFromFirestore } from '../utils/firestoreService'
+import { syncCartToFirestore, getUserFromFirestore } from '@/utils/firestoreService'
 
 const CartStateContext = createContext(null)
 const CartDispatchContext = createContext(null)
@@ -100,18 +103,21 @@ function cartReducer(state, action) {
 }
 
 export function CartProvider({ children }) {
-  const initialData = useMemo(() => {
+  const [state, dispatch] = useReducer(cartReducer, { items: [], coupon: null })
+  const [currentUser, setCurrentUser] = useState(null)
+  const hasHydratedRef = useRef(false)
+
+  useEffect(() => {
     const stored = readStoredCart()
-    if (Array.isArray(stored)) {
-      return { items: stored, coupon: null }
+    const normalized = Array.isArray(stored)
+      ? { items: stored, coupon: null }
+      : { items: stored.items || [], coupon: stored.coupon ?? null }
+    hasHydratedRef.current = true
+    if (normalized.items.length > 0 || normalized.coupon) {
+      dispatch({ type: 'SYNC_EXTERNAL', payload: normalized })
     }
-    return { items: stored.items || [], coupon: stored.coupon ?? null }
   }, [])
 
-  const [state, dispatch] = useReducer(cartReducer, initialData)
-  const [currentUser, setCurrentUser] = useState(null)
-
-  // Listen to Auth State and hydrate cart from Firestore / migrate local items
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       setCurrentUser(user)
@@ -132,8 +138,8 @@ export function CartProvider({ children }) {
     return () => unsubscribe()
   }, [])
 
-  // 1. Sync state to localStorage & Cloud Firestore (debounced to avoid write exhaustion)
   useEffect(() => {
+    if (!hasHydratedRef.current) return
     try {
       const payload = { items: state.items || [], coupon: state.coupon ?? null }
       window.localStorage.setItem(
@@ -149,7 +155,6 @@ export function CartProvider({ children }) {
     } catch {}
   }, [state.items, state.coupon, currentUser])
 
-  // 2. Multi-Tab Live Sync (React to changes from other browser tabs)
   useEffect(() => {
     function handleStorage(event) {
       if (event.key === CART_STORAGE_KEY && event.newValue) {
@@ -164,7 +169,6 @@ export function CartProvider({ children }) {
     return () => window.removeEventListener('storage', handleStorage)
   }, [])
 
-  // 3. Stable Action Dispatches
   const addToCart = useCallback((product) => {
     dispatch({ type: 'ADD_ITEM', payload: product })
   }, [])
@@ -194,7 +198,6 @@ export function CartProvider({ children }) {
     [addToCart, removeFromCart, updateQuantity, clearCart, applyCoupon, removeCoupon]
   )
 
-  // 4. Computed State
   const stateValue = useMemo(() => {
     const totalItems = state.items.reduce((sum, item) => sum + item.quantity, 0)
     const subtotal = state.items.reduce(

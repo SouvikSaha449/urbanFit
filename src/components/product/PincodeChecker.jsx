@@ -13,12 +13,13 @@ export default function PincodeChecker() {
   const [checked, setChecked] = useState(() => Boolean(pincode && pincode.length === 6))
   const [error, setError] = useState('')
 
-  // Calculate estimated delivery date: 3-4 days from today
-  const deliveryDate = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
-    weekday: 'short',
-    day: 'numeric',
-    month: 'short'
-  })
+  const [deliveryDate] = useState(() =>
+    new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toLocaleDateString('en-IN', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    })
+  )
 
   function handleCheck(e) {
     e?.preventDefault()
@@ -35,7 +36,7 @@ export default function PincodeChecker() {
     try {
       window.sessionStorage.setItem(PIN_STORAGE_KEY, cleanPin)
     } catch {
-      // ignore
+
     }
   }
 

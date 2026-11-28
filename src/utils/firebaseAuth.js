@@ -11,16 +11,12 @@ import {
   reauthenticateWithCredential,
   EmailAuthProvider,
 } from 'firebase/auth'
-import { auth, googleProvider } from '../firebase'
+import { auth, googleProvider } from '@/firebase'
 
-/**
- * Update current user's password in Firebase Auth
- */
 export async function updateUserPassword(currentPassword, newPassword) {
   const user = auth.currentUser
   if (!user) throw new Error('No user is currently signed in.')
 
-  // If user signed up with email/password, re-authenticate first
   if (user.email && currentPassword) {
     const cred = EmailAuthProvider.credential(user.email, currentPassword)
     await reauthenticateWithCredential(user, cred)
@@ -29,9 +25,6 @@ export async function updateUserPassword(currentPassword, newPassword) {
   return updatePassword(user, newPassword)
 }
 
-/**
- * Format Firebase Auth Error codes into user-friendly messages
- */
 export function getFirebaseAuthErrorMessage(error) {
   if (!error) return 'An unexpected error occurred. Please try again.'
   const code = error.code || ''
@@ -73,9 +66,6 @@ export function getFirebaseAuthErrorMessage(error) {
   }
 }
 
-/**
- * Sign up with Email, Password and Display Name
- */
 export async function signupWithEmail(email, password, fullName = '', phone = '') {
   const userCredential = await createUserWithEmailAndPassword(auth, email, password)
   if (fullName && auth.currentUser) {
@@ -86,32 +76,20 @@ export async function signupWithEmail(email, password, fullName = '', phone = ''
   return userCredential.user
 }
 
-/**
- * Sign in with Email and Password
- */
 export async function loginWithEmail(email, password) {
   const userCredential = await signInWithEmailAndPassword(auth, email, password)
   return userCredential.user
 }
 
-/**
- * Sign in with Google Popup
- */
 export async function loginWithGoogle() {
   const userCredential = await signInWithPopup(auth, googleProvider)
   return userCredential.user
 }
 
-/**
- * Send Password Reset Email
- */
 export async function sendPasswordReset(email) {
   return sendPasswordResetEmail(auth, email)
 }
 
-/**
- * Initialize invisible Recaptcha Verifier for Phone Auth
- */
 export function initPhoneRecaptcha(containerId = 'phone-recaptcha-container') {
   if (typeof window === 'undefined') return null
 
@@ -122,7 +100,6 @@ export function initPhoneRecaptcha(containerId = 'phone-recaptcha-container') {
     }
   } catch {}
 
-  // Ensure DOM container exists
   let container = document.getElementById(containerId)
   if (!container) {
     container = document.createElement('div')
@@ -144,25 +121,16 @@ export function initPhoneRecaptcha(containerId = 'phone-recaptcha-container') {
   }
 }
 
-/**
- * Send OTP to Phone Number
- */
 export async function sendPhoneOtp(phoneNumber, verifier) {
   const appVerifier = verifier || window.recaptchaVerifier || initPhoneRecaptcha()
   return signInWithPhoneNumber(auth, phoneNumber, appVerifier)
 }
 
-/**
- * Verify OTP Code from confirmation result
- */
 export async function verifyPhoneOtp(confirmationResult, otpCode) {
   const userCredential = await confirmationResult.confirm(otpCode)
   return userCredential.user
 }
 
-/**
- * Sign Out
- */
 export async function logoutUser() {
   return signOut(auth)
 }

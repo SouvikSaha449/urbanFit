@@ -4,9 +4,6 @@ import {
   cleanLegacyRootDocument,
 } from './core'
 
-/**
- * Syncs wishlist items to /wishlist/current subcollection
- */
 export const syncWishlistToFirestore = (userOrUid, items) => {
   const userRef = getUserDocRef(userOrUid)
   return userRef && items
@@ -17,9 +14,6 @@ export const syncWishlistToFirestore = (userOrUid, items) => {
     : Promise.resolve()
 }
 
-/**
- * Syncs cart state to /cart/current subcollection
- */
 export const syncCartToFirestore = (userOrUid, cart) => {
   const userRef = getUserDocRef(userOrUid)
   return userRef && cart

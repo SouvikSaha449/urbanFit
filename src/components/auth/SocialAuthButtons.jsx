@@ -1,10 +1,7 @@
 import { useState } from 'react'
-import { loginWithGoogle, getFirebaseAuthErrorMessage } from '../../utils/firebaseAuth'
-import { useToast } from '../../contexts/ToastContext'
+import { loginWithGoogle, getFirebaseAuthErrorMessage } from '@/utils/firebaseAuth'
+import { useToast } from '@/contexts/ToastContext'
 
-/**
- * SocialAuthButtons — Reusable 1-Tap Google & Phone OTP authentication row
- */
 export default function SocialAuthButtons({ onSelectProvider, onOpenPhoneAuth }) {
   const { addToast } = useToast()
   const [googleLoading, setGoogleLoading] = useState(false)

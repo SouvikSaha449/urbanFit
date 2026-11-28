@@ -1,9 +1,9 @@
 import { useState } from 'react'
-import { useToast } from '../../contexts/ToastContext'
-import BaseModal from '../ui/BaseModal'
-import SegmentedControl from '../ui/SegmentedControl'
-import Button from '../ui/Button'
-import OrderItemRow from '../ui/OrderItemRow'
+import { useToast } from '@/contexts/ToastContext'
+import BaseModal from '@/components/ui/BaseModal'
+import SegmentedControl from '@/components/ui/SegmentedControl'
+import Button from '@/components/ui/Button'
+import OrderItemRow from '@/components/ui/OrderItemRow'
 
 const RETURN_REASONS = [
   'Size too small / tight',
@@ -80,7 +80,7 @@ export default function ReturnRequestModal({ order, isOpen, onClose, onSubmitRet
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="space-y-5 text-left">
-          {/* 1. Request Type Switch */}
+
           <SegmentedControl
             fullWidth
             options={[
@@ -91,7 +91,6 @@ export default function ReturnRequestModal({ order, isOpen, onClose, onSubmitRet
             onChange={setReturnType}
           />
 
-          {/* 2. Item Selector */}
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a] mb-2">
               Select Items to Return / Exchange
@@ -124,7 +123,6 @@ export default function ReturnRequestModal({ order, isOpen, onClose, onSubmitRet
             </div>
           </div>
 
-          {/* 3. Reason Selector */}
           <div>
             <label className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a] block mb-1.5">
               Reason for Return
@@ -142,7 +140,6 @@ export default function ReturnRequestModal({ order, isOpen, onClose, onSubmitRet
             </select>
           </div>
 
-          {/* 4. Refund Destination */}
           {returnType === 'return' && (
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a807a] mb-2">

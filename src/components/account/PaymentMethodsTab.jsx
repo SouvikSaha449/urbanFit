@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useOrders } from '../../contexts/OrdersContext'
+import { useOrders } from '@/contexts/OrdersContext'
 import PaymentMethodCard from './PaymentMethodCard'
 import AddPaymentModal from './AddPaymentModal'
 
@@ -39,7 +39,6 @@ export default function PaymentMethodsTab() {
         ))}
       </div>
 
-      {/* Security note */}
       <div className="flex items-center gap-3 rounded-[18px] sm:rounded-[20px] bg-[#f7f2ee] p-3.5 sm:p-4 text-[11px] sm:text-xs text-[#5d534f]">
         <i className="fa-solid fa-shield-halved text-sm sm:text-base text-[#b0875a] shrink-0" />
         <span>

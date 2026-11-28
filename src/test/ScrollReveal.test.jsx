@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, it, expect } from 'vitest'
-import ScrollReveal from '../components/ui/ScrollReveal'
+import ScrollReveal from '@/components/ui/ScrollReveal'
 
 describe('<ScrollReveal /> Animation Primitive', () => {
   it('renders children with transition timing styles', () => {

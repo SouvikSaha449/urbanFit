@@ -1,11 +1,7 @@
-import { useScrollReveal } from '../../hooks/useScrollReveal'
+'use client'
 
-/**
- * ScrollReveal — Wrapper component that smoothly reveals content as it scrolls into view
- *
- * @param {'fade' | 'slide-up' | 'zoom-in'} [variant]
- * @param {number} [delay] Delay in ms
- */
+import { useScrollReveal } from '@/hooks/useScrollReveal'
+
 export default function ScrollReveal({
   children,
   variant = 'slide-up',
@@ -13,7 +9,7 @@ export default function ScrollReveal({
   className = '',
   ...props
 }) {
-  const [ref, isVisible] = useScrollReveal({ threshold: 0.1 })
+  const [ref, isVisible] = useScrollReveal({ threshold: 0.01 })
 
   const getAnimationClass = () => {
     if (!isVisible) {

@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 import ProductCard from './ProductCard'
-import SectionHeading from '../ui/SectionHeading'
+import SectionHeading from '@/components/ui/SectionHeading'
 
 export default function RelatedProducts({ products, group }) {
   if (!products || products.length === 0) return null
@@ -10,7 +10,7 @@ export default function RelatedProducts({ products, group }) {
       <div className="mb-6 flex items-end justify-between gap-4">
         <SectionHeading label="Curated for You" title="You May Also Like" />
         <Link
-          to={`/products?group=${group}`}
+          href={`/products?group=${group}`}
           className="inline-flex items-center gap-2 whitespace-nowrap text-xs font-bold uppercase tracking-[0.14em] text-[#1c1713] transition hover:text-[#b0875a]"
         >
           View all <span className="text-base leading-none">→</span>

@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom'
-import { useOrders } from '../../contexts/OrdersContext'
-import { useWishlist } from '../../contexts/WishlistContext'
-import { useToast } from '../../contexts/ToastContext'
+import Link from 'next/link'
+import Image from 'next/image'
+import { useOrders } from '@/contexts/OrdersContext'
+import { useWishlist } from '@/contexts/WishlistContext'
+import { useToast } from '@/contexts/ToastContext'
 
 export default function OverviewTab({ onSelectTab }) {
   const { profile, orders, coins, coupons } = useOrders()
@@ -29,7 +30,6 @@ export default function OverviewTab({ onSelectTab }) {
   return (
     <div className="space-y-4 sm:space-y-6">
 
-      {/* Quick Stats Grid: 2 cols on mobile, 4 cols on tablet and desktop */}
       <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-4">
         {[
           { label: 'Total Orders', value: orders.length, icon: 'fa-box', tab: 'orders' },
@@ -50,7 +50,6 @@ export default function OverviewTab({ onSelectTab }) {
         ))}
       </div>
 
-      {/* Active Shipment Tracker Snapshot */}
       {activeOrder && (
         <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-white p-4 sm:p-6 shadow-xs">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#efe4dc] pb-3.5 sm:pb-4">
@@ -63,7 +62,7 @@ export default function OverviewTab({ onSelectTab }) {
               </h3>
             </div>
             <Link
-              to={`/track-order?id=${activeOrder.id}`}
+              href={`/track-order?id=${activeOrder.id}`}
               className="rounded-full bg-[#1c1713] px-3.5 py-1.5 sm:px-4 sm:py-2 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-white hover:bg-[#b0875a] transition shrink-0"
             >
               Track Live
@@ -71,9 +70,11 @@ export default function OverviewTab({ onSelectTab }) {
           </div>
 
           <div className="mt-3.5 sm:mt-4 flex items-center gap-3 sm:gap-4">
-            <img
+            <Image
               src={activeOrder.items[0]?.image}
-              alt={activeOrder.items[0]?.title}
+              alt={activeOrder.items[0]?.title || ''}
+              width={48}
+              height={56}
               className="h-12 w-11 sm:h-14 sm:w-12 rounded-[10px] object-cover bg-[#f7f2ee] shrink-0"
             />
             <div className="flex-1 min-w-0">
@@ -86,7 +87,6 @@ export default function OverviewTab({ onSelectTab }) {
         </div>
       )}
 
-      {/* Referral Banner */}
       <div className="rounded-[20px] sm:rounded-[24px] border border-[#efe4dc] bg-[#fffaf7] p-5 sm:p-6 md:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 sm:gap-6">
         <div className="space-y-1 text-center sm:text-left w-full sm:w-auto">
           <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] text-[#b0875a]">Invite &amp; Earn</span>

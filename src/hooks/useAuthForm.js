@@ -1,8 +1,5 @@
 import { useState, useCallback } from 'react'
 
-/**
- * useAuthForm — Custom Hook encapsulating form state, inline validation & submission
- */
 export function useAuthForm({ initialValues, validator, onSubmit }) {
   const [form, setForm] = useState(initialValues)
   const [errors, setErrors] = useState({})

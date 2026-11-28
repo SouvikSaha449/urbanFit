@@ -1,17 +1,6 @@
-import { useWishlist } from '../../contexts/WishlistContext'
-import { useToast } from '../../contexts/ToastContext'
+import { useWishlist } from '@/contexts/WishlistContext'
+import { useToast } from '@/contexts/ToastContext'
 
-/**
- * WishlistButton — Standardized Wishlist Heart Action Primitive
- *
- * Automatically checks current wishlist state, handles toggles with
- * toast notifications, and supports various UI placements.
- *
- * @param {object} product - Product data object
- * @param {'floating'|'circle'|'pill'|'icon-only'} [variant='circle'] - Button visual style
- * @param {'sm'|'md'|'lg'} [size='md'] - Button size
- * @param {string} [className=''] - Additional CSS classes
- */
 export default function WishlistButton({
   product,
   variant = 'circle',
@@ -40,7 +29,6 @@ export default function WishlistButton({
     })
   }
 
-  // Size styling maps
   const sizeMap = {
     sm: {
       btn: 'h-8 w-8 text-xs',
@@ -61,7 +49,6 @@ export default function WishlistButton({
 
   const s = sizeMap[size] || sizeMap.md
 
-  // 1. Floating Card overlay badge
   if (variant === 'floating') {
     return (
       <button
@@ -83,7 +70,6 @@ export default function WishlistButton({
     )
   }
 
-  // 2. Full Pill with Label
   if (variant === 'pill') {
     return (
       <button
@@ -101,7 +87,6 @@ export default function WishlistButton({
     )
   }
 
-  // 3. Icon Only
   if (variant === 'icon-only') {
     return (
       <button
@@ -115,7 +100,6 @@ export default function WishlistButton({
     )
   }
 
-  // 4. Default Circle
   return (
     <button
       type="button"

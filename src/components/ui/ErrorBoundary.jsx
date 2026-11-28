@@ -1,8 +1,5 @@
 import { Component } from 'react'
 
-/**
- * ErrorBoundary — Fault-Tolerant Section & Route Crash Containment
- */
 export default class ErrorBoundary extends Component {
   constructor(props) {
     super(props)

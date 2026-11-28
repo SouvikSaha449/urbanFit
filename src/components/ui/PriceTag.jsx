@@ -1,18 +1,5 @@
-import { useCurrency } from '../../contexts/CurrencyContext'
+import { useCurrency } from '@/contexts/CurrencyContext'
 
-/**
- * PriceTag — Standardized Currency & Discount Formatter Primitive
- *
- * Automatically converts currency dynamically (INR, USD, EUR, GBP, AED),
- * calculates discount percentages, and renders strikethrough original prices.
- *
- * @param {number} price - Sale price in INR
- * @param {number} [originalPrice] - Previous MSRP / Original price in INR
- * @param {'xs'|'sm'|'md'|'lg'|'xl'} [size='md'] - Font size scale
- * @param {boolean} [showBadge=true] - Whether to render discount badge
- * @param {'inline'|'stacked'} [layout='inline'] - Layout direction
- * @param {string} [className=''] - Custom container classes
- */
 export default function PriceTag({
   price = 0,
   originalPrice,
@@ -62,7 +49,7 @@ export default function PriceTag({
     <div
       className={`flex ${layout === 'stacked' ? 'flex-col items-start' : 'items-baseline'} gap-1.5 sm:gap-2 ${className}`}
     >
-      <span className={s.price}>
+      <span className={`${s.price} ${onSale ? '!text-[#c0392b]' : ''}`}>
         {formatPrice(price)}
       </span>
 
